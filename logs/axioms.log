@@ -1,0 +1,9 @@
+'HPTBW.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.physical_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.symmetric_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.raw_eqs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.steady_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.spectral_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.instability_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Paper.sufficient (hex : HPTBW.Paper.Existence) (hreal : HPTBW.Paper.Realization) : HPTBW.Paper.P1

@@ -14,6 +14,12 @@
 
 ## 复现
 
+| 检查 | 结果 |
+| --- | --- |
+| Lean 构建 | 32 个项目模块通过 |
+| 公理审计 | 8 条重点定理依赖 `propext`、`Classical.choice` 和 `Quot.sound` |
+| SymPy | 12 项精确有理式检查通过 |
+
 Lean 与 Mathlib 使用 v4.36.0，工具链和依赖提交由仓库根目录的配置锁定。安装 Elan 和 Python 后，从仓库根目录运行以下命令。
 
 ```text
@@ -24,7 +30,7 @@ python -m pip install -r verification/requirements.txt
 python verification/verify.py
 ```
 
-符号脚本执行 12 项精确有理式检查。公理审计覆盖列出的重点定理，具体前提可由 `#check` 输出核对。[日志说明](logs/README.md)
+迁移时使用锁定版本的本地 Mathlib 缓存完成构建。公理审计中附有条件组装定理的 `#check` 输出。[构建日志](logs/build.log) · [公理审计](logs/axioms.log) · [符号检查](logs/symbolic.log)
 
 ## 版本记录
 
