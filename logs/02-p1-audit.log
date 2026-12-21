@@ -1,0 +1,70 @@
+def HPTBW.Paper.Branch : ℝ → Stokes → Prop :=
+fun α S => S.c 0 = c₀ α ∧ ContinuousAt S.c 0 ∧ small S.η ∧ small S.u ∧ ∀ᶠ (e : ℝ) in nhds 0, Steady α e S
+def HPTBW.Paper.Steady : ℝ → ℝ → Stokes → Prop :=
+fun α e S =>
+  SmoothEven (S.η e) ∧
+    SmoothEven (S.u e) ∧
+      2 * S.η e 1 = e ∧
+        ∀ (j : ℤ),
+          S.c e * S.η e j = S.u e j + conv (S.η e) (S.u e) j ∧
+            S.c e * S.u e j = symbol α j * S.η e j + conv (S.u e) (S.u e) j / 2
+def HPTBW.Paper.SmoothEven : Profile → Prop :=
+fun f => (∀ (j : ℤ), f (-j) = f j) ∧ ∀ (n : ℕ), Summable fun j => (1 + |↑j|) ^ n * |f j|
+def HPTBW.Paper.small : (ℝ → Profile) → Prop :=
+fun f => Filter.Tendsto (fun e => ∑' (j : ℤ), |f e j|) (nhds 0) (nhds 0)
+def HPTBW.Paper.symbol : ℝ → ℤ → ℝ :=
+fun α j => if j = 0 then 1 else Real.tanh (α * ↑j) / (α * ↑j)
+def HPTBW.Paper.Ω : ℝ → ℝ → ℝ → ℝ :=
+fun α σ q => -α * c₀ α * q + σ * ω α q
+def HPTBW.Paper.ω : ℝ → ℝ → ℝ :=
+fun α q => (if q < 0 then -1 else 1) * √(α * q * Real.tanh (α * q))
+def HPTBW.Paper.c₀ : ℝ → ℝ :=
+fun α => √(Real.tanh α / α)
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  Zone μ₀ ∧
+    lam₀ ≠ 0 ∧ ∃ n m, m - n = 2 ∧ lam₀ = -Complex.I * ↑(Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(Ω α (-1) (↑m + μ₀))
+def HPTBW.Paper.H1 : Paper.Vector → Prop :=
+fun v => Summable fun j => (1 + ↑j ^ 2) * (‖(v j).1‖ ^ 2 + ‖(v j).2‖ ^ 2)
+def HPTBW.Paper.conv : Profile → Profile → ℤ → ℝ :=
+fun f g j => ∑' (k : ℤ), f (j - k) * g k
+def HPTBW.Paper.cross : Profile → (ℤ → ℂ) → ℤ → ℂ :=
+fun f g j => ∑' (k : ℤ), ↑(f (j - k)) * g k
+def HPTBW.Paper.linearized : ℝ → Stokes → ℝ → ℝ → Paper.Vector → Paper.Vector :=
+fun α S e μ v j =>
+  have q := ↑j + μ;
+  have h := fun k => (v k).1;
+  have r := fun k => (v k).2;
+  have a := Complex.I * ↑α * ↑q;
+  (a * (↑(S.c e) * h j - r j - cross (S.u e) h j - cross (S.η e) r j),
+    a * (↑(S.c e) * r j - cross (S.u e) r j) - Complex.I * ↑(Real.tanh (α * q)) * h j)
+def HPTBW.Paper.Eigen : ℝ → Stokes → ℝ → ℝ → ℂ → Prop :=
+fun α S e μ lam' => ∃ v, H1 v ∧ v ≠ 0 ∧ linearized α S e μ v = lam' • v
+def HPTBW.Paper.Instability : ℝ → Stokes → Prop :=
+fun α S =>
+  ∃ μ₀ μ₂ lam₀ lam₂ μ Λ,
+    Collision α μ₀ lam₀ ∧
+      0 < lam₂.re ∧
+        Filter.Tendsto (fun e => (μ e - μ₀) / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds μ₂) ∧
+          Filter.Tendsto (fun e => (Λ e - lam₀) / ↑e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂) ∧
+            Filter.Tendsto (fun e => (Λ e).re / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂.re) ∧
+              ∃ e₀, 0 < e₀ ∧ ∀ (e : ℝ), 0 < |e| → |e| < e₀ → Zone (μ e) ∧ 0 < (Λ e).re ∧ Eigen α S e (μ e) (Λ e)
+def HPTBW.Paper.P1 : Prop :=
+∀ (α : ℝ), 0 < α → (∃ S, Branch α S) ∧ ∀ (S : Stokes), Branch α S → Instability α S
+p1 : P1
+theorem HPTBW.Paper.p1 : P1 :=
+of_germ_blocks germ_blocks
+'HPTBW.Paper.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.full_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.via_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.indirect_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.germ_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.of_germ_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.p1' depends on axioms: [propext, Classical.choice, Quot.sound]

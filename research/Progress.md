@@ -32,3 +32,7 @@
 - Second 与 [Drift](drift.md) 给出直接项的常数、二次谐波和群速导数，Direct.direct 还原两行。Via.via_modes 从所有模态的逆方程提取 −3、−1、1。Indirect.indirect_rows 给出与 ν 和 z 无关的实对角修正。共同中间模态 −1 同时贡献两个非对角元。
 - [Main.germ_blocks](../HPTBW/Main.lean) 先确定实对角元再选 ν，coupling_sum 核对直接与间接项之和。代入 e₁、e₂ 得到精确的 physicalM 和 physicalN。由 physical_signs、transfer 和 of_germ_blocks 得到 **HPTBW.Paper.p1 : P1**。本表此前各节保留当时的条件和未决项。
 - 45 个模块由空项目编译目录构建，独立导入 [P1Audit](../verification/P1Audit.lean) 后检查展开类型及 12 条声明的传递公理，均通过。详见 [检查点 02](checkpoints/02-p1.md)。
+
+## 03 · 显式增长系数
+
+[Growth.lean](../HPTBW/Growth.lean) 的 explicit_growth 给出原时间单位的二阶实部极限和半系数下界，所有题设分支共用同一谱曲线。见[审计与边界](checkpoints/03-growth.md)。

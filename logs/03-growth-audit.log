@@ -1,0 +1,29 @@
+def HPTBW.F.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u => HPTBW.N x u / (8 * x * (1 - u) * (u + x) * (x + 2))
+def HPTBW.wave : ℝ → ℝ → ℝ :=
+fun α q => √(q * Real.tanh (α * q) / Real.tanh α)
+def HPTBW.Paper.scale : ℝ → ℝ :=
+fun α => α * HPTBW.Paper.c₀ α
+def HPTBW.Paper.growth : ℝ → ℝ → ℝ :=
+fun α x =>
+  have u := HPTBW.wave α x;
+  HPTBW.Paper.scale α * x * (x + 2) * HPTBW.F x u / (2 * √(u * (2 - u)))
+@HPTBW.Paper.explicit_growth : ∀ {α : ℝ},
+  0 < α →
+    ∃ x ν lam₂ Λ,
+      0 < x ∧
+        x < 1 / 2 ∧
+          HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 ∧
+            HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+              0 < HPTBW.Paper.growth α x ∧
+                lam₂.re = HPTBW.Paper.growth α x ∧
+                  Filter.Tendsto (fun e => (Λ e - HPTBW.Paper.freq α x) / ↑e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂) ∧
+                    Filter.Tendsto (fun e => (Λ e).re / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (HPTBW.Paper.growth α x)) ∧
+                      ∀ (S : HPTBW.Paper.Stokes),
+                        HPTBW.Paper.Branch α S →
+                          ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            HPTBW.Paper.Zone (-x + ν * e ^ 2) ∧
+                              HPTBW.Paper.growth α x / 2 * e ^ 2 ≤ (Λ e).re ∧
+                                HPTBW.Paper.Eigen α S e (-x + ν * e ^ 2) (Λ e)
+'HPTBW.Paper.explicit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
