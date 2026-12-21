@@ -15,3 +15,9 @@
 |Raw.raw_eqs → Uniqueness.residual_diff|任意 Branch 的卷积与差估计|只有差估计，尚待局部唯一性|
 
 表中点号前为模块简名。v0.1.0 构建与 8 项审计见 logs。后续专题记录包括 uniqueness.md、residual.md、projections.md，按实际生成的文件查阅。
+
+## 01 · 行波存在性
+
+- Germ.branch 依赖 steady_germ、unpack_small 和实轴限制的连续性。已通过直接编译。由对称解析固定点构造原速度、剖面，满足模型 Branch 的全部要求。
+- existence 依赖 symmetric_germ 和 Germ.branch，对所有 α>0 提供行波见证。直接编译通过，不要求外部传入形式展开。
+- of_realization 依赖 existence 和 sufficient，类型为 Realization → P1，仍有一个未消去的前提。完整 P1 尚未通过。

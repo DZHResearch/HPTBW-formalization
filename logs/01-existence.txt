@@ -1,0 +1,9 @@
+✔ [4666/4667] Built HPTBW.Existence (11s)
+Build completed successfully (4667 jobs).
+HPTBW.Paper.Germ.branch {α : ℝ} {Y : ℂ → HPTBW.Data.Jet ↥HPTBW.W} (h : HPTBW.Paper.Germ α Y) (ha : 0 < α) :
+  HPTBW.Paper.Branch α (HPTBW.Paper.stokes α Y)
+'HPTBW.Paper.Germ.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Paper.existence : HPTBW.Paper.Existence
+'HPTBW.Paper.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Paper.of_realization (h : HPTBW.Paper.Realization) : HPTBW.Paper.P1
+'HPTBW.Paper.of_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
