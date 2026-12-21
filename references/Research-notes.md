@@ -1,6 +1,6 @@
 # HPT–BW 二阶共振研究记录
 
-[离线阅读](Proof.html) · [证明源稿](Proof.md) · [约化符号定理](Sign.lean) · [Lean 输出](Lean.log) · [精确代数检查](verify.py)
+[离线阅读](../proof/Proof.html) · [证明源稿](../proof/Proof.md) · [约化符号定理](../HPTBW/Sign.lean) · [Lean 输出](../logs/original/Lean.log) · [精确代数检查](../verification/verify.py)
 
 ## 研究范围与证据
 
@@ -34,9 +34,9 @@
 
 作者配套 [Mathematica 代码存档](https://zenodo.org/records/4637882)（[10.5281/zenodo.4637882](https://doi.org/10.5281/zenodo.4637882)）仅查阅存档说明（metadata_only），未运行笔记本。与原文的对应直接通过投影方向与式 (44) 核定。
 
-## 复核
+## 迁移前的复核记录
 
-本机从工作区根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Sign.lean`。
+以下命令记录迁移前的本机环境。独立仓库的命令见[复现说明](../README.md#复现)。原工作区从根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Sign.lean`。
 
 ```powershell
 lake --packages=.lake/package-overrides.json env lean HPTBW/Sign.lean
