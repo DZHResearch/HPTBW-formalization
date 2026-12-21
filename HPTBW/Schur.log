@@ -1,0 +1,117 @@
+HPTBW/Schur.lean:17:45: error: typeclass instance problem is stuck
+  Module ?m.17 X
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+HPTBW/Schur.lean:46:34: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+HPTBW/Schur.lean:41:60: error: unsolved goals
+X : Type u_1
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℂ X
+L : Blocks X
+p : Two
+hd : IsUnit (L.D p)
+v : Two
+hinv : ∀ (x : X), (L.D p) ((Ring.inverse (L.D p)) x) = x
+⊢ ((p.1 * p.1) • (L.A p) v + -((p.1 * p.1) • (L.B p) ((Ring.inverse (L.D p)) ((L.C p) v))), 0) =
+    ((p.1 * p.1) • (L.A p + -L.B p ∘SL Ring.inverse (L.D p) ∘SL L.C p) v, 0)
+HPTBW/Schur.lean:46:34: warning: This simp argument is unused:
+  ContinuousLinearMap.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [row, liftQ, reduced, ContinuousLinearMap.comp_apply, map_neg, map_smul, hinv, smul_neg, smul_smul,
+    pow_two, smul_sub, sub_eq_add_neg, add_neg_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Schur.lean:47:4: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [row, liftQ, reduced, ContinuousLinearMap.sub_apply, map_neg, map_smul, hinv, smul_neg, smul_smul,
+    pow_two, smul_sub, sub_eq_add_neg, add_neg_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Schur.lean:48:24: warning: This simp argument is unused:
+  smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [row, liftQ, reduced, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply, map_neg,
+    map_smul, hinv, smul_neg, smul_smul, pow_two, sub_eq_add_neg, add_neg_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Schur.lean:59:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MonoidWithZero (X → X)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+HPTBW/Schur.lean:60:4: error: `simp` made no progress
+HPTBW/Schur.lean:96:8: warning: declaration uses `sorry`
+HPTBW/Schur.lean:98:2: warning: Unused tactic linter: `have hi := (hasStrictFDerivAt_ringInverse (𝕜 := ℂ) hu.unit).comp p hd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:99:2: warning: Unused tactic linter: `exact ⟨_, ha.sub (hb.clm_comp (hi.clm_comp hc))⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:98:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:99:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:101:8: warning: declaration uses `sorry`
+HPTBW/Schur.lean:104:2: warning: Unused tactic linter: `exact ⟨_, hr.clm_apply (hasStrictFDerivAt_const v p)⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:104:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:106:8: warning: declaration uses `sorry`
+HPTBW/Schur.lean:108:2: warning: Unused tactic linter: `obtain ⟨_, h₂⟩ := L.regular_eval h e₂` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:109:2: warning: Unused tactic linter: `exact ⟨_, (h₁.fst.mul h₂.snd).sub (h₂.fst.mul h₁.snd)⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:108:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:109:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:111:8: warning: declaration uses `sorry`
+HPTBW/Schur.lean:111:48: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+HPTBW/Schur.lean:114:2: warning: Unused tactic linter: `obtain ⟨_, _, _, ⟨_, hd⟩, hu⟩ := h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:115:2: warning: Unused tactic linter: `have hu' : ∀ᶠ t in 𝓝 p, IsUnit (L.D t) :=
+  hd.continuousAt.eventually (Units.isOpen.eventually_mem hu)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:117:2: warning: Unused tactic linter: `filter_upwards [hu', hr.fst.continuousAt.eventually_ne hb] with t ht hbt hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:118:2: warning: Unused tactic linter: `exact L.lift_det_zero ht hz hbt` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HPTBW/Schur.lean:114:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:115:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:117:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+HPTBW/Schur.lean:118:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

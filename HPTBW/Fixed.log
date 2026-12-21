@@ -1,0 +1,6 @@
+HPTBW/Fixed.lean:50:44: error: Type mismatch
+  HasStrictFDerivAt.localInverse_apply_image hD
+has type
+  HasStrictFDerivAt.localInverse F L (0, 0) hD (F (0, 0)) = (0, 0)
+but is expected to have type
+  ↑J.symm (F (0, 0)) = F (0, 0)

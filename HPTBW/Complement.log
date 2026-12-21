@@ -1,0 +1,90 @@
+HPTBW/Complement.lean:43:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Real.tanh α)
+in the target expression
+  -(↑α * (↑x - ↑j) * ↑(c₀ α) ^ 2 * (u j).2) - -(Complex.tanh (↑α * (↑x - ↑j)) * (u j).1) -
+      -(↑(c₀ α) * (u j).2 * ↑(scale α) * (↑x + ↑(wave α x))) =
+    ↑(c₀ α) * ↑(scale α) *
+      (Complex.tanh (↑α * (↑x - ↑j)) * (u j).1 / Complex.tanh ↑α + (u j).2 * (↑x + ↑(wave α x) - (↑x - ↑j)))
+
+case snd
+α x : ℝ
+S : Stokes
+ha : 0 < α
+hS : Branch α S
+u : Vector
+ht : 0 < Real.tanh α
+htc : ↑(Real.tanh α) ≠ 0
+hs : ↑(scale α) * ↑(c₀ α) = ↑(Real.tanh α)
+j : ℤ
+hq : ↑j + -x = -(x - ↑j)
+he : ↑α * ↑(c₀ α) = ↑(scale α)
+⊢ -(↑α * (↑x - ↑j) * ↑(c₀ α) ^ 2 * (u j).2) - -(Complex.tanh (↑α * (↑x - ↑j)) * (u j).1) -
+      -(↑(c₀ α) * (u j).2 * ↑(scale α) * (↑x + ↑(wave α x))) =
+    ↑(c₀ α) * ↑(scale α) *
+      (Complex.tanh (↑α * (↑x - ↑j)) * (u j).1 / Complex.tanh ↑α + (u j).2 * (↑x + ↑(wave α x) - (↑x - ↑j)))
+HPTBW/Complement.lean:36:15: warning: This simp argument is unused:
+  Prod.fst_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.smul_fst, smul_eq_mul, scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:36:29: warning: This simp argument is unused:
+  Prod.smul_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_sub, smul_eq_mul, scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:36:44: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_sub, Prod.smul_fst, scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:39:15: warning: This simp argument is unused:
+  Prod.snd_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.smul_snd, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:39:29: warning: This simp argument is unused:
+  Prod.smul_snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd_sub, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:39:44: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd_sub, Prod.smul_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HPTBW/Complement.lean:67:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HPTBW/Complement.lean:67:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HPTBW/Complement.lean:75:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HPTBW/Complement.lean:75:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HPTBW/Complement.lean:86:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HPTBW/Complement.lean:86:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲

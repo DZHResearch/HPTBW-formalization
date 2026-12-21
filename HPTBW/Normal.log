@@ -1,0 +1,10 @@
+HPTBW/Normal.lean:64:2: error: ring failed, ring expressions not equal
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℂ E
+T : Data E
+e : ℂ
+y : Jet E
+hy : y = e • T.G y
+h : e • (T.φ + y.2.2) = T.surface e y - e ^ 2 • T.lhs y
+⊢ 1 + e * y.1 = 1

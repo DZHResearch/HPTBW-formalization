@@ -1,0 +1,4 @@
+HPTBW/Fourier.lean:46:47: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hn
+of type
+  ∑' (j : ℤ), |f 0 j| = 0 → False

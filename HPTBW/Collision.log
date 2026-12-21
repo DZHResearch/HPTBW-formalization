@@ -1,0 +1,16 @@
+HPTBW/Collision.lean:24:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+HPTBW/Collision.lean:24:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.tanh (-?x)
+in the target expression
+  -√(α * -q * Real.tanh (α * -q)) = -(scale α * wave α q)
+
+α q : ℝ
+ha : 0 < α
+hq : 0 < q
+ht : 0 < Real.tanh α
+hg : 0 < scale α
+hw : 0 < wave α q
+⊢ -√(α * -q * Real.tanh (α * -q)) = -(scale α * wave α q)

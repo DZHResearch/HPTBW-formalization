@@ -1,0 +1,21 @@
+def HPTBW.b.{u_1} : {R : Type u_1} → [Field R] → R → R :=
+fun {R} [Field R] u => 4 * u ^ 4 - 16 * u ^ 3 + 27 * u ^ 2 - 28 * u + 12
+def HPTBW.N.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u =>
+  2 * (1 - u) * x ^ 3 + b u * x ^ 2 + (-8 * u ^ 5 + 48 * u ^ 4 - 92 * u ^ 3 + 74 * u ^ 2 - 24 * u) * x + 3 * u ^ 6 -
+          26 * u ^ 5 +
+        74 * u ^ 4 -
+      76 * u ^ 3 +
+    24 * u ^ 2
+def HPTBW.F.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u => N x u / (8 * x * (1 - u) * (u + x) * (x + 2))
+def HPTBW.Sn.{u_1} : {R : Type u_1} → [Field R] → R → R → R → R :=
+fun {R} [Field R] x u g => g * (x + 2) ^ 2 * F x u / (2 - u)
+def HPTBW.Sm.{u_1} : {R : Type u_1} → [Field R] → R → R → R → R :=
+fun {R} [Field R] x u g => -(g * x ^ 2 * F x u / u)
+def HPTBW.bound.{u_1} : {R : Type u_1} → [Field R] → R → R :=
+fun {R} [Field R] u => 2 - 4 * u + u ^ 2
+HPTBW.sign.{u_1} {R : Type u_1} [Field R] [LinearOrder R] [IsStrictOrderedRing R] (x u g : R) (hx : 0 < x) (hu : 0 < u)
+  (hg : 0 < g) (hl : u ^ 2 < x) (hr : x < bound u) : Sn x u g * Sm x u g < 0
+'HPTBW.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

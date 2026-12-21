@@ -1,0 +1,4 @@
+HPTBW/Model.lean:24:19: error(lean.unknownIdentifier): Unknown constant `Real.sign`
+HPTBW/Model.lean:63:42: error: unexpected token 'λ'; expected '_' or identifier
+HPTBW/Model.lean:68:26: error: unexpected token 'λ'; expected '_' or identifier
+HPTBW/Model.lean:74:17: error: unexpected token 'λ'; expected '_' or identifier

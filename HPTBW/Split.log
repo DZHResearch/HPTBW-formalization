@@ -1,0 +1,9 @@
+HPTBW/Split.lean:27:4: error: mod_cast has type
+  ¬b = 0
+but is expected to have type
+  ¬(↑b, ↑δ - z).1 = 0
+HPTBW/Split.lean:44:15: error(lean.invalidField): Invalid field `mul`: The environment does not contain `HasFDerivAtFilter.mul`, so it is not possible to project the field `mul` from an expression
+  k
+of type
+  HasFDerivAtFilter (fun x => x - ↑δ) (ContinuousLinearMap.toSpanSingleton ℂ 1) (𝓝 z ×ˢ pure z)
+HPTBW/Split.lean:45:4: error: No goals to be solved
