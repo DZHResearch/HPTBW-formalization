@@ -21,3 +21,14 @@
 - Germ.branch 依赖 steady_germ、unpack_small 和实轴限制的连续性。已通过直接编译。由对称解析固定点构造原速度、剖面，满足模型 Branch 的全部要求。
 - existence 依赖 symmetric_germ 和 Germ.branch，对所有 α>0 提供行波见证。直接编译通过，不要求外部传入形式展开。
 - of_realization 依赖 existence 和 sufficient，类型为 Realization → P1，仍有一个未消去的前提。完整 P1 尚未通过。
+
+## 02 · 稳定化的谱块
+
+- Factory.lean 的 PencilData.recover 与 factor 用 JV=I、TV=JT=JNV=0 和 SR=I，在全 Banach 空间中实现补空间投影。regular 依赖 T+VJ 可逆及 M 联合严格可微。base_column 给出实际需计算的两列。已直接编译，未据此宣称具体模型已接入。
+- Residual.lean 的原始 Fourier 残差和速度尺度恢复已完成，依赖和审计见 residual.md。
+
+- Uniqueness.local_unique 在无权 ℓ¹ 比较两条题设分支。Extend.extend 取唯一性和谱结论半径的较小者，of_germ_blocks 因而只需要构造解析分支的谱块。见 [局部唯一性](uniqueness.md)。
+- [FullPencil](fullpencil.md) 由 spectral_family、解析行波和 residual 构造精确算子族。Realize.data 用 [共振投影](projections.md) 与 stabil_isUnit 实例化 Factory。chart 逐模态乘回随振幅移动的输出频率，correction 从稳定化逆恢复 T u = N V v。模型与原 P1 未改。
+- Second 与 [Drift](drift.md) 给出直接项的常数、二次谐波和群速导数，Direct.direct 还原两行。Via.via_modes 从所有模态的逆方程提取 −3、−1、1。Indirect.indirect_rows 给出与 ν 和 z 无关的实对角修正。共同中间模态 −1 同时贡献两个非对角元。
+- [Main.germ_blocks](../HPTBW/Main.lean) 先确定实对角元再选 ν，coupling_sum 核对直接与间接项之和。代入 e₁、e₂ 得到精确的 physicalM 和 physicalN。由 physical_signs、transfer 和 of_germ_blocks 得到 **HPTBW.Paper.p1 : P1**。本表此前各节保留当时的条件和未决项。
+- 45 个模块由空项目编译目录构建，独立导入 [P1Audit](../verification/P1Audit.lean) 后检查展开类型及 12 条声明的传递公理，均通过。详见 [检查点 02](checkpoints/02-p1.md)。

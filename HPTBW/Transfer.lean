@@ -21,18 +21,19 @@ theorem drift_eq {α x : ℝ} (ha : 0 < α) (hx : 0 < x) (a d : ℝ) :
 
 /-- A factorization identity for the entire (untruncated) Fourier pencil,
 not a hypothesis of an eigenpair. The synthesis maps may incorporate
-the fixed inverse of the zero-amplitude complementary block. -/
+the fixed inverse of the zero-amplitude complementary block. The output
+map restores the physical factor i g (x − j − ν ε²) at each parameter. -/
 structure Chart (α x ν : ℝ) (S : Stokes) (X : Type*) [NormedAddCommGroup X]
     [NormedSpace ℂ X] (L : Blocks X) where
   synth : Two → X → Vector
-  out : Two × X → Vector
-  out_zero : out 0 = 0
+  out : ℝ × ℂ → Two × X → Vector
+  out_zero : ∀ p, out p 0 = 0
   domain : ∀ v w, H1 (synth v w)
   recover : ∀ v w, synth v w = 0 → v = 0
   factor : ∀ z₀ : ℂ, ∀ᶠ p in 𝓝 ((0:ℝ),z₀), ∀ v w,
     linearized α S p.1 (-x+ν*p.1^2) (synth v w) -
        (freq α x + (p.1:ℂ)^2 * shift α p.2) • synth v w =
-       out (L.row ((p.1:ℂ),p.2) v w)
+       out p (L.row ((p.1:ℂ),p.2) v w)
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
 
