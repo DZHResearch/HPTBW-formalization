@@ -12,6 +12,10 @@
 | [references/](references/) | 文献、全文链接、DOI 与前期研究记录 |
 | [logs/](logs/) | 构建、审计和原有中间日志 |
 
+## 可恢复研究
+
+先读 [研究交接](research/HANDOFF.md)、[进度与依赖](research/Progress.md) 及 [最新检查点](research/checkpoints/)。[失败记录](research/Failures.md) 保留已排除的做法。下列复现数字对应初始迁移快照。
+
 ## 复现
 
 | 检查 | 结果 |
@@ -35,3 +39,4 @@ python verification/verify.py
 ## 版本记录
 
 根提交存档迁移时发现的 HPTBW 文件快照。整理目录、补充复现入口和重新核验均通过后续提交记录。迁移时未找到这些文件早于该快照的 Git 提交。
+
