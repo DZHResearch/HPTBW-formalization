@@ -57,20 +57,30 @@ private theorem second_apply (D K : WOp) (g : Data.Jet W) (u : W × W) :
   rw [second, tile_apply]
   rfl
 
-private theorem second_reg {p : Two} {D K : Two → WOp} {g : Two → Data.Jet W}
+/-- Composition of operator families is jointly analytic. -/
+theorem analytic_comp {E B C : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup B] [NormedSpace ℂ B]
+    [NormedAddCommGroup C] [NormedSpace ℂ C]
+    {p : Two} {f : Two → B →L[ℂ] C} {g : Two → E →L[ℂ] B}
+    (hf : AnalyticAt ℂ f p) (hg : AnalyticAt ℂ g p) :
+    AnalyticAt ℂ (fun a => (f a).comp (g a)) p :=
+  ((ContinuousLinearMap.compL ℂ E B C).analyticAt_bilinear _).comp₂ hf hg
+
+private theorem second_analytic {p : Two} {D K : Two → WOp} {g : Two → Data.Jet W}
     (hd : AnalyticAt ℂ D p) (hk : AnalyticAt ℂ K p) (hg : AnalyticAt ℂ g p) :
-    StrictAt (fun a => second (D a) (K a) (g a)) p := by
+    AnalyticAt ℂ (fun a => second (D a) (K a) (g a)) p := by
   have hg₁ := ((ContinuousLinearMap.fst ℂ ℂ (W × W)).analyticAt _).comp hg
   have hg₂ := ((ContinuousLinearMap.snd ℂ ℂ (W × W)).analyticAt _).comp hg
   have hm := (wc.analyticAt _).comp (((ContinuousLinearMap.fst ℂ W W).analyticAt _).comp hg₂)
   have hn := (wc.analyticAt _).comp (((ContinuousLinearMap.snd ℂ W W).analyticAt _).comp hg₂)
-  have ha := ((hd.sub (hg₁.smul (analyticAt_const (v := (1 : WOp))))).add hn).hasStrictFDerivAt
-  have hl := hasStrictFDerivAt_const (𝕜 := ℂ) (ContinuousLinearMap.fst ℂ W W) p
-  have hr := hasStrictFDerivAt_const (𝕜 := ℂ) (ContinuousLinearMap.snd ℂ W W) p
-  have hi := hasStrictFDerivAt_const (𝕜 := ℂ) (ContinuousLinearMap.inl ℂ W W) p
-  have hj := hasStrictFDerivAt_const (𝕜 := ℂ) (ContinuousLinearMap.inr ℂ W W) p
-  exact ⟨_, (hi.clm_comp ((ha.clm_comp hl).add (hm.hasStrictFDerivAt.clm_comp hr))).add
-    (hj.clm_comp ((hk.hasStrictFDerivAt.clm_comp hl).add (ha.clm_comp hr)))⟩
+  have ha := ((hd.sub (hg₁.smul (analyticAt_const (v := (1 : WOp))))).add hn)
+  have hl : AnalyticAt ℂ (fun _ => ContinuousLinearMap.fst ℂ W W) p := analyticAt_const
+  have hr : AnalyticAt ℂ (fun _ => ContinuousLinearMap.snd ℂ W W) p := analyticAt_const
+  have hi : AnalyticAt ℂ (fun _ => ContinuousLinearMap.inl ℂ W W) p := analyticAt_const
+  have hj : AnalyticAt ℂ (fun _ => ContinuousLinearMap.inr ℂ W W) p := analyticAt_const
+  exact (analytic_comp hi ((analytic_comp ha hl).add (analytic_comp hm hr))).add
+    (analytic_comp hj ((analytic_comp hk hl).add (analytic_comp ha hr)))
 
 private theorem base_apply {α x : ℝ} (hx : 0 < x) (hx' : x < 1/2) {D K : WOp}
     (h : ∀ u : W, ∀ j : ℤ, D u j = (((x + wave α x)/(x-j)-1 : ℝ):ℂ)*u j ∧
@@ -114,7 +124,7 @@ private theorem expanded {α e : ℝ} {g y : Data.Jet W} (hy : y = (e:ℂ) • g
   apply Prod.ext <;> dsimp <;> ring
 
 
-private theorem near_zero {x : ℝ} (hx : 0 < x) (hx' : x < 1/2) (ν : ℝ) (z : ℂ) :
+theorem pencil_near_zero {x : ℝ} (hx : 0 < x) (hx' : x < 1/2) (ν : ℝ) (z : ℂ) :
     ∀ᶠ p : ℝ × ℂ in 𝓝 ((0:ℝ),z), ∀ j : ℤ, x - j - ν*p.1^2 ≠ 0 := by
   have ht : Tendsto (fun p : ℝ × ℂ => x - ν*p.1^2) (𝓝 ((0:ℝ),z)) (𝓝 x) := by
     have hc : Continuous (fun p : ℝ × ℂ => x - ν*p.1^2) := by fun_prop
@@ -127,20 +137,21 @@ private theorem near_zero {x : ℝ} (hx : 0 < x) (hx' : x < 1/2) (ν : ℝ) (z :
 
 /-- Assemble the divided operator on the full weighted space. The fixed point
 identity gives the second-order Stokes coefficient without division by e. -/
-theorem full_pencil {α x : ℝ} {Y : ℂ → Data.Jet W} (ha : 0 < α) (hx : 0 < x)
-    (hx' : x < 1/2) (hY : Germ α Y) (ν : ℝ) : Nonempty (FullPencil α x ν Y) := by
+theorem analytic_pencil {α x : ℝ} {Y : ℂ → Data.Jet W} (ha : 0 < α) (hx : 0 < x)
+    (hx' : x < 1/2) (hY : Germ α Y) (ν : ℝ) :
+    ∃ F : FullPencil α x ν Y, ∀ z : ℂ, AnalyticAt ℂ F.M (0,z) := by
   obtain ⟨D₀,K₀,D,K,hbase,h⟩ := spectral_family ha hx hx' ν (x + wave α x)
   obtain ⟨hy,hy₀,he,hs⟩ := hY
   let g (p : Two) := (profileData α).G (Y p.1)
-  refine ⟨⟨tile D₀ 1 K₀, fun p => second (D p) (K p) (g p), ?_,
-    base_apply hx hx' hbase, ?_, ?_⟩⟩
-  · intro z
-    apply second_reg (h z).1 (h z).2.1
+  have haM (z : ℂ) : AnalyticAt ℂ (fun p => second (D p) (K p) (g p)) (0,z) := by
+    apply second_analytic (h z).1 (h z).2.1
     have hp : AnalyticAt ℂ (fun p : Two => p.1) (0,z) :=
       (ContinuousLinearMap.fst ℂ ℂ ℂ).analyticAt _
     have hy' : AnalyticAt ℂ Y ((0,z) : Two).1 := hy
     have hcomp : AnalyticAt ℂ (fun p : Two => Y p.1) (0,z) := hy'.comp hp
     exact ((profileData α).analytic_G _).comp hcomp
+  refine ⟨⟨tile D₀ 1 K₀, fun p => second (D p) (K p) (g p),
+    fun z => ⟨_, (haM z).hasStrictFDerivAt⟩, base_apply hx hx' hbase, ?_, ?_⟩, haM⟩
   · intro z u j
     have h₀ := (h z).2.2.1
     have hd (v : W) := un_diag (h₀ v j).1
@@ -153,10 +164,14 @@ theorem full_pencil {α x : ℝ} {Y : ℂ → Data.Jet W} (ha : 0 < α) (hx : 0 
   have htc : Tendsto (fun e : ℝ => (e:ℂ)) (𝓝 0) (𝓝 0) := by
     simpa using Complex.continuous_ofReal.tendsto (0:ℝ)
   filter_upwards [(h z).2.2.2, ht.eventually hs, ht.eventually (htc.eventually he),
-    near_zero hx hx' ν z] with p hp hsym hfix hq
+    pencil_near_zero hx hx' ν z] with p hp hsym hfix hq
   intro u j
   rw [residual ha Y p.1 hsym x ν p.2 u j (hq j)]
   rw [expanded (α := α) hfix j (fun v => hp v j)]
 
+theorem full_pencil {α x : ℝ} {Y : ℂ → Data.Jet W} (ha : 0 < α) (hx : 0 < x)
+    (hx' : x < 1/2) (hY : Germ α Y) (ν : ℝ) : Nonempty (FullPencil α x ν Y) := by
+  obtain ⟨F,_⟩ := analytic_pencil ha hx hx' hY ν
+  exact ⟨F⟩
 
 end HPTBW.Paper

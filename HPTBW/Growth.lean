@@ -9,7 +9,7 @@ def growth (α x : ℝ) : ℝ :=
   let u := wave α x
   scale α * x * (x+2) * F x u / (2 * Real.sqrt (u*(2-u)))
 
-private theorem growth_eq {α x : ℝ} (ha : 0 < α) (hx : 0 < x)
+theorem growth_eq {α x : ℝ} (ha : 0 < α) (hx : 0 < x)
     (he : wave α x + wave α (x+2) = 2)
     (hu : 0 < wave α x) (hl : (wave α x)^2 < x) (hr : x < bound (wave α x)) :
     0 < growth α x ∧
