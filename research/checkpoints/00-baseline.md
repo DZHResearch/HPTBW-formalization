@@ -1,6 +1,6 @@
 # 00 · 原始研究快照
 
-源码 56e1f90，32 个 Lean 模块，见 logs/build.log 与 logs/axioms.log。复核入口 verification/Audit.lean。此检查点只有条件性组装。请先读 ../HANDOFF.md 与 ../Progress.md。
+源码 56e1f90，32 个 Lean 模块，见 research/logs/build.log 与 research/logs/axioms.log。复核入口 verification/Audit.lean。此检查点只有条件性组装。请先读 ../HANDOFF.md 与 ../Progress.md。
 
 接续顺序
 1. 从 symmetric_germ + steady_germ + unpack_small 合成 Existence。再从 raw_eqs 的差估计得到任意 Branch 与选定解析分支局部相同。

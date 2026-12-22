@@ -1,6 +1,6 @@
 # 论文原文与 Lean 逐项核查
 
-[返回首页](../README.md) · [主声明](../Physical.lean) · [Lean 展开输出](../evidence/audit.txt) · [证明稿](Proof.md)
+[中文首页](../README.zh-CN.md) · [主声明](../Physical.lean) · [Lean 展开输出](../verification/evidence/audit.txt) · [证明稿](Proof.md)
 
 **第 4 节的存在性猜想已在原文采用的右行、两个积分常数为零的小振幅分支上证明。** Lean 主定理从周期微分方程出发，给出周期函数空间上的非零增长特征对及时间演化。
 
@@ -26,7 +26,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 
 ## 2. 模型与假设
 
-本表编号均指论文。周期模型见 [EquationEight](../HPTBW/EquationEight.lean)，系数模型见 [Model](../HPTBW/Model.lean)，可与 [Lean 打印结果](../evidence/audit.txt) 互查。
+本表编号均指论文。周期模型见 [EquationEight](../HPTBW/EquationEight.lean)，系数模型见 [Model](../HPTBW/Model.lean)，可与 [Lean 打印结果](../verification/evidence/audit.txt) 互查。
 
 | 原文位置 | Lean 对象 | 核查结果 |
 | --- | --- | --- |

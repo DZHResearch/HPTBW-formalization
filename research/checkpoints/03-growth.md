@@ -16,4 +16,4 @@
 
 在[检查点 02](02-p1.md) 的重建目录中仅新增 Growth 模块和审计入口，并在原目录重复构建。两处 `lake build`、`lake env lean verification/GrowthAudit.lean` 均返回 0，审计输出逐字节一致。最终共 46 个项目模块。`leanchecker --verbose HPTBW.Growth` 在导入环境上重放新增模块，退出码 0。主模块另有包含依赖的完整内核重放。
 
-[构建日志](../../logs/03-growth-build.log) · [导出类型和公理](../../logs/03-growth-audit.log) · [内核重放](../../logs/03-growth-kernel.log)
+[构建日志](../logs/03-growth-build.log) · [导出类型和公理](../logs/03-growth-audit.log) · [内核重放](../logs/03-growth-kernel.log)

@@ -1,22 +1,18 @@
 # High-frequency instability of HPT–BW Stokes waves
 
-For every positive wavenumber, a sufficiently small, nonzero HPT–BW Stokes wave admits a perturbation that grows exponentially in time. Its growth rate is quadratic in the wave amplitude. This repository gives a Lean 4 proof for the right-traveling waves studied by Creedon, Deconinck and Trichtchenko (2021).
+[简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)
 
-**[Main theorem](Physical.lean#L38)** · [Spectral branches](Physical.lean#L70) · [Verification record](evidence/README.md) · [Reproduce the proof](#reproduction)
+For every positive wavenumber and depth, sufficiently small right-traveling HPT–Boussinesq–Whitham Stokes waves in the class below admit an exponentially growing perturbation. **The growth rate is quadratic in wave amplitude.** This repository proves the result in Lean 4.
 
-[中文数学证明](docs/Proof.md) · [原论文与 Lean 逐项对照](docs/Alignment.md)
+## The conjecture
 
-## The problem
+At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. Does the collision produce instability at every wavenumber? Creedon, Deconinck and Trichtchenko conjectured that it does, based on numerical evidence for the sign of the coupling coefficient [in §4 after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10).
 
-At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. As the amplitude increases from zero, can this collision produce an unstable eigenvalue at **every** wavenumber?
+## Main result
 
-In [§4, immediately after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10), the authors reported numerical evidence that the coupling coefficient stays positive. They conjectured that the instability occurs at second order for all wavenumbers.
+Fix $`\kappa>0`$ and $`h_0>0`$, and set $`\alpha=\kappa h_0`$. The [periodic theorem](Physical.lean#L38) establishes existence of a smooth, real, even, right-traveling branch with both integration constants zero. The instability holds on **every** such branch for all sufficiently small nonzero amplitudes of either sign. The threshold may depend on the branch and on $`\alpha`$.
 
-## The result
-
-Fix a wavenumber $`\kappa>0`$ and depth $`h_0>0`$, and set $`\alpha=\kappa h_0`$. Consider smooth, real, even, right-traveling waves with both integration constants set to zero. The [main theorem](Physical.lean#L38) establishes existence of such a branch and proves instability on every such small branch.
-
-For all sufficiently small nonzero amplitudes $`\varepsilon`$ of either sign, the [two spectral branches](Physical.lean#L70) share a Bloch parameter $`\mu=\mu_0+\nu\varepsilon^2`$. Their real parts satisfy
+At the same Bloch parameter $`\mu=\mu_0+\nu\varepsilon^2`$, the [two analytic eigenvalue branches](Physical.lean#L70) satisfy
 
 ```math
 \mathrm{Re}\,\lambda_\pm(\varepsilon)
@@ -24,25 +20,29 @@ For all sufficiently small nonzero amplitudes $`\varepsilon`$ of either sign, th
 \qquad C(\alpha)>0.
 ```
 
-One perturbation grows and the other decays. Both eigenvalues approach the same nonzero imaginary limit, which separates this instability from one near the origin. The amplitude threshold can depend on the branch and on $`\alpha`$.
+One mode grows and the other decays. Their common limit is nonzero and purely imaginary. The time scale is that of equation (8) in the paper. The conclusion concerns the linear Bloch problem (19)–(20). The full instability curve, a global spectral decomposition on the real line and nonlinear instability remain outside its scope.
 
-The proof uses the nondimensional equations (8)–(12) and the Bloch criterion (19)–(20) of the [original paper](https://doi.org/10.3390/fluids6040136). Its scope excludes a global spectral decomposition on the real line, a description of the entire instability curve, and nonlinear instability.
+## How the proof works
 
-## Inside the proof
+1. [Translate the wave equations](Physical.lean#L15) and [Bloch eigenproblem](HPTBW/PhysicalPDE.lean) into Fourier coefficients.
+2. [Eliminate the nonresonant modes](HPTBW/Schur.lean) by inverting the complementary operator. This gives a two-dimensional system while retaining the contribution of every integer mode.
+3. [Prove the coupling terms have opposite signs](HPTBW/Harmonic.lean#L146) for every positive depth parameter. [Reconstruct the growing mode](Physical.lean#L38) from the Fourier solution.
 
-1. **Pass to Fourier coefficients.** [Branch equivalence](Physical.lean#L15) translates the periodic wave equations. The [Sobolev characterization](HPTBW/Weak.lean) and [operator identities](HPTBW/Operator.lean) put the Bloch eigenproblem in the same representation.
-2. **Isolate the two colliding modes.** The proof keeps every integer mode. Inverting the operator on the complementary space reduces the eigenvalue problem to a two-dimensional system.
-3. **Prove strict growth.** An algebraic sign argument gives a positive growth coefficient for every $`\alpha>0`$. The [Fourier theorem](Conjecture.lean) yields the unstable branch. [Eigenvalue equivalence](HPTBW/PhysicalPDE.lean) then recovers a nonzero periodic $`H^1`$ eigenfunction and the main theorem gives its time evolution.
+The [proof guide](docs/README.md) connects each step to its Lean declaration, the [Chinese derivation](docs/Proof.md) and the [paper comparison](docs/Alignment.md).
 
 ## Verification
 
-The [build log](evidence/build.txt) records successful builds. The [axiom audit](evidence/audit.txt) checked 87 declarations, including both main theorems, against the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+| Check | Recorded result |
+| --- | --- |
+| [Build](verification/evidence/build.txt) | Lean and Mathlib v4.36.0 |
+| [Axiom audit](verification/evidence/audit.txt) | 87 declarations using only `propext`, `Classical.choice` and `Quot.sound` |
+| [Project kernel replay](verification/audits/six-steps/evidence/replay.txt) | 74 modules, 1,427 constants, 0 skipped |
 
-The [recorded kernel replay](evidence/replay.txt) checked `Physical` against its imports. It did not replay all of Mathlib from scratch. The [paper comparison](docs/Alignment.md) explains how the formal definitions correspond to the paper.
+Replay uses precompiled external dependencies, including Mathlib. See [verification scope and commands](verification/README.md).
 
 ## Reproduction
 
-Install [Elan](https://github.com/leanprover/elan) and run these commands from the repository root. The project pins Lean and Mathlib to v4.36.0.
+Install [Elan](https://github.com/leanprover/elan) and run from the repository root.
 
 ```sh
 lake exe cache get
@@ -50,36 +50,10 @@ lake build
 lake env lean verification/Audit.lean
 ```
 
-For the main theorem and its dependencies alone, use `lake build Physical` in place of `lake build`.
+For the main theorem and its imports alone, use `lake build Physical`. The [repository guide](docs/README.md) also links to the [Fourier theorem](Conjecture.lean), [research history](research/README.md) and [v0.2.0 record](FREEZE.md).
 
-<details>
-<summary>Inspect the theorem and its assumptions in Lean</summary>
+## Citation
 
-```lean
-import Physical
-
-#print HPTBW.Physical.Stokes
-#print HPTBW.Physical.MatrixEigen
-#check HPTBW.Physical.any_wavenumber
-#print axioms HPTBW.Physical.any_wavenumber
-```
-
-</details>
-
-<details>
-<summary>Check the axiom report and replay the proof</summary>
-
-The [audit script](verification/check_axioms.py) requires only the Python standard library. The second command replays the entry module against its imports.
-
-```sh
-lake env python verification/check_axioms.py
-lake env leanchecker --verbose Physical
-```
-
-To include the imported environment, run `lake env leanchecker --fresh --verbose Physical`. This requires more resources.
-
-</details>
-
-## Reference
+Cite this [repository](https://github.com/daizhouhao/HPTBW-formalization) with the commit or tag you checked. The original conjecture appeared in the following paper.
 
 Ryan Creedon, Bernard Deconinck and Olga Trichtchenko (2021). [High-Frequency Instabilities of a Boussinesq–Whitham System: A Perturbative Approach](https://doi.org/10.3390/fluids6040136). *Fluids* **6**(4), 136.

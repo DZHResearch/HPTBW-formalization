@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the repository and specify the commit or release you used."
+title: "High-frequency instability of HPT–BW Stokes waves"
+type: software
+authors:
+  - name: "daizhouhao"
+repository-code: "https://github.com/daizhouhao/HPTBW-formalization"

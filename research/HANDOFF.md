@@ -1,12 +1,14 @@
 # HPT–BW P1 研究交接
 
+> 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../README.zh-CN.md)。
+
 唯一维护目录为 HPTBW-formalization。首读本页和最新检查点，然后按需查符号。不要修改父目录旧副本。原始目标为 HPTBW/Model.lean 中的 Paper.P1，禁止以条件定理、有限截断或只对选定分支的定理替换。
 
 当前主定理已证明。见 [02 主命题](checkpoints/02-p1.md) 和 [03 显式系数](checkpoints/03-growth.md)。[04 双谱支与四阶余项](checkpoints/04-pair.md) 已闭合。最新入口为 HPTBW.SpectralPair，早期条件性入口仅保留为证明步骤。
 
 ## 数学基线
 
-- Creedon 等 (2021)，DOI [10.3390/fluids6040136](https://doi.org/10.3390/fluids6040136)，Zotero TQ5CUBBX。第 10 页式 (49) 后只有文字猜想。量词和极限依据用户最初题面 §6，公式对应原文 (8)–(13)、(19)–(20)、(25)、(29)、(35)、(44)–(51)。全文推导在 [证明稿](../proof/Proof.md)。
+- Creedon 等 (2021)，DOI [10.3390/fluids6040136](https://doi.org/10.3390/fluids6040136)，Zotero TQ5CUBBX。第 10 页式 (49) 后只有文字猜想。量词和极限依据用户最初题面 §6，公式对应原文 (8)–(13)、(19)–(20)、(25)、(29)、(35)、(44)–(51)。全文推导在 [证明稿](archive/proof/Proof.md)。
 - 任意实 α>0，正向 c₀=√(tanh α/α)，I₁=I₂=0，实偶 2π 周期光滑行波，2η̂₁=ε。cη=u+ηu，cu=Kη+u²/2，Kⱼ=tanh(αj)/(αj)，K₀=1。Lean 还要求存在分支，且对每个满足 Branch 的小分支证明结论。Branch 仅要求速度在零连续、绝对 Fourier 和趋零和局部精确方程，因此需局部唯一性或等价的全分支论证。
 - 对每个分支存在 μ₀,μ₂∈ℝ，λ₀,λ₂∈ℂ，μ(ε),Λ(ε)，ε₀>0。m−n=2，λ₀=−iΩ₊(n+μ₀)=−iΩ₋(m+μ₀)≠0。对所有 0<|ε|<ε₀，μ∈[−1/2,1/2)，有非零 v∈H¹_per，L v=Λ v，Re Λ>0。双侧穿孔极限 (μ−μ₀)/ε²→μ₂，(Λ−λ₀)/ε²→λ₂，Re Λ/ε²→Re λ₂>0。阈值依赖深度。L 的乘积导数使用输出 j+μ，H¹ 由 ∑(1+j²)(|v₁ⱼ|²+|v₂ⱼ|²)<∞ 定义。
 - t=tanh α，g=αc₀，w(q)=√(q tanh(αq)/t)。x∈(0,1/2)，w(x)+w(x+2)=2，u=w(x)，s=x+u，u²<x<2−4u+u²。n=−2,m=0,μ₀=−x,λ₀=−igs。F=N/[8x(1−u)(x+u)(x+2)]>0，N 及配方见证明稿 (8)–(9)。SₙSₘ=−g²x²(x+2)²F²/[u(2−u)]，C=√(−SₙSₘ)/2。群速斜率 dₙ=−1+w′(x+2), dₘ=−1−w′(x)，ν=(Bₘₘ−Bₙₙ)/(dₙ−dₘ)。
@@ -20,4 +22,4 @@
 
 ## 恢复命令
 
-Windows PowerShell 在本仓库运行。先查 git status --short 和最新检查点。用 rg -n 定位声明，只读附近行。使用本地锁定缓存时运行 lake --packages=.lake/local-overrides.json build，将完整输出重定向到 .lake，终端只看首个错误与退出码。审计同样使用 lake --packages=.lake/local-overrides.json env lean verification/P1Audit.lean，再对 verification/GrowthAudit.lean 与 verification/PairAudit.lean 重复。异机按 README 准备锁定依赖后去掉覆盖参数。旧日志目录 logs/original 只作历史资料。
+Windows PowerShell 在本仓库运行。先查 git status --short 和最新检查点。用 rg -n 定位声明，只读附近行。使用本地锁定缓存时运行 lake --packages=.lake/local-overrides.json build，将完整输出重定向到 .lake，终端只看首个错误与退出码。审计同样使用 lake --packages=.lake/local-overrides.json env lean verification/P1Audit.lean，再对 verification/GrowthAudit.lean 与 verification/PairAudit.lean 重复。异机按 README 准备锁定依赖后去掉覆盖参数。旧日志目录 research/logs/original 只作历史资料。

@@ -1,6 +1,6 @@
 # 04 · 两条实解析谱支与四阶余项
 
-源码提交 `36a5396b9ebd0d60fe98db12138b27fefa15cc71`。证明入口 [HPTBW.Paper.spectral_pair](../../HPTBW/SpectralPair.lean#L36) 对应[证明稿式 (2)](../../proof/Proof.md)。[原题](../../HPTBW/Model.lean) 的行波条件和线性算子保持不变。
+源码提交 `36a5396b9ebd0d60fe98db12138b27fefa15cc71`。证明入口 [HPTBW.Paper.spectral_pair](../../HPTBW/SpectralPair.lean#L36) 对应[证明稿式 (2)](../archive/proof/Proof.md)。[原题](../../HPTBW/Model.lean) 的行波条件和线性算子保持不变。
 
 ## 结论
 
@@ -28,6 +28,6 @@ C(\alpha)=\frac{g x(x+2)F(x,u)}{2\sqrt{u(2-u)}}>0,
 
 ## 核验
 
-[空目录构建](../../logs/04-pair-build.log) 与[独立导入审计](../../logs/04-pair-audit.log) 均退出 0。54 个项目模块全部重建，复用锁定依赖。逐文件核对源文件、审计入口与依赖配置的哈希，两处审计输出逐字节相同。15 条声明的传递公理仅有 propext、Classical.choice、Quot.sound。源码扫描未发现占位证明或新增公理。
+[空目录构建](../logs/04-pair-build.log) 与[独立导入审计](../logs/04-pair-audit.log) 均退出 0。54 个项目模块全部重建，复用锁定依赖。逐文件核对源文件、审计入口与依赖配置的哈希，两处审计输出逐字节相同。15 条声明的传递公理仅有 propext、Classical.choice、Quot.sound。源码扫描未发现占位证明或新增公理。
 
 按 ARIS 默认 Codex 路由进行同模型族独立只读审查。审读者先反译导出的命题，再核对证明稿式 (2)、(8)、实际证明连接、构建和审计输出，未发现影响结论的差异。审读者未独立编译，跨模型族审读未进行。
