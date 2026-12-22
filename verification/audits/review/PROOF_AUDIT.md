@@ -31,12 +31,12 @@
 1. 存在至少一个 $`S`$ 满足 $`\mathrm{Stokes}_\alpha(S)`$。这个存在量词独立于后面的全称命题。
 2. 存在实数 $`\mu_0,\nu,C`$、复数 $`\lambda_0`$ 和函数 $`\Lambda:\mathbb R\to\mathbb C`$。它们可依赖前面的参数，在挑选任意行波族之前已经固定。
 3. 有 $`\mu_0\in[-1/2,1/2)`$、$`\lambda_0\ne0`$，存在 $`m-n=2`$ 使 $`\lambda_0=-i\Omega_+(n+\mu_0)=-i\Omega_-(m+\mu_0)`$。另给出相差二的两个实际单模态解。$`C>0`$，在双侧去心邻域 $`\Lambda\to\lambda_0`$、$`\mathrm{Re}\,\Lambda/\varepsilon^2\to C`$。
-4. 对**每个**合格 $`S`$，其零振幅值为 $`(0,0,c_0)`$，且存在 $`r_S>0`$，使每个 $`0<|\varepsilon|<r_S`$ 都满足下式。取 $`\mu=\mu_0+\nu\varepsilon^2`$，则
+4. 对**每个**合格 $`S`$，其零振幅值为 $`(0,0,c_0)`$，且存在 $`r_S>0`$，使每个 $`0\lt |\varepsilon|\lt r_S`$ 都满足下式。取 $`\mu=\mu_0+\nu\varepsilon^2`$，则
 
 ```math
  \mu\in[-1/2,1/2),\qquad
  |\Lambda(\varepsilon)|>|\lambda_0|/2,\qquad
- 0< C\varepsilon^2/2\le\mathrm{Re}\,\Lambda(\varepsilon).
+ 0\lt  C\varepsilon^2/2\le\mathrm{Re}\,\Lambda(\varepsilon).
 ```
 
 同一组参数下同时有 `MatrixEigen`、`Eigen`、`Growing`。三者各有自己的存在见证，合取本身不要求向量逐字相同。`Eigen.evolves` 直接使用通量特征对构造时间解，矩阵与通量又经同一系数问题相接。猜想只需要一个非零特征对。
@@ -82,7 +82,7 @@
 
 ## 5　反查碰撞、消元和符号
 
-**标签与非零性。** [Model](../../../HPTBW/Model.lean) 定义 $`\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}`$。取 $`w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}`$，$`q\ge0`$。唯一正根 $`w(x)+w(x+2)=2`$ 满足 $`0<x<1/2`$。$`\mu_0=-x`$、$`n=-2,m=0`$ 给出 $`\lambda_0=-i\alpha c_0(x+w(x))\ne0`$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../../HPTBW/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
+**标签与非零性。** [Model](../../../HPTBW/Model.lean) 定义 $`\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}`$。取 $`w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}`$，$`q\ge0`$。唯一正根 $`w(x)+w(x+2)=2`$ 满足 $`0\lt x\lt 1/2`$。$`\mu_0=-x`$、$`n=-2,m=0`$ 给出 $`\lambda_0=-i\alpha c_0(x+w(x))\ne0`$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../../HPTBW/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
 
 **没有以目标作假设。** 反向调用链如下。每一行左端的输入均由右端提供。
 
@@ -100,11 +100,11 @@
 **独立符号核验。** [Direct](../../../HPTBW/Direct.lean)、[Via](../../../HPTBW/Via.lean)、[Indirect](../../../HPTBW/Indirect.lean) 分别涉及直接作用和补空间回代。隔二模态之间的两次相邻换模必须经过 $`-1`$。本次按算子矩阵重新求逆，不读取旧的验证脚本或其多项式输出，先求两投影，后从所得分子提取判别式。[八项精确恒等式](evidence/algebra.txt) 均通过。令 $`u=w(x)`$，则
 
 ```math
- B_{nm} B_{mn}=-\frac{x^2(x+2)^2 F^2}{4u(2-u)}<0,\qquad
+ B_{nm} B_{mn}=-\frac{x^2(x+2)^2 F^2}{4u(2-u)}\lt 0,\qquad
  C=\alpha c_0\sqrt{-B_{nm}B_{mn}} .
 ```
 
-严格性依赖 $`u^2<x<2-4u+u^2`$ 和[正性恒等式](../../../HPTBW/Sign.lean)，完整消元见证明第 6–7 节。两对角漂移可调平，因为 $`w'(x)+w'(x+2)>0`$。此时行列式为 $`(\delta-\zeta)^2-B_{nm}B_{mn}`$，两根简单且非实。恢复 $`\lambda=-i\alpha c_0(s+\varepsilon^2\zeta)`$，取正虚部根即得正实部。水深趋零或无穷时没有统一严格下界的承诺。
+严格性依赖 $`u^2\lt x\lt 2-4u+u^2`$ 和[正性恒等式](../../../HPTBW/Sign.lean)，完整消元见证明第 6–7 节。两对角漂移可调平，因为 $`w'(x)+w'(x+2)>0`$。此时行列式为 $`(\delta-\zeta)^2-B_{nm}B_{mn}`$，两根简单且非实。恢复 $`\lambda=-i\alpha c_0(s+\varepsilon^2\zeta)`$，取正虚部根即得正实部。水深趋零或无穷时没有统一严格下界的承诺。
 
 
 ## 6　反例和强读法

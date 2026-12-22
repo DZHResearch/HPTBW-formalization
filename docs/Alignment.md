@@ -37,7 +37,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 | (13) 与 [附录 B 第 21 页](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21) | `SmoothEven`、`small`、`Branch` | 光滑实偶、周期 $`2\pi`$、剖面在一致范数下趋零，Lean 由方程推出两列在 $`\ell^1`$ 趋零、速度连续趋向正平方根。式 (13c) 只写平方，附录 B 在 Lemma A3 前选右行波。未把谱展开当成输入。 |
 | [第 5 页 (14)–(20)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5) | `H1`、`linearized`、`Eigen` | 周期矩阵与系数两种形式已由 Lean 证明等价。两分量均保留，卷积先乘后求导。要求非零向量和每个模态的精确等式。通量方向导数和弱乘积法则见第 3 节。 |
 | (18)–(20) 与第 3 节判据 | `Zone` | 原文用闭区间，Lean 用左闭右开区间。实际 $`\mu_0=-x`$ 严格在内部且漂移趋零，端点选择不影响见证。 |
-| [第 6–7 页 (21)–(25)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=6) | `ω`、`Ω`、[`collision`](../HPTBW/Collision.lean#L35) | $`\omega`$ 含波数符号，零处为零。$`n=-2,m=0`$，正、负色散分支在 $`\mu_0`$ 给出同一个非零 $`-i\Omega`$。[$`0<x<1/2`$](../HPTBW/Resonance.lean#L111) 和[其余模态的间隙](../HPTBW/Gap.lean#L57) 另有证明。 |
+| [第 6–7 页 (21)–(25)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=6) | `ω`、`Ω`、[`collision`](../HPTBW/Collision.lean#L35) | $`\omega`$ 含波数符号，零处为零。$`n=-2,m=0`$，正、负色散分支在 $`\mu_0`$ 给出同一个非零 $`-i\Omega`$。[共振根的范围](../HPTBW/Resonance.lean#L111) $`0\lt x\lt 1/2`$ 和[其余模态的间隙](../HPTBW/Gap.lean#L57) 另有证明。 |
 
 ## 3. 周期函数与 Fourier 模型的双向证明
 
@@ -52,7 +52,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 | Fourier 系数由归一化积分定义。绝对可和级数在一致范数下收敛，合成后提取系数得到原序列。相同系数唯一确定连续函数。 | [CircleBase](../HPTBW/CircleBase.lean) |
 | 经典求导对应乘以 $`ij`$，包括零模态。实偶性与实偶系数等价，函数乘积的系数为收敛的卷积。 | [CircleDeriv](../HPTBW/CircleDeriv.lean) 与 [CircleProduct](../HPTBW/CircleProduct.lean) |
 | 光滑性与所有非负整数阶多项式权重下的绝对可和性等价。加权平方和给出绝对和的上界。 | [smooth_iff、sob_bound](../HPTBW/SmoothCircle.lean) |
-| 用任意周期 $`C^1`$ 测试函数的分部积分定义弱导数。对任意 $`L^2`$ 元素，弱导数存在当且仅当 $`\sum_j(1+j^2)\lVert\hat f_j\rVert^2<\infty`$。弱导数唯一且满足精确的 Parseval 范数恒等式。 | [weak_iff、weak_parseval、sobolev_L_iff](../HPTBW/Weak.lean) |
+| 用任意周期 $`C^1`$ 测试函数的分部积分定义弱导数。对任意 $`L^2`$ 元素，弱导数存在当且仅当 $`\sum_j(1+j^2)\lVert\hat f_j\rVert^2\lt \infty`$。弱导数唯一且满足精确的 Parseval 范数恒等式。 | [weak_iff、weak_parseval、sobolev_L_iff](../HPTBW/Weak.lean) |
 | 每个 $`H^1`$ 等价类有唯一连续代表。二分量加权系数向量能还原为周期函数对，保持非零性。 | [continuous_rep](../HPTBW/Multiplier.lean) 与 [pair_H1、pair_surj、pair_ne](../HPTBW/PhysicalEigen.lean) |
 
 ### 3.2 行波分支
