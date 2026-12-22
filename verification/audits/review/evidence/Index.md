@@ -2,23 +2,23 @@
 
 每个文件名指向冻结源码。数字为到主声明的最短边数。表内包括 elaborator 生成的辅助常量。完整直接边见 [TSV](dependencies.tsv)，项目中的全部声明索引见 [coverage.json](coverage.json)。外部库在此处作为信任边界。
 
-## [Physical](../../../Physical.lean)
+## [Physical](../../../../Physical.lean)
 
 - 0 `HPTBW.Physical.any_wavenumber`
 - 1 `HPTBW.Physical.branch_equivalence`
 
-## [Conjecture](../../../Conjecture.lean)
+## [Conjecture](../../../../Conjecture.lean)
 
 - 1 `HPTBW.Paper.any_wavenumber`
 
-## [HPTBW.BranchEquiv](../../../HPTBW/BranchEquiv.lean)
+## [HPTBW.BranchEquiv](../../../../HPTBW/BranchEquiv.lean)
 
 - 1 `HPTBW.Physical.from_fourier`
 - 2 `HPTBW.Physical.to_fourier`
 - 2 `_private.HPTBW.BranchEquiv.0.HPTBW.Physical.decode_small`
 - 3 `_private.HPTBW.BranchEquiv.0.HPTBW.Physical.encode_small`
 
-## [HPTBW.CircleBase](../../../HPTBW/CircleBase.lean)
+## [HPTBW.CircleBase](../../../../HPTBW/CircleBase.lean)
 
 - 1 `HPTBW.Physical.Circle`
 - 1 `HPTBW.Physical.Fn`
@@ -45,7 +45,7 @@
 - 3 `HPTBW.Physical.syn._proof_2`
 - 4 `HPTBW.Physical.syn_sum`
 
-## [HPTBW.CircleProduct](../../../HPTBW/CircleProduct.lean)
+## [HPTBW.CircleProduct](../../../../HPTBW/CircleProduct.lean)
 
 - 1 `HPTBW.Physical.RealEven`
 - 2 `HPTBW.Physical.cf_eq`
@@ -75,7 +75,7 @@
 - 5 `HPTBW.Physical.bar._proof_1`
 - 5 `HPTBW.Physical.flip._proof_1`
 
-## [HPTBW.EquationEight](../../../HPTBW/EquationEight.lean)
+## [HPTBW.EquationEight](../../../../HPTBW/EquationEight.lean)
 
 - 1 `HPTBW.Physical.Stokes`
 - 1 `HPTBW.Physical.stokes_iff`
@@ -89,7 +89,7 @@
 - 3 `_private.HPTBW.EquationEight.0.HPTBW.Physical.zero_deriv_iff`
 - 4 `HPTBW.Physical.Smooth.domain`
 
-## [HPTBW.Evolution](../../../HPTBW/Evolution.lean)
+## [HPTBW.Evolution](../../../../HPTBW/Evolution.lean)
 
 - 1 `HPTBW.Physical.Eigen.evolves`
 - 1 `HPTBW.Physical.Growing`
@@ -111,7 +111,7 @@
 - 3 `HPTBW.Physical.Evolves._proof_3`
 - 3 `HPTBW.Physical.Evolves._proof_7`
 
-## [HPTBW.Model](../../../HPTBW/Model.lean)
+## [HPTBW.Model](../../../../HPTBW/Model.lean)
 
 - 1 `HPTBW.Paper.Branch`
 - 1 `HPTBW.Paper.Collision`
@@ -139,7 +139,7 @@
 - 2 `HPTBW.Paper.ω`
 - 3 `HPTBW.Paper.P1`
 
-## [HPTBW.Multiplier](../../../HPTBW/Multiplier.lean)
+## [HPTBW.Multiplier](../../../../HPTBW/Multiplier.lean)
 
 - 1 `HPTBW.Physical.K`
 - 2 `HPTBW.Physical.K_cf`
@@ -148,7 +148,7 @@
 - 4 `HPTBW.Physical.disp._proof_1`
 - 4 `HPTBW.Physical.disp_exists`
 
-## [HPTBW.Operator](../../../HPTBW/Operator.lean)
+## [HPTBW.Operator](../../../../HPTBW/Operator.lean)
 
 - 1 `HPTBW.Physical.MatrixEigen`
 - 1 `HPTBW.Physical.matrix_iff`
@@ -168,7 +168,7 @@
 - 3 `HPTBW.Physical.output_injective`
 - 4 `HPTBW.Physical.action.eq_1`
 
-## [HPTBW.PhysicalCollision](../../../HPTBW/PhysicalCollision.lean)
+## [HPTBW.PhysicalCollision](../../../../HPTBW/PhysicalCollision.lean)
 
 - 1 `HPTBW.Physical.Mode`
 - 1 `HPTBW.Physical.collision_modes`
@@ -185,7 +185,7 @@
 - 3 `HPTBW.Physical.Mode._proof_7`
 - 3 `_private.HPTBW.PhysicalCollision.0.HPTBW.Physical.sq_omega`
 
-## [HPTBW.PhysicalPDE](../../../HPTBW/PhysicalPDE.lean)
+## [HPTBW.PhysicalPDE](../../../../HPTBW/PhysicalPDE.lean)
 
 - 1 `HPTBW.Physical.Eigen`
 - 1 `HPTBW.Physical.spectrum_iff`
@@ -208,7 +208,7 @@
 - 4 `HPTBW.Physical.rest_iff`
 - 5 `HPTBW.Physical.Rest.eq_1`
 
-## [HPTBW.PhysicalSteady](../../../HPTBW/PhysicalSteady.lean)
+## [HPTBW.PhysicalSteady](../../../../HPTBW/PhysicalSteady.lean)
 
 - 1 `HPTBW.Physical.Branch`
 - 1 `HPTBW.Physical.Family`
@@ -234,7 +234,7 @@
 - 3 `HPTBW.Physical.smooth_match._simp_1_3`
 - 3 `HPTBW.Physical.smooth_match._simp_1_4`
 
-## [HPTBW.Variation](../../../HPTBW/Variation.lean)
+## [HPTBW.Variation](../../../../HPTBW/Variation.lean)
 
 - 1 `HPTBW.Physical.flux₁`
 - 1 `HPTBW.Physical.flux₂`
@@ -245,7 +245,7 @@
 - 3 `HPTBW.Physical.var₁`
 - 3 `HPTBW.Physical.var₂`
 
-## [HPTBW.Collision](../../../HPTBW/Collision.lean)
+## [HPTBW.Collision](../../../../HPTBW/Collision.lean)
 
 - 2 `HPTBW.Paper.freq`
 - 3 `HPTBW.Paper.collision`
@@ -255,21 +255,21 @@
 - 4 `HPTBW.Paper.scale_pos`
 - 5 `HPTBW.Paper.scale_sq`
 
-## [HPTBW.Growth](../../../HPTBW/Growth.lean)
+## [HPTBW.Growth](../../../../HPTBW/Growth.lean)
 
 - 2 `HPTBW.Paper.explicit_growth`
 - 2 `HPTBW.Paper.growth`
 - 3 `HPTBW.Paper.growth._proof_1`
 - 3 `HPTBW.Paper.growth_eq`
 
-## [HPTBW.Main](../../../HPTBW/Main.lean)
+## [HPTBW.Main](../../../../HPTBW/Main.lean)
 
 - 2 `HPTBW.Paper.p1`
 - 3 `HPTBW.Paper.germ_blocks`
 - 4 `HPTBW.Paper.realized_columns`
 - 5 `_private.HPTBW.Main.0.HPTBW.Paper.coupling_sum`
 
-## [HPTBW.PhysicalEigen](../../../HPTBW/PhysicalEigen.lean)
+## [HPTBW.PhysicalEigen](../../../../HPTBW/PhysicalEigen.lean)
 
 - 2 `HPTBW.Physical.Bloch`
 - 2 `HPTBW.Physical.Bloch._proof_1`
@@ -292,7 +292,7 @@
 - 3 `HPTBW.Physical.pair_iff`
 - 4 `_private.HPTBW.PhysicalEigen.0.HPTBW.Physical.cross_eq`
 
-## [HPTBW.Resonance](../../../HPTBW/Resonance.lean)
+## [HPTBW.Resonance](../../../../HPTBW/Resonance.lean)
 
 - 2 `HPTBW.wave`
 - 3 `HPTBW.resonance`
@@ -319,7 +319,7 @@
 - 11 `HPTBW.modes._proof_1_2`
 - 11 `HPTBW.wave_neg`
 
-## [HPTBW.Weak](../../../HPTBW/Weak.lean)
+## [HPTBW.Weak](../../../../HPTBW/Weak.lean)
 
 - 2 `HPTBW.Physical.WeakD`
 - 3 `HPTBW.Physical.D.toWeak`
@@ -341,13 +341,13 @@
 - 7 `_private.HPTBW.Weak.0.HPTBW.Physical.mode_parseval`
 - 8 `_private.HPTBW.Weak.0.HPTBW.Physical.mode_parseval._simp_1_1`
 
-## [HPTBW.Assembly](../../../HPTBW/Assembly.lean)
+## [HPTBW.Assembly](../../../../HPTBW/Assembly.lean)
 
 - 3 `HPTBW.Paper.HasBlocks`
 - 3 `HPTBW.Paper.HasBlocks._proof_1`
 - 4 `HPTBW.Paper.instability_of_blocks`
 
-## [HPTBW.Carrier](../../../HPTBW/Carrier.lean)
+## [HPTBW.Carrier](../../../../HPTBW/Carrier.lean)
 
 - 3 `HPTBW.Paper.symbol.eq_1`
 - 4 `HPTBW.Rop`
@@ -382,7 +382,7 @@
 - 8 `_private.HPTBW.Carrier.0.HPTBW.ratio_decreasing`
 - 8 `_private.HPTBW.Carrier.0.HPTBW.symbol_le_two_pos._proof_1_1`
 
-## [HPTBW.CarrierSymm](../../../HPTBW/CarrierSymm.lean)
+## [HPTBW.CarrierSymm](../../../../HPTBW/CarrierSymm.lean)
 
 - 3 `HPTBW.SymJet`
 - 3 `HPTBW.profileData`
@@ -408,26 +408,26 @@
 - 8 `HPTBW.avg1_even`
 - 8 `_private.HPTBW.CarrierSymm.0.HPTBW.neg_carrier._proof_1_1`
 
-## [HPTBW.CircleDeriv](../../../HPTBW/CircleDeriv.lean)
+## [HPTBW.CircleDeriv](../../../../HPTBW/CircleDeriv.lean)
 
 - 3 `HPTBW.Physical.D.cf_eq`
 - 3 `HPTBW.Physical.D_mode`
 
-## [HPTBW.Existence](../../../HPTBW/Existence.lean)
+## [HPTBW.Existence](../../../../HPTBW/Existence.lean)
 
 - 3 `HPTBW.Paper.Germ.branch`
 - 4 `HPTBW.Paper.Germ`
 - 4 `HPTBW.Paper.Germ._proof_1`
 - 4 `HPTBW.Paper.Germ._proof_2`
 
-## [HPTBW.Extend](../../../HPTBW/Extend.lean)
+## [HPTBW.Extend](../../../../HPTBW/Extend.lean)
 
 - 3 `HPTBW.Paper.of_germ_blocks`
 - 4 `HPTBW.Paper.GermBlocks`
 - 4 `HPTBW.Paper.GermBlocks._proof_1`
 - 4 `HPTBW.Paper.extend`
 
-## [HPTBW.Harmonic](../../../HPTBW/Harmonic.lean)
+## [HPTBW.Harmonic](../../../../HPTBW/Harmonic.lean)
 
 - 3 `HPTBW.harmonicE`
 - 3 `HPTBW.middleGreen`
@@ -452,7 +452,7 @@
 - 5 `_private.HPTBW.Harmonic.0.HPTBW.tanh_step`
 - 6 `_private.HPTBW.Harmonic.0.HPTBW.tanh_add_pos`
 
-## [HPTBW.ProductRule](../../../HPTBW/ProductRule.lean)
+## [HPTBW.ProductRule](../../../../HPTBW/ProductRule.lean)
 
 - 3 `HPTBW.Physical.timesL`
 - 4 `HPTBW.Physical.WeakD.const_mul`
@@ -465,7 +465,7 @@
 - 5 `HPTBW.Physical.timesL_emb`
 - 5 `HPTBW.Physical.timesL_inner`
 
-## [HPTBW.RealGerm](../../../HPTBW/RealGerm.lean)
+## [HPTBW.RealGerm](../../../../HPTBW/RealGerm.lean)
 
 - 3 `HPTBW.symmetric_germ`
 - 4 `_private.HPTBW.RealGerm.0.HPTBW.conjJet`
@@ -477,7 +477,7 @@
 - 4 `_private.HPTBW.RealGerm.0.HPTBW.flipJet._proof_2`
 - 4 `_private.HPTBW.RealGerm.0.HPTBW.flip_G`
 
-## [HPTBW.Schur](../../../HPTBW/Schur.lean)
+## [HPTBW.Schur](../../../../HPTBW/Schur.lean)
 
 - 3 `HPTBW.Blocks`
 - 3 `HPTBW.Blocks.Regular`
@@ -507,7 +507,7 @@
 - 6 `HPTBW.Blocks.regular_reduced`
 - 6 `HPTBW.Blocks.row_lift`
 
-## [HPTBW.Shifted](../../../HPTBW/Shifted.lean)
+## [HPTBW.Shifted](../../../../HPTBW/Shifted.lean)
 
 - 3 `HPTBW.Physical.ksym`
 - 3 `HPTBW.Physical.liftWave`
@@ -522,7 +522,7 @@
 - 5 `HPTBW.Physical.shifted_zero._simp_1_4`
 - 5 `HPTBW.Physical.shifted_zero._simp_1_5`
 
-## [HPTBW.Sign](../../../HPTBW/Sign.lean)
+## [HPTBW.Sign](../../../../HPTBW/Sign.lean)
 
 - 3 `HPTBW.F`
 - 4 `HPTBW.N`
@@ -560,7 +560,7 @@
 - 6 `HPTBW.c._proof_1`
 - 6 `HPTBW.c._proof_2`
 
-## [HPTBW.SmallCircle](../../../HPTBW/SmallCircle.lean)
+## [HPTBW.SmallCircle](../../../../HPTBW/SmallCircle.lean)
 
 - 3 `HPTBW.Physical.small_cf`
 - 4 `_private.HPTBW.SmallCircle.0.HPTBW.Physical.deriv_exists`
@@ -577,7 +577,7 @@
 - 6 `_private.HPTBW.SmallCircle.0.HPTBW.Physical.mass_sum`
 - 6 `_private.HPTBW.SmallCircle.0.HPTBW.Physical.symbol_bound`
 
-## [HPTBW.SmoothCircle](../../../HPTBW/SmoothCircle.lean)
+## [HPTBW.SmoothCircle](../../../../HPTBW/SmoothCircle.lean)
 
 - 3 `HPTBW.Physical.smooth_iff`
 - 3 `HPTBW.Physical.sob_abs`
@@ -590,14 +590,14 @@
 - 5 `_private.HPTBW.SmoothCircle.0.HPTBW.Physical.invWt_sum`
 - 5 `_private.HPTBW.SmoothCircle.0.HPTBW.Physical.syn_eval`
 
-## [HPTBW.Split](../../../HPTBW/Split.lean)
+## [HPTBW.Split](../../../../HPTBW/Split.lean)
 
 - 3 `HPTBW.Blocks.complex_split`
 - 3 `HPTBW.Blocks.root`
 - 4 `HPTBW.Blocks.root.eq_1`
 - 4 `HPTBW.Blocks.root_im`
 
-## [HPTBW.Steady](../../../HPTBW/Steady.lean)
+## [HPTBW.Steady](../../../../HPTBW/Steady.lean)
 
 - 3 `HPTBW.Paper.stokes`
 - 4 `HPTBW.Paper.pr`
@@ -618,7 +618,7 @@
 - 7 `HPTBW.Paper.vel.eq_1`
 - 8 `HPTBW.profileData.eq_1`
 
-## [HPTBW.Transfer](../../../HPTBW/Transfer.lean)
+## [HPTBW.Transfer](../../../../HPTBW/Transfer.lean)
 
 - 3 `HPTBW.Paper.Chart`
 - 3 `HPTBW.Paper.Chart.domain`
@@ -635,7 +635,7 @@
 - 5 `HPTBW.Paper.transfer`
 - 7 `HPTBW.Paper.shift.eq_1`
 
-## [HPTBW.Uniqueness](../../../HPTBW/Uniqueness.lean)
+## [HPTBW.Uniqueness](../../../../HPTBW/Uniqueness.lean)
 
 - 3 `HPTBW.Paper.local_unique`
 - 4 `_private.HPTBW.Uniqueness.0.HPTBW.Paper.small_norm`
@@ -663,7 +663,7 @@
 - 7 `_private.HPTBW.Uniqueness.0.HPTBW.Paper.smul_diff`
 - 8 `_private.HPTBW.Uniqueness.0.HPTBW.Paper.conv_diff._abel_1_1`
 
-## [HPTBW.Waves](../../../HPTBW/Waves.lean)
+## [HPTBW.Waves](../../../../HPTBW/Waves.lean)
 
 - 3 `HPTBW.Data.G`
 - 3 `HPTBW.Data.Jet`
@@ -686,7 +686,7 @@
 - 5 `HPTBW.Data.rhs._proof_1`
 - 5 `HPTBW.Data.μ`
 
-## [HPTBW.Weight](../../../HPTBW/Weight.lean)
+## [HPTBW.Weight](../../../../HPTBW/Weight.lean)
 
 - 3 `HPTBW.W`
 - 4 `HPTBW.unpack`
@@ -708,7 +708,7 @@
 - 9 `HPTBW.unpack_norm_le`
 - 9 `HPTBW.wt.eq_1`
 
-## [HPTBW.WeightedConv](../../../HPTBW/WeightedConv.lean)
+## [HPTBW.WeightedConv](../../../../HPTBW/WeightedConv.lean)
 
 - 3 `HPTBW.Paper.conv.eq_1`
 - 4 `HPTBW.conjW`
@@ -747,7 +747,7 @@
 - 7 `HPTBW.wc_comm`
 - 8 `HPTBW.unpack_cross`
 
-## [HPTBW.BaseInverse](../../../HPTBW/BaseInverse.lean)
+## [HPTBW.BaseInverse](../../../../HPTBW/BaseInverse.lean)
 
 - 4 `HPTBW.WOp2`
 - 5 `HPTBW.WOp2._proof_1`
@@ -771,7 +771,7 @@
 - 9 `_private.HPTBW.BaseInverse.0.HPTBW.endBlock_bijective`
 - 10 `_private.HPTBW.BaseInverse.0.HPTBW.endInv`
 
-## [HPTBW.Coupling](../../../HPTBW/Coupling.lean)
+## [HPTBW.Coupling](../../../../HPTBW/Coupling.lean)
 
 - 4 `HPTBW.Bmn`
 - 4 `HPTBW.Bnm`
@@ -805,7 +805,7 @@
 - 6 `HPTBW.commonFactor_eq_F`
 - 6 `HPTBW.projection_eq`
 
-## [HPTBW.Factory](../../../HPTBW/Factory.lean)
+## [HPTBW.Factory](../../../../HPTBW/Factory.lean)
 
 - 4 `HPTBW.PencilData`
 - 4 `HPTBW.PencilData.blocks`
@@ -840,7 +840,7 @@
 - 7 `HPTBW.PencilData.sr`
 - 7 `HPTBW.PencilData.tv`
 
-## [HPTBW.FullPencil](../../../HPTBW/FullPencil.lean)
+## [HPTBW.FullPencil](../../../../HPTBW/FullPencil.lean)
 
 - 4 `HPTBW.Paper.FullPencil`
 - 4 `HPTBW.Paper.FullPencil.M`
@@ -880,12 +880,12 @@
 - 7 `_private.HPTBW.FullPencil.0.HPTBW.Paper.tile._proof_4`
 - 7 `_private.HPTBW.FullPencil.0.HPTBW.Paper.tile._proof_5`
 
-## [HPTBW.Implicit](../../../HPTBW/Implicit.lean)
+## [HPTBW.Implicit](../../../../HPTBW/Implicit.lean)
 
 - 4 `HPTBW.implicitRoot_slice`
 - 5 `HPTBW.implicitRoot`
 
-## [HPTBW.Multipliers](../../../HPTBW/Multipliers.lean)
+## [HPTBW.Multipliers](../../../../HPTBW/Multipliers.lean)
 
 - 4 `HPTBW.WSeq`
 - 5 `HPTBW.multiplier`
@@ -907,7 +907,7 @@
 - 9 `_private.HPTBW.Multipliers.0.HPTBW.quotient_family`
 - 9 `_private.HPTBW.Multipliers.0.HPTBW.shifted_tanh`
 
-## [HPTBW.Normal](../../../HPTBW/Normal.lean)
+## [HPTBW.Normal](../../../../HPTBW/Normal.lean)
 
 - 4 `HPTBW.Data.flow`
 - 4 `HPTBW.Data.surface`
@@ -917,7 +917,7 @@
 - 7 `HPTBW.Data.linear_part`
 - 8 `HPTBW.Data.balance`
 
-## [HPTBW.Raw](../../../HPTBW/Raw.lean)
+## [HPTBW.Raw](../../../../HPTBW/Raw.lean)
 
 - 4 `HPTBW.rawD`
 - 4 `HPTBW.rawD_tendsto`
@@ -940,7 +940,7 @@
 - 6 `_private.HPTBW.Raw.0.HPTBW.raw_uu`
 - 6 `_private.HPTBW.Raw.0.HPTBW.raw_ηu`
 
-## [HPTBW.Realize](../../../HPTBW/Realize.lean)
+## [HPTBW.Realize](../../../../HPTBW/Realize.lean)
 
 - 4 `HPTBW.Paper.FullPencil.chart`
 - 4 `HPTBW.Paper.FullPencil.data`
@@ -964,7 +964,7 @@
 - 6 `HPTBW.Paper.FullPencil.data._proof_8`
 - 6 `HPTBW.Paper.FullPencil.rows_apply`
 
-## [HPTBW.Wiener](../../../HPTBW/Wiener.lean)
+## [HPTBW.Wiener](../../../../HPTBW/Wiener.lean)
 
 - 4 `HPTBW.Wiener`
 - 4 `HPTBW.convL`
@@ -1003,7 +1003,7 @@
 - 10 `_private.HPTBW.Wiener.0.HPTBW.shift_bound`
 - 10 `_private.HPTBW.Wiener.0.HPTBW.shifted_hasSum`
 
-## [HPTBW.Direct](../../../HPTBW/Direct.lean)
+## [HPTBW.Direct](../../../../HPTBW/Direct.lean)
 
 - 5 `HPTBW.Paper.FullPencil.direct`
 - 5 `HPTBW.Paper.FullPencil.directDiag`
@@ -1012,7 +1012,7 @@
 - 6 `HPTBW.Paper.FullPencil.directOff._proof_1`
 - 6 `_private.HPTBW.Direct.0.HPTBW.Paper.FullPencil.direct_row`
 
-## [HPTBW.Endpoints](../../../HPTBW/Endpoints.lean)
+## [HPTBW.Endpoints](../../../../HPTBW/Endpoints.lean)
 
 - 5 `HPTBW.pencil`
 - 6 `HPTBW.Endpoint`
@@ -1020,17 +1020,17 @@
 - 7 `_private.HPTBW.Endpoints.0.HPTBW.endpoint_of_dispersion`
 - 8 `_private.HPTBW.Endpoints.0.HPTBW.endpoint_of_factor`
 
-## [HPTBW.Fixed](../../../HPTBW/Fixed.lean)
+## [HPTBW.Fixed](../../../../HPTBW/Fixed.lean)
 
 - 5 `HPTBW.fixed_germ`
 
-## [HPTBW.Indirect](../../../HPTBW/Indirect.lean)
+## [HPTBW.Indirect](../../../../HPTBW/Indirect.lean)
 
 - 5 `HPTBW.Paper.FullPencil.indirect`
 - 5 `HPTBW.Paper.FullPencil.indirect_rows`
 - 6 `HPTBW.Paper.FullPencil.indirect._proof_1`
 
-## [HPTBW.Projections](../../../HPTBW/Projections.lean)
+## [HPTBW.Projections](../../../../HPTBW/Projections.lean)
 
 - 5 `HPTBW.J`
 - 5 `HPTBW.JN1V`
@@ -1061,7 +1061,7 @@
 - 7 `_private.HPTBW.Projections.0.HPTBW.readLine_zero`
 - 8 `_private.HPTBW.Projections.0.HPTBW.insertLine_apply`
 
-## [HPTBW.Residual](../../../HPTBW/Residual.lean)
+## [HPTBW.Residual](../../../../HPTBW/Residual.lean)
 
 - 5 `HPTBW.Paper.emit`
 - 6 `HPTBW.Paper.emit_H1`
@@ -1073,7 +1073,7 @@
 - 7 `_private.HPTBW.Residual.0.HPTBW.Paper.cross_vel`
 - 7 `_private.HPTBW.Residual.0.HPTBW.Paper.scaledK_restore`
 
-## [HPTBW.Via](../../../HPTBW/Via.lean)
+## [HPTBW.Via](../../../../HPTBW/Via.lean)
 
 - 5 `HPTBW.Paper.midResponse`
 - 6 `HPTBW.Paper.via_modes`
@@ -1086,7 +1086,7 @@
 - 7 `_private.HPTBW.Via.0.HPTBW.Paper.outer_response`
 - 8 `HPTBW.Paper.midResponse.eq_1`
 
-## [HPTBW.CarrierSquares](../../../HPTBW/CarrierSquares.lean)
+## [HPTBW.CarrierSquares](../../../../HPTBW/CarrierSquares.lean)
 
 - 6 `HPTBW.unpack_wc_phi`
 - 8 `HPTBW.scaledK.eq_1`
@@ -1102,18 +1102,18 @@
 - 9 `HPTBW.unpack_square._proof_1_6`
 - 9 `_private.HPTBW.CarrierSquares.0.HPTBW.square_smul`
 
-## [HPTBW.Drift](../../../HPTBW/Drift.lean)
+## [HPTBW.Drift](../../../../HPTBW/Drift.lean)
 
 - 6 `HPTBW.drift_m`
 - 6 `HPTBW.drift_n`
 - 7 `HPTBW.dispersion_derivative`
 - 8 `_private.HPTBW.Drift.0.HPTBW.wave_sq_scaledK`
 
-## [HPTBW.Limits](../../../HPTBW/Limits.lean)
+## [HPTBW.Limits](../../../../HPTBW/Limits.lean)
 
 - 6 `HPTBW.Paper.finish`
 
-## [HPTBW.Second](../../../HPTBW/Second.lean)
+## [HPTBW.Second](../../../../HPTBW/Second.lean)
 
 - 6 `HPTBW.secondEta`
 - 6 `HPTBW.secondFlow`
@@ -1126,7 +1126,7 @@
 - 7 `_private.HPTBW.Second.0.HPTBW.second_values`
 - 8 `_private.HPTBW.Second.0.HPTBW.second_profile`
 
-## [HPTBW.SpectralFamily](../../../HPTBW/SpectralFamily.lean)
+## [HPTBW.SpectralFamily](../../../../HPTBW/SpectralFamily.lean)
 
 - 6 `HPTBW.spectral_family`
 - 7 `HPTBW.spectral_family._abel_1_1`
@@ -1136,7 +1136,7 @@
 - 8 `HPTBW.differentiable_scaledK`
 - 8 `_private.HPTBW.SpectralFamily.0.HPTBW.entry_deriv`
 
-## [HPTBW.Gap](../../../HPTBW/Gap.lean)
+## [HPTBW.Gap](../../../../HPTBW/Gap.lean)
 
 - 7 `HPTBW.blockInv`
 - 8 `HPTBW.blockApply`
@@ -1156,42 +1156,42 @@
 - 10 `HPTBW.uniform_gap._proof_1_1`
 - 10 `HPTBW.wave_sq_all`
 
-## [HPTBW.AnalyticDet](../../../HPTBW/AnalyticDet.lean)
+## [HPTBW.AnalyticDet](../../../../HPTBW/AnalyticDet.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.AnalyticSplit](../../../HPTBW/AnalyticSplit.lean)
+## [HPTBW.AnalyticSplit](../../../../HPTBW/AnalyticSplit.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.Complement](../../../HPTBW/Complement.lean)
+## [HPTBW.Complement](../../../../HPTBW/Complement.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.EvenRoot](../../../HPTBW/EvenRoot.lean)
+## [HPTBW.EvenRoot](../../../../HPTBW/EvenRoot.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.Fourier](../../../HPTBW/Fourier.lean)
+## [HPTBW.Fourier](../../../../HPTBW/Fourier.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.Mirror](../../../HPTBW/Mirror.lean)
+## [HPTBW.Mirror](../../../../HPTBW/Mirror.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.Parity](../../../HPTBW/Parity.lean)
+## [HPTBW.Parity](../../../../HPTBW/Parity.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.QuarticBound](../../../HPTBW/QuarticBound.lean)
+## [HPTBW.QuarticBound](../../../../HPTBW/QuarticBound.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.Reverse](../../../HPTBW/Reverse.lean)
+## [HPTBW.Reverse](../../../../HPTBW/Reverse.lean)
 
 不在此证明项的传递闭包中。
 
-## [HPTBW.SpectralPair](../../../HPTBW/SpectralPair.lean)
+## [HPTBW.SpectralPair](../../../../HPTBW/SpectralPair.lean)
 
 不在此证明项的传递闭包中。

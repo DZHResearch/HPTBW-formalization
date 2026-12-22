@@ -9,7 +9,7 @@
 |Sign.sign → Coupling.projection_signs → Harmonic.physical_signs|共振域、双曲加法、二阶谐波和中间模态逆|核验有限耦合，仍需与实际算子系数相等|
 |Gap.uniform_gap, blockInv_bound + Fourier + Endpoints → Complement.complement_inverse, rescale_id|全部整数模态、非共振逆界、共振方向约束|编译通过，零振幅补空间 L²→H¹|
 |Schur.kernel_iff, regular_det + Implicit.implicitRoot_slice → Split.complex_split → Transfer.transfer|Banach 分块正则、原算子因子分解与两列|有条件核验，未构造所需全部输入|
-|Limits.finish → Assembly.sufficient|上述结果、Existence、Realization|条件定理，见 logs/axioms.log|
+|Limits.finish → Assembly.sufficient|上述结果、Existence、Realization|条件定理，见 research/logs/axioms.log|
 |Wiener + Weight + WeightedConv + Carrier + Waves + Fixed → RealGerm.symmetric_germ → Steady.steady_germ|解析局部固定点、反射与共轭、二次谐波|编译通过，需合成 Branch|
 |BaseInverse.stabil_isUnit, SpectralFamily.spectral_family|带权 ℓ¹、除以 q 后的对角符号|已编译，需接入具体谱块|
 |Raw.raw_eqs → Uniqueness.residual_diff|任意 Branch 的卷积与差估计|只有差估计，尚待局部唯一性|
