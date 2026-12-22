@@ -4,14 +4,14 @@
 
 ## 命题与范围
 
-任取正波数 $\kappa$ 与正水深 $h_0$，设 $\alpha=\kappa h_0$。行波采用[原文式 (8)–(13) 和 Remark 1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) 的零积分常数、光滑实偶周期剖面与基频振幅归一化，取正相速度极限。剖面一致趋零。Lean 先证明分支存在，再给出对每条这样的分支都适用的谱曲线。对固定参数和分支，所有充分小的正负非零振幅都满足
+任取正波数 $`\kappa`$ 与正水深 $`h_0`$，设 $`\alpha=\kappa h_0`$。行波采用[原文式 (8)–(13) 和 Remark 1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) 的零积分常数、光滑实偶周期剖面与基频振幅归一化，取正相速度极限。剖面一致趋零。Lean 先证明分支存在，再给出对每条这样的分支都适用的谱曲线。对固定参数和分支，所有充分小的正负非零振幅都满足
 
-$$
+```math
 \mu=\mu_0+\nu\varepsilon^2,\qquad
 \Lambda\to\lambda_0\ne0,\qquad
 \frac{\mathrm{Re}\,\Lambda}{\varepsilon^2}\to C>0,\qquad
 \mathrm{Re}\,\Lambda\geq \tfrac12 C\varepsilon^2.
-$$
+```
 
 允许小振幅阈值依赖参数和分支。碰撞的两整数模态之差等于 2。每个背景波数只需找到一个合适的 Floquet 参数，证明无需覆盖所有扰动波数。
 
@@ -21,14 +21,14 @@ $$
 |---|---|
 | 原论文物理空间方程 | [Equation8 与 Stokes](../../HPTBW/EquationEight.lean#L23) 写出无量纲式 (8) 的定常微分方程、两通量均值和分支条件。[Tangent](../../HPTBW/PhysicalPDE.lean#L39) 对 Bloch 方向的通量求导。式 (1)、(7) 到 (8) 的换元未形式化。 |
 | Fourier 等价 | [branch_equivalence](../../Physical.lean#L15) 给出零附近的分支双向对应。[action_iff 和 matrix_iff](../../HPTBW/Operator.lean#L63) 先对整个弱导数定义域证明算子作用等价，再处理特征方程。[spectrum_iff](../../HPTBW/PhysicalPDE.lean#L100) 处理通量线性化。|
-| 无限维 Fourier 算子 | [Model](../../HPTBW/Model.lean#L14) 的向量在全体整数上定义，卷积为无穷和，两分量满足完整 $H^1$ 加权平方可和条件。[向量重建](../../HPTBW/PhysicalEigen.lean#L44) 保留非零性。|
+| 无限维 Fourier 算子 | [Model](../../HPTBW/Model.lean#L14) 的向量在全体整数上定义，卷积为无穷和，两分量满足完整 $`H^1`$ 加权平方可和条件。[向量重建](../../HPTBW/PhysicalEigen.lean#L44) 保留非零性。|
 | 严格谱约化 | [补空间可逆性](../../HPTBW/BaseInverse.lean#L133)、[实际约化矩阵](../../HPTBW/Main.lean#L19)、[残差与重建](../../HPTBW/Realize.lean#L46) 和 [回代](../../HPTBW/Transfer.lean#L40) 保证约化所得解满足原无限维特征方程。这里只需构造增长特征对，无需证明约化覆盖全谱。|
-| 全参数代数正性 | [resonance](../../HPTBW/Resonance.lean#L111) 确立参数范围，[numerator_pos](../../HPTBW/Sign.lean#L36) 给出严格代数不等式。[physical_signs](../../HPTBW/Harmonic.lean#L146) 证明实际耦合项异号，[growth_eq](../../HPTBW/Growth.lean#L12) 得到正增长系数。未逐式核对作者补充文件中带符号的 $\mathcal S_2$。|
+| 全参数代数正性 | [resonance](../../HPTBW/Resonance.lean#L111) 确立参数范围，[numerator_pos](../../HPTBW/Sign.lean#L36) 给出严格代数不等式。[physical_signs](../../HPTBW/Harmonic.lean#L146) 证明实际耦合项异号，[growth_eq](../../HPTBW/Growth.lean#L12) 得到正增长系数。未逐式核对作者补充文件中带符号的 $`\mathcal S_2`$。|
 | 二阶高频谱不稳定性 | [Fourier 推论](../../Conjecture.lean#L12) 与[周期函数主定理](../../Physical.lean#L38) 给出非零碰撞、远离原点的下界、二阶正极限和真实特征对。[Eigen.evolves](../../HPTBW/Evolution.lean#L54) 证明线性 Bloch 解的范数按指数增长。|
 
 ## 反例排查与边界
 
-- 空分支、零向量和原点调制失稳分别被分支存在性、非零特征向量及 $|\Lambda|>|\lambda_0|/2$ 排除。振幅不为零时第一 Fourier 系数也不为零。
+- 空分支、零向量和原点调制失稳分别被分支存在性、非零特征向量及 $`|\Lambda|>|\lambda_0|/2`$ 排除。振幅不为零时第一 Fourier 系数也不为零。
 - [local_unique](../../HPTBW/Uniqueness.lean#L194) 与 [explicit_growth](../../HPTBW/Growth.lean#L43) 将构造所得结果推广到所有题设分支。只用主定理即可得实部二阶正极限，复二阶商的极限另见 explicit_growth。
 - 要主张有量纲实线算子上的完整谱分解，仍需形式化尺度变换和全实线 Floquet 理论。闭合谱岛、全谱最大增长率、任意积分常数和非线性失稳也超出本命题。
 - 早期私有工作树 HPTBW-formalization 中缺少两个同名推论。周期函数发布版使用 `import Physical`，同时可见 `HPTBW.Paper.any_wavenumber` 和 `HPTBW.Physical.any_wavenumber`。

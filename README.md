@@ -8,23 +8,23 @@ For every positive wavenumber, a sufficiently small, nonzero HPT–BW Stokes wav
 
 ## The problem
 
-At zero amplitude, two Fourier modes whose indices differ by $p=2$ share a nonzero imaginary eigenvalue. As the amplitude increases from zero, can this collision produce an unstable eigenvalue at **every** wavenumber?
+At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. As the amplitude increases from zero, can this collision produce an unstable eigenvalue at **every** wavenumber?
 
 In [§4, immediately after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10), the authors reported numerical evidence that the coupling coefficient stays positive. They conjectured that the instability occurs at second order for all wavenumbers.
 
 ## The result
 
-Fix a wavenumber $\kappa>0$ and depth $h_0>0$, and set $\alpha=\kappa h_0$. Consider smooth, real, even, right-traveling waves with both integration constants set to zero. The [main theorem](Physical.lean#L38) establishes existence of such a branch and proves instability on every such small branch.
+Fix a wavenumber $`\kappa>0`$ and depth $`h_0>0`$, and set $`\alpha=\kappa h_0`$. Consider smooth, real, even, right-traveling waves with both integration constants set to zero. The [main theorem](Physical.lean#L38) establishes existence of such a branch and proves instability on every such small branch.
 
-For all sufficiently small nonzero amplitudes $\varepsilon$ of either sign, the [two spectral branches](Physical.lean#L70) share a Bloch parameter $\mu=\mu_0+\nu\varepsilon^2$. Their real parts satisfy
+For all sufficiently small nonzero amplitudes $`\varepsilon`$ of either sign, the [two spectral branches](Physical.lean#L70) share a Bloch parameter $`\mu=\mu_0+\nu\varepsilon^2`$. Their real parts satisfy
 
-$$
+```math
 \mathrm{Re}\,\lambda_\pm(\varepsilon)
 = \pm C(\alpha)\varepsilon^2 + O_\alpha(\varepsilon^4),
 \qquad C(\alpha)>0.
-$$
+```
 
-One perturbation grows and the other decays. Both eigenvalues approach the same nonzero imaginary limit, which separates this instability from one near the origin. The amplitude threshold can depend on the branch and on $\alpha$.
+One perturbation grows and the other decays. Both eigenvalues approach the same nonzero imaginary limit, which separates this instability from one near the origin. The amplitude threshold can depend on the branch and on $`\alpha`$.
 
 The proof uses the nondimensional equations (8)–(12) and the Bloch criterion (19)–(20) of the [original paper](https://doi.org/10.3390/fluids6040136). Its scope excludes a global spectral decomposition on the real line, a description of the entire instability curve, and nonlinear instability.
 
@@ -32,7 +32,7 @@ The proof uses the nondimensional equations (8)–(12) and the Bloch criterion (
 
 1. **Pass to Fourier coefficients.** [Branch equivalence](Physical.lean#L15) translates the periodic wave equations. The [Sobolev characterization](HPTBW/Weak.lean) and [operator identities](HPTBW/Operator.lean) put the Bloch eigenproblem in the same representation.
 2. **Isolate the two colliding modes.** The proof keeps every integer mode. Inverting the operator on the complementary space reduces the eigenvalue problem to a two-dimensional system.
-3. **Prove strict growth.** An algebraic sign argument gives a positive growth coefficient for every $\alpha>0$. The [Fourier theorem](Conjecture.lean) yields the unstable branch. [Eigenvalue equivalence](HPTBW/PhysicalPDE.lean) then recovers a nonzero periodic $H^1$ eigenfunction and the main theorem gives its time evolution.
+3. **Prove strict growth.** An algebraic sign argument gives a positive growth coefficient for every $`\alpha>0`$. The [Fourier theorem](Conjecture.lean) yields the unstable branch. [Eigenvalue equivalence](HPTBW/PhysicalPDE.lean) then recovers a nonzero periodic $`H^1`$ eigenfunction and the main theorem gives its time evolution.
 
 ## Verification
 
