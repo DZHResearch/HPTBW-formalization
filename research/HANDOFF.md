@@ -1,4 +1,6 @@
-# HPT–BW P1 研究交接
+# HPT–BW 研究交接
+
+P2 独立入口为 [HPTBW/P2.lean](../HPTBW/P2.lean)，见[定理与证明](../docs/P2.md)及[核验记录](checkpoints/05-isola.md)。P1 仍从 Physical.lean 和 HPTBW/Main.lean 单独导入。下文为 P1 的历史交接。
 
 > 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../README.zh-CN.md)。
 

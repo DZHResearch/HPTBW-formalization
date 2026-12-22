@@ -24,7 +24,11 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 
 正号对应增长模态，负号对应衰减模态。振幅趋于零时，两条谱支趋于同一个非零纯虚特征值。这也解释了这里的“高频”与原点附近失稳的区别。
 
-时间采用原论文式（8）的无量纲尺度。定理讨论式（19）至（20）的线性布洛赫谱问题，范围不含完整失稳曲线、实线上的全局谱分解或非线性失稳。
+时间采用原论文式（8）的无量纲尺度。P1 讨论式（19）至（20）的线性布洛赫谱问题。实线上的全局谱分解和非线性失稳另属其他问题。
+
+## P2 · 局部高频谱孤岛
+
+[独立定理 P2](HPTBW/P2.lean) 让布洛赫参数在二阶尺度上变化，给出碰撞附近固定谱窗内全部周期特征值的二次方程。两条谱弧仅在两个端点相交。失稳区间宽度和岛上最大增长率均与振幅平方同阶。缩放后的曲线趋于一个非退化椭圆。见[参数定义、证明和适用范围](docs/P2.md)。P1 的原始证明保持不变。
 
 ## 证明思路
 
@@ -35,6 +39,8 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 可依次阅读[数学证明](docs/Proof.md)、[论文与 Lean 逐项对照](docs/Alignment.md)和[证明结构索引](docs/README.md)。
 
 ## 机器核验
+
+P2 的构建、公理和回放范围见[谱孤岛核验记录](research/checkpoints/05-isola.md)。下表保留 P1 发布版记录。
 
 | 检查项 | 记录结果 |
 | --- | --- |
@@ -52,6 +58,7 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 lake exe cache get
 lake build
 lake env lean verification/Audit.lean
+lake env lean verification/P2Audit.lean
 ```
 
 只构建主定理及其依赖时，第二条命令可改为 `lake build Physical`。另见[傅里叶空间定理](Conjecture.lean)、[研究历史](research/README.md)和[冻结版本说明](FREEZE.md)。

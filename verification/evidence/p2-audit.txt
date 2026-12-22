@@ -1,0 +1,160 @@
+def HPTBW.Physical.P2 : Prop :=
+∀ (α : ℝ),
+  0 < α →
+    (∃ S, HPTBW.Physical.Stokes α S) ∧
+      ∃ x,
+        0 < x ∧
+          x < 1 / 2 ∧
+            HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 ∧
+              HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+                ∀ (S : HPTBW.Physical.Family), HPTBW.Physical.Stokes α S → HPTBW.Physical.Isola α x S
+def HPTBW.Physical.Isola : ℝ → ℝ → HPTBW.Physical.Family → Prop :=
+fun α x S =>
+  ∃ ν L D B C r a b h d,
+    0 < L ∧
+      B < 0 ∧
+        0 < C ∧
+          HPTBW.Paper.scale α * C = HPTBW.Paper.growth α x ∧
+            0 < r ∧
+              Filter.Tendsto a (nhdsWithin 0 {0}ᶜ) (nhds (ν - L)) ∧
+                Filter.Tendsto b (nhdsWithin 0 {0}ᶜ) (nhds (ν + L)) ∧
+                  (∀ (η : ℝ),
+                      0 < η →
+                        ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                          ∀ t ∈ Set.Icc (ν - 2 * L) (ν + 2 * L),
+                            |h e t - (D + B * (t - ν))| < η ∧ |d e t - C ^ 2 * (1 - ((t - ν) / L) ^ 2)| < η) ∧
+                    (∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                        have I := Set.Icc (ν - 2 * L) (ν + 2 * L);
+                        ν - 2 * L < a e ∧
+                          a e < ν ∧
+                            ν < b e ∧
+                              b e < ν + 2 * L ∧
+                                ContinuousOn (h e) I ∧
+                                  StrictAntiOn (h e) I ∧
+                                    ContinuousOn (d e) I ∧
+                                      (∀ t ∈ I,
+                                          HPTBW.Paper.Zone (-x + t * e ^ 2) ∧
+                                            (0 < d e t ↔ t ∈ Set.Ioo (a e) (b e)) ∧
+                                              (d e t = 0 ↔ t = a e ∨ t = b e) ∧
+                                                ∀ (z : ℂ),
+                                                  HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2)
+                                                        (HPTBW.Physical.localPoint α x e z) ∧
+                                                      ‖↑e ^ 2 * z‖ < r ↔
+                                                    (z - ↑(h e t)) ^ 2 = -↑(d e t)) ∧
+                                        ∃ m ∈ Set.Icc (a e) (b e), ∀ t ∈ Set.Icc (a e) (b e), d e t ≤ d e m) ∧
+                      ∀ (η : ℝ),
+                        0 < η →
+                          ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            ∀ m ∈ Set.Icc (a e) (b e),
+                              (∀ t ∈ Set.Icc (a e) (b e), d e t ≤ d e m) →
+                                |HPTBW.Paper.scale α * √(d e m) - HPTBW.Paper.growth α x| < η ∧ |m - ν| < η
+def HPTBW.Physical.localPoint : ℝ → ℝ → ℝ → ℂ → ℂ :=
+fun α x e z => HPTBW.Paper.freq α x + ↑e ^ 2 * HPTBW.Paper.shift α z
+def HPTBW.Physical.Oval : ℝ → ℝ → ℝ → HPTBW.Physical.Family → Prop :=
+fun α x e S =>
+  ∃ a b P M,
+    a < b ∧
+      ContinuousOn P (Set.Icc a b) ∧
+        ContinuousOn M (Set.Icc a b) ∧
+          Set.InjOn P (Set.Icc a b) ∧
+            Set.InjOn M (Set.Icc a b) ∧
+              (∀ t ∈ Set.Icc a b, ∀ u ∈ Set.Icc a b, P t = M u ↔ t = u ∧ (t = a ∨ t = b)) ∧
+                ∀ t ∈ Set.Icc a b,
+                  HPTBW.Paper.Zone (-x + t * e ^ 2) ∧
+                    HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2) (P t) ∧
+                      HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2) (M t) ∧
+                        (P t).re = -(M t).re ∧ (0 < (P t).re ↔ t ∈ Set.Ioo a b)
+def HPTBW.Physical.Ellipse : ℝ → ℝ → HPTBW.Physical.Family → Prop :=
+fun α x S =>
+  ∃ ν L D B C a b X Y,
+    0 < L ∧
+      B < 0 ∧
+        0 < C ∧
+          HPTBW.Paper.scale α * C = HPTBW.Paper.growth α x ∧
+            Filter.Tendsto a (nhdsWithin 0 {0}ᶜ) (nhds (ν - L)) ∧
+              Filter.Tendsto b (nhdsWithin 0 {0}ᶜ) (nhds (ν + L)) ∧
+                (∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                    a e < b e ∧
+                      ∀ s ∈ Set.Icc (-1) 1,
+                        have μ := -x + HPTBW.Physical.blend a b e s * e ^ 2;
+                        HPTBW.Paper.Zone μ ∧
+                          ∀ (σ : ℝ),
+                            σ ^ 2 = 1 →
+                              HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) μ
+                                (HPTBW.Paper.freq α x +
+                                  ↑e ^ 2 * ↑(HPTBW.Paper.scale α) * (↑σ * ↑(X e s) + Complex.I * ↑(Y e s)))) ∧
+                  ∀ (η : ℝ),
+                    0 < η →
+                      ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                        ∀ s ∈ Set.Icc (-1) 1, |X e s - C * √(1 - s ^ 2)| < η ∧ |Y e s + (D + B * L * s)| < η
+def HPTBW.Physical.Stokes : ℝ → HPTBW.Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            HPTBW.Physical.Smooth (S.η e) ∧
+              HPTBW.Physical.RealEven (S.η e) ∧
+                HPTBW.Physical.Smooth (S.u e) ∧
+                  HPTBW.Physical.RealEven (S.u e) ∧
+                    2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧ HPTBW.Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Eigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    HPTBW.Physical.Domain h ∧
+      HPTBW.Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          HPTBW.Physical.Tangent α c η u μ h r P Q ∧
+            HPTBW.Physical.Bloch α μ P (z • HPTBW.Physical.emb h) ∧
+              HPTBW.Physical.Bloch α μ Q (z • HPTBW.Physical.emb r)
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  HPTBW.Paper.Zone μ₀ ∧
+    lam₀ ≠ 0 ∧
+      ∃ n m,
+        m - n = 2 ∧
+          lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α (-1) (↑m + μ₀))
+HPTBW.Paper.p1 : HPTBW.Paper.P1
+HPTBW.Physical.any_wavenumber : ∀ (κ h₀ : ℝ),
+  0 < κ →
+    0 < h₀ →
+      have α := κ * h₀;
+      (∃ S, HPTBW.Physical.Stokes α S) ∧
+        ∃ μ₀ ν C lam₀ Λ,
+          HPTBW.Paper.Collision α μ₀ lam₀ ∧
+            (∃ n m, m - n = 2 ∧ HPTBW.Physical.Mode α μ₀ lam₀ n ∧ HPTBW.Physical.Mode α μ₀ lam₀ m) ∧
+              0 < C ∧
+                Filter.Tendsto Λ (nhdsWithin 0 {0}ᶜ) (nhds lam₀) ∧
+                  Filter.Tendsto (fun ε => (Λ ε).re / ε ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds C) ∧
+                    ∀ (S : HPTBW.Physical.Family),
+                      HPTBW.Physical.Stokes α S →
+                        (S.c 0 = HPTBW.Paper.c₀ α ∧ S.η 0 = 0 ∧ S.u 0 = 0) ∧
+                          ∀ᶠ (ε : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            HPTBW.Paper.Zone (μ₀ + ν * ε ^ 2) ∧
+                              ‖lam₀‖ / 2 < ‖Λ ε‖ ∧
+                                0 < (Λ ε).re ∧
+                                  C / 2 * ε ^ 2 ≤ (Λ ε).re ∧
+                                    HPTBW.Physical.MatrixEigen α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε) ∧
+                                      HPTBW.Physical.Eigen α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε) ∧
+                                        HPTBW.Physical.Growing α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε)
+HPTBW.Physical.p2 : HPTBW.Physical.P2
+@HPTBW.Physical.p2_oval : ∀ {α : ℝ},
+  0 < α →
+    ∃ x,
+      HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+        ∀ (S : HPTBW.Physical.Family),
+          HPTBW.Physical.Stokes α S → ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, HPTBW.Physical.Oval α x e S
+@HPTBW.Physical.p2_ellipse : ∀ {α : ℝ},
+  0 < α →
+    ∃ x,
+      HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+        ∀ (S : HPTBW.Physical.Family), HPTBW.Physical.Stokes α S → HPTBW.Physical.Ellipse α x S
+'HPTBW.Paper.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.any_wavenumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.Dual.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.local_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.p2_oval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.p2_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]

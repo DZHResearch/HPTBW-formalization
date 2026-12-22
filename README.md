@@ -22,7 +22,11 @@ At the same Bloch parameter $`\mu=\mu_0+\nu\varepsilon^2`$, the [two analytic ei
 \qquad C(\alpha)>0.
 ```
 
-One mode grows and the other decays. Their common limit is nonzero and purely imaginary. The time scale is that of equation (8) in the paper. The conclusion concerns the linear Bloch problem (19)–(20). The full instability curve, a global spectral decomposition on the real line and nonlinear instability remain outside its scope.
+One mode grows and the other decays. Their common limit is nonzero and purely imaginary. The time scale is that of equation (8) in the paper. P1 concerns the linear Bloch problem (19)–(20). Global spectral decomposition on the real line and nonlinear instability remain outside its scope.
+
+## P2 · Local high-frequency isola
+
+[The independent P2 theorem](HPTBW/P2.lean) characterizes all periodic Bloch eigenvalues in a fixed spectral disk for a window of Floquet exponents of width proportional to the squared amplitude. Two continuous injective arcs meet only at the two endpoints. After rescaling, they approach a nondegenerate ellipse. The theorem also gives the asymptotic growth rate and location of every maximizer on this isola. See the [precise statement](HPTBW/P2Statement.lean) and [proof guide in Chinese](docs/P2.md). The original P1 proofs are unchanged.
 
 ## How the proof works
 
@@ -33,6 +37,8 @@ One mode grows and the other decays. Their common limit is nonzero and purely im
 The [proof guide](docs/README.md) connects each step to its Lean declaration, the [Chinese derivation](docs/Proof.md) and the [paper comparison](docs/Alignment.md).
 
 ## Verification
+
+For P2 see the [separate verification record](research/checkpoints/05-isola.md). The following table records the earlier P1 release.
 
 | Check | Recorded result |
 | --- | --- |
@@ -50,6 +56,7 @@ Install [Elan](https://github.com/leanprover/elan) and run from the repository r
 lake exe cache get
 lake build
 lake env lean verification/Audit.lean
+lake env lean verification/P2Audit.lean
 ```
 
 For the main theorem and its imports alone, use `lake build Physical`. The [repository guide](docs/README.md) also links to the [Fourier theorem](Conjecture.lean), [research history](research/README.md) and [v0.2.0 record](FREEZE.md).

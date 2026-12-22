@@ -1,0 +1,10 @@
+Project modules: 93, constants: 1722, external direct imports: 41
+#[HPTBW.P2, HPTBW.Complement, HPTBW.Fourier, HPTBW.P2Oval, HPTBW.P2Ellipse, HPTBW.P2Reduction, HPTBW.P2Shape, HPTBW.P2Assemble, HPTBW.Gap, HPTBW.Endpoints, HPTBW.Collision, HPTBW.Model, HPTBW.P2Statement, HPTBW.P2Spectrum, HPTBW.P2Geometry, HPTBW.P2Edges, HPTBW.P2Limits, HPTBW.Resonance, HPTBW.Harmonic, Physical, HPTBW.P2Roots, HPTBW.P2Dual, HPTBW.P2Residual, HPTBW.Coupling, Conjecture, HPTBW.Operator, HPTBW.PhysicalCollision, HPTBW.P2Kernel, HPTBW.Reverse, HPTBW.PhysicalEigen, HPTBW.Residual, HPTBW.BaseInverse, HPTBW.P2Columns, HPTBW.Sign, HPTBW.SpectralPair, HPTBW.ProductRule, HPTBW.EquationEight, HPTBW.Evolution, HPTBW.P2Graph, HPTBW.Factory, HPTBW.Variation, HPTBW.Multiplier, HPTBW.Steady, HPTBW.Transfer, HPTBW.Multipliers, HPTBW.P2Symbols, HPTBW.Growth, HPTBW.AnalyticDet, HPTBW.AnalyticSplit, HPTBW.EvenRoot, HPTBW.Mirror, HPTBW.QuarticBound, HPTBW.Weak, HPTBW.CircleProduct, HPTBW.PhysicalPDE, HPTBW.P2Fixed, HPTBW.Schur, HPTBW.CircleBase, HPTBW.SmoothCircle, HPTBW.CarrierSquares, HPTBW.CarrierSymm, HPTBW.Normal, HPTBW.Split, HPTBW.Limits, HPTBW.Main, HPTBW.Realize, HPTBW.Fixed, HPTBW.Parity, HPTBW.SpectralFamily, HPTBW.CircleDeriv, HPTBW.Shifted, HPTBW.WeightedConv, HPTBW.Carrier, HPTBW.Waves, HPTBW.Implicit, HPTBW.Direct, HPTBW.Indirect, HPTBW.Extend, HPTBW.FullPencil, HPTBW.Projections, HPTBW.Uniqueness, HPTBW.BranchEquiv, HPTBW.Weight, HPTBW.Wiener, HPTBW.Second, HPTBW.Drift, HPTBW.Via, HPTBW.Existence, HPTBW.Raw, HPTBW.PhysicalSteady, HPTBW.Assembly, HPTBW.RealGerm, HPTBW.SmallCircle]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.Physical.any_wavenumber
+Checked HPTBW.Paper.any_wavenumber
+Checked HPTBW.Paper.p1
+Checked HPTBW.Physical.p2
+Checked HPTBW.Physical.p2_oval
+Checked HPTBW.Physical.p2_ellipse
+Project kernel replay successful
