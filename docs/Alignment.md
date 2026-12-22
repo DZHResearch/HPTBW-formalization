@@ -18,8 +18,8 @@ $$
 \mu=\mu_0+\nu\varepsilon^2,\qquad
 \Lambda\to\lambda_0\ne0,\qquad
 |\Lambda|>|\lambda_0|/2,\qquad
-\frac{\operatorname{Re}\Lambda}{\varepsilon^2}\longrightarrow C>0,\qquad
-\operatorname{Re}\Lambda\ge \tfrac12 C\varepsilon^2>0.
+\frac{\mathrm{Re}\,\Lambda}{\varepsilon^2}\longrightarrow C>0,\qquad
+\mathrm{Re}\,\Lambda\ge \tfrac12 C\varepsilon^2>0.
 $$
 
 同一组参数适用于所有分支。振幅阈值可依赖 $\alpha$ 和分支。这里没有在所有波数上取统一阈值，也没有要求每个 $\mu$ 都不稳定。
@@ -52,7 +52,7 @@ $$
 | Fourier 系数由归一化积分定义。绝对可和级数在一致范数下收敛，合成后提取系数得到原序列。相同系数唯一确定连续函数。 | [CircleBase](../HPTBW/CircleBase.lean) |
 | 经典求导对应乘以 $ij$，包括零模态。实偶性与实偶系数等价，函数乘积的系数为收敛的卷积。 | [CircleDeriv](../HPTBW/CircleDeriv.lean) 与 [CircleProduct](../HPTBW/CircleProduct.lean) |
 | 光滑性与所有非负整数阶多项式权重下的绝对可和性等价。加权平方和给出绝对和的上界。 | [smooth_iff、sob_bound](../HPTBW/SmoothCircle.lean) |
-| 用任意周期 $C^1$ 测试函数的分部积分定义弱导数。对任意 $L^2$ 元素，弱导数存在当且仅当 $\sum_j(1+j^2)\|\hat f_j\|^2<\infty$。弱导数唯一且满足精确的 Parseval 范数恒等式。 | [weak_iff、weak_parseval、sobolev_L_iff](../HPTBW/Weak.lean) |
+| 用任意周期 $C^1$ 测试函数的分部积分定义弱导数。对任意 $L^2$ 元素，弱导数存在当且仅当 $\sum_j(1+j^2)\lVert\hat f_j\rVert^2<\infty$。弱导数唯一且满足精确的 Parseval 范数恒等式。 | [weak_iff、weak_parseval、sobolev_L_iff](../HPTBW/Weak.lean) |
 | 每个 $H^1$ 等价类有唯一连续代表。二分量加权系数向量能还原为周期函数对，保持非零性。 | [continuous_rep](../HPTBW/Multiplier.lean) 与 [pair_H1、pair_surj、pair_ne](../HPTBW/PhysicalEigen.lean) |
 
 ### 3.2 行波分支
@@ -79,7 +79,7 @@ $$
 
 另一条证明从实际通量出发。[Tangent](../HPTBW/PhysicalPDE.lean) 在每个空间点对 Bloch 方向求复参数一阶导数。`tangent_iff` 识别导数，`spectrum_iff` 证明其弱形式特征问题与 Fourier 特征问题双向等价。主定理同时给出这两种表述。
 
-[collision_modes](../HPTBW/PhysicalCollision.lean) 给出零振幅时相差两个指标的非零模态见证。[Eigen.evolves](../HPTBW/Evolution.lean) 将增长特征对还原成同一 Bloch 参数下的线性时间演化，并证明两个周期包络的一致范数之和精确乘以 $\exp(t\operatorname{Re}\Lambda)$。
+[collision_modes](../HPTBW/PhysicalCollision.lean) 给出零振幅时相差两个指标的非零模态见证。[Eigen.evolves](../HPTBW/Evolution.lean) 将增长特征对还原成同一 Bloch 参数下的线性时间演化，并证明两个周期包络的一致范数之和精确乘以 $\exp(t\mathrm{Re}\,\Lambda)$。
 
 **范围。** 起点为论文无量纲式 (8)，采用式 (9)–(10) 的乘子和式 (18) 的 Bloch 表示。结论使用第 3 节的谱不稳定存在性判据。未声称形式化了有量纲到无量纲的变换、全实线谱分解、一般非线性演化的 Fréchet 可微性或非线性不稳定。
 

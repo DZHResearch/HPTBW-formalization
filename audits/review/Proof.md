@@ -36,7 +36,7 @@ $$
  \tag{2}
 $$
 
-此处 $g$ 仅为正的时间缩放因子，区别于原论文的有量纲重力加速度。碰撞的模态为 $n=-2,m=0$，标签分别为 $+1,-1$。特别地 $\operatorname{Re}\lambda_+\ge C\varepsilon^2/2>0$ 且 $|\lambda_+|>|\lambda_0|/2$。下文的复展开比待审主声明单独写出的实部极限更强。所有局部估计先固定 $\alpha$，将任意给定分支识别为同一个局部解时允许再缩小邻域。
+此处 $g$ 仅为正的时间缩放因子，区别于原论文的有量纲重力加速度。碰撞的模态为 $n=-2,m=0$，标签分别为 $+1,-1$。特别地 $\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2>0$ 且 $|\lambda_+|>|\lambda_0|/2$。下文的复展开比待审主声明单独写出的实部极限更强。所有局部估计先固定 $\alpha$，将任意给定分支识别为同一个局部解时允许再缩小邻域。
 
 ## 2　小波的存在、唯一性和振幅
 
@@ -113,7 +113,7 @@ $$
 
 **定义域的两个方向。** 对 $f,g\in L^2$，弱导数 $f'=g$ 指每个周期 $C^1$ 测试函数 $\phi$ 均有 $\langle\phi,g\rangle=-\langle\phi',f\rangle$，内积第一槽共轭。取单一模态得到 $\widehat g_j=ij\widehat f_j$。反向对任意测试函数用 Parseval 与 Cauchy–Schwarz 求和即得分部积分等式。Riesz–Fischer 定理于是给出 $H^1$ 与加权平方和的双射，式 (3) 又给出唯一连续代表。对 $C^1$ 系数与 $H^1$ 扰动的弱乘积法则由把系数的共轭乘入测试函数得到。式 (3) 允许绝对卷积，乘积求导使用输出指标 $j$，导数级数在 $L^2$ 中解释。由此 (5) 与每个整数模态上的方程双向等价，非零性由 Fourier 唯一性保留。
 
-令 $R=\operatorname{diag}(1,c_0)$，$H=(-ig)^{-1}R^{-1}\mathcal L_{\varepsilon,\mu}R$，$\lambda=-ig\xi$，从此定义 $q=-(j+\mu)$。在第 $j$ 行、第 $k$ 列，矩阵为
+令 $R=\mathrm{diag}(1,c_0)$，$H=(-ig)^{-1}R^{-1}\mathcal L_{\varepsilon,\mu}R$，$\lambda=-ig\xi$，从此定义 $q=-(j+\mu)$。在第 $j$ 行、第 $k$ 列，矩阵为
 
 $$
  H_{jk}=q
@@ -124,7 +124,7 @@ $$
  \tag{6}
 $$
 
-从 (5) 到 (6) 有两次易错的符号变化，分别来自 $q=-(j+\mu)$ 和除以 $-ig$。恢复原时间时 $\operatorname{Re}\lambda=g\operatorname{Im}\xi$。
+从 (5) 到 (6) 有两次易错的符号变化，分别来自 $q=-(j+\mu)$ 和除以 $-ig$。恢复原时间时 $\mathrm{Re}\,\lambda=g\mathrm{Im}\,\xi$。
 
 ## 4　找准碰撞，排除第三个共振方向
 
@@ -151,7 +151,7 @@ $$
 
 两个特征值为 $q\pm w(|q|)$。$q=x$ 的加号和 $q=y$ 的减号均给出 $s$。对正 $q$，加号支严格递增，减号支在 $(0,1]$ 非正，在 $[1,\infty)$ 严格递增，因为 $w'(q)<w(q)/q\le1$。对负 $q$，若 $|q|\ge1$，两个值皆非正。其余只剩 $q=x-1$，最大值 $w(1-x)-(1-x)<x<s$。每个块两根相异，因此碰撞恰为半单二重。
 
-用论文的有符号频率 $\omega(k)=\operatorname{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}$ 和 $\Omega_\sigma(k)=-gk+\sigma\omega(k)$，有 $\Omega_+(-y)=g(y-w(y))=gs$ 及 $\Omega_-(-x)=g(x+w(x))=gs$。这给出 $(n,m)=(-2,0)$ 和 $m-n=2$。若另一对波数相差 2 且同样碰撞，则 $\omega(k)+\omega(k+2)=-2g$，其左端严格递增，故只能是这一对。这里的高频指谱点在极限中远离原点。
+用论文的有符号频率 $\omega(k)=\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}$ 和 $\Omega_\sigma(k)=-gk+\sigma\omega(k)$，有 $\Omega_+(-y)=g(y-w(y))=gs$ 及 $\Omega_-(-x)=g(x+w(x))=gs$。这给出 $(n,m)=(-2,0)$ 和 $m-n=2$。若另一对波数相差 2 且同样碰撞，则 $\omega(k)+\omega(k+2)=-2g$，其左端严格递增，故只能是这一对。这里的高频指谱点在极限中远离原点。
 
 在 $n,m$ 两个模态上依次选
 
@@ -163,7 +163,7 @@ $$
 
 ## 5　精确消元与二阶矩阵
 
-取 $X=(H^1_{\rm per})^2$，$Y=(L^2_{\rm per})^2$。式 (6) 作为 $X\to Y$ 的有界算子族在基点附近解析。事实上指数权控制背景及一阶导数的一致范数，乘积求导连续。移频非局部符号 $\tanh(\alpha(j+\mu))$ 在 $|\operatorname{Im}\mu|<\pi/(4\alpha)$ 一致有界，在更小圆盘上由 Cauchy 估计得到算子范数收敛的幂级数。
+取 $X=(H^1_{\rm per})^2$，$Y=(L^2_{\rm per})^2$。式 (6) 作为 $X\to Y$ 的有界算子族在基点附近解析。事实上指数权控制背景及一阶导数的一致范数，乘积求导连续。移频非局部符号 $\tanh(\alpha(j+\mu))$ 在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 一致有界，在更小圆盘上由 Cauchy 估计得到算子范数收敛的幂级数。
 
 在 $QX\to QY$ 上，$Q(s-H_0)Q$ 有有界逆 $G_0$。对大 $|q|$，其块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵为 $O_\alpha(|q|)$。逆块为 $O_\alpha(1/|q|)$，正好补回一阶导数。有限多个剩余块由第 4 节排除零特征值，共振块只保留另一个方向。由 Neumann 级数，$\xi$ 近 $s$，$\mu$ 近 $\mu_0$ 且振幅小时，逆 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在且解析。
 
@@ -181,7 +181,7 @@ $$
 
 $$
  \frac{M-\xi I}{\varepsilon^2}
- =B+\nu\operatorname{diag}(d_n,d_m)-\zeta I+O_\alpha(\varepsilon^2),
+ =B+\nu\mathrm{diag}(d_n,d_m)-\zeta I+O_\alpha(\varepsilon^2),
  \qquad B=PH_2P+PH_1QG_0QH_1P .
  \tag{9}
 $$
@@ -197,7 +197,7 @@ $$
 **与源码中除以输出波数的写法对照。** 在此邻域 $x-\nu\varepsilon^2\in(0,1)$，故 $q_j=x-j-\nu\varepsilon^2$ 对所有整数 $j$ 非零，且在足够小的邻域一致离零。把 $\xi-H$ 的各行除以 $q_j$ 得 $T+\varepsilon N+\varepsilon^2M_2$。在指数权绝对和空间中，基点非共振块的除后逆为 $q_j(s-H_0(q_j))^{-1}$，由上面的估计一致有界。在两个共振块以 $P$ 补上核方向，$T+P$ 可逆。令 $\mathcal V$ 插入两右向量，$\mathcal J$ 读取对偶坐标，$P=\mathcal V\mathcal J$。于是 $\mathcal JN\mathcal V=0$，一阶补修正为 $-(T+P)^{-1}N\mathcal V$。二阶主行正是
 
 $$
- -\operatorname{diag}(y,x)\mathcal J
+ -\mathrm{diag}(y,x)\mathcal J
  \big[M_2(0,\zeta)\mathcal V-N(T+P)^{-1}N\mathcal V\big] .
 $$
 
@@ -303,10 +303,10 @@ $$
 $$
  C=g\sqrt{-B_{nm}B_{mn}}=\frac{gxyF}{2\sqrt{u(2-u)}}>0,\qquad
  \lim_{\varepsilon\to0,\ \varepsilon\ne0}
- \frac{\operatorname{Re}\lambda_+}{\varepsilon^2}=C .
+ \frac{\mathrm{Re}\,\lambda_+}{\varepsilon^2}=C .
 $$
 
-由于 $\mu_0$ 严格位于区间内部，$\lambda_0\ne0$，可同时取足够小的振幅保证 $|\mu|<1/2$、$|\lambda_+|>|\lambda_0|/2$ 和 $\operatorname{Re}\lambda_+\ge C\varepsilon^2/2$。对任一固定 $\alpha$ 两个符号的非零小振幅均成立。
+由于 $\mu_0$ 严格位于区间内部，$\lambda_0\ne0$，可同时取足够小的振幅保证 $|\mu|<1/2$、$|\lambda_+|>|\lambda_0|/2$ 和 $\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2$。对任一固定 $\alpha$ 两个符号的非零小振幅均成立。
 
 **有界且光滑的实线扰动。** 设 $(h,r)$ 是正增长特征函数。由 (5)，两行一阶导数的系数矩阵为
 
@@ -314,10 +314,10 @@ $$
  \alpha\begin{pmatrix}c-u_S&-(1+\eta_S)\\0&c-u_S\end{pmatrix}.
 $$
 
-它有光滑有界的逆。其余项包括一个在每个 $H^k$ 上有界的双曲正切乘子。故若 $(h,r)\in H^k$，方程给出 $(h',r')\in H^k$。从 $k=1$ 归纳，周期向量光滑。这里 $u_S$ 是原速度剖面。$e^{\lambda_+\tau}e^{i\mu\theta}(h,r)$ 在每个固定时刻空间有界，逐项移频可由光滑性保证。代入 (5) 就是线性化解，其周期包络的两个一致范数之和乘上 $e^{\tau\operatorname{Re}\lambda_+}$。实系数方程允许取实部或虚部。更具体地，取非零分量的一点，平移整数个周期产生相位 $2\pi\mu$ 的倍数。因 $\mu$ 近 $\mu_0\in(-1/2,0)$，平移零次与一次所得两条投影方向不平行，任意时间相位下至少一条实投影的模有固定正下界乘以该分量的模。故也能得到实值有界空间扰动的指数增长。按论文第 3 节判据，结论成立。
+它有光滑有界的逆。其余项包括一个在每个 $H^k$ 上有界的双曲正切乘子。故若 $(h,r)\in H^k$，方程给出 $(h',r')\in H^k$。从 $k=1$ 归纳，周期向量光滑。这里 $u_S$ 是原速度剖面。$e^{\lambda_+\tau}e^{i\mu\theta}(h,r)$ 在每个固定时刻空间有界，逐项移频可由光滑性保证。代入 (5) 就是线性化解，其周期包络的两个一致范数之和乘上 $e^{\tau\mathrm{Re}\,\lambda_+}$。实系数方程允许取实部或虚部。更具体地，取非零分量的一点，平移整数个周期产生相位 $2\pi\mu$ 的倍数。因 $\mu$ 近 $\mu_0\in(-1/2,0)$，平移零次与一次所得两条投影方向不平行，任意时间相位下至少一条实投影的模有固定正下界乘以该分量的模。故也能得到实值有界空间扰动的指数增长。按论文第 3 节判据，结论成立。
 
 ## 9　方向和结论的边界
 
-按论文附录 B 的右行约定，上述已经证明第 4 节的存在性猜想。若把负速度方向也计入，取 $(\eta_S,u_S,c)\mapsto(\eta_S,-u_S,-c)$，$J_0=\operatorname{diag}(1,-1)$。由 (1)、(5) 逐行可验新旧算子满足 $\mathcal L_{\rm left}J_0=-J_0\mathcal L_{\rm right}$。把右行的衰减支 $\lambda_-$ 送到 $-\lambda_-$ 即得左行增长支。两模态编号不变，色散标签交换，基频振幅不变。这是纸笔推论。
+按论文附录 B 的右行约定，上述已经证明第 4 节的存在性猜想。若把负速度方向也计入，取 $(\eta_S,u_S,c)\mapsto(\eta_S,-u_S,-c)$，$J_0=\mathrm{diag}(1,-1)$。由 (1)、(5) 逐行可验新旧算子满足 $\mathcal L_{\rm left}J_0=-J_0\mathcal L_{\rm right}$。把右行的衰减支 $\lambda_-$ 送到 $-\lambda_-$ 即得左行增长支。两模态编号不变，色散标签交换，基频振幅不变。这是纸笔推论。
 
 同样，若将漂移系数改为 $\nu+\beta$，式 (9) 在零振幅的两根虚部大小为 $\sqrt{-B_{nm}B_{mn}-\beta^2(d_n-d_m)^2/4}$，只要根号内严格正，简单根论证仍成立。故存在一段内部漂移产生失稳。此补充说明并未求出精确端点或整个谱岛，主结论仅需 $\beta=0$。证明不使用作者补充软件中的有符号系数，也不声称非线性失稳。

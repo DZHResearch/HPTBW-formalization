@@ -93,7 +93,7 @@ $$
 
 ## 3　无限维约化与真实谱
 
-令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。$H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\operatorname{Im}\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
+令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。$H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
 
 在 $QX\to QY$ 上 $Q(s-H_0)Q$ 可逆。事实上大 $|q|$ 时块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵各项为 $O_\alpha(|q|)$，逆块为 $O_\alpha(1/|q|)$，足以从 $Y$ 回到 $X$。有限多个小模态已在第 1 节排除其余共振。记逆为 $G_0$。由 Neumann 级数，$\xi$ 近 $s$ 且参数近基点时 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在并解析。
 
@@ -111,7 +111,7 @@ $$
 
 $$
  \frac{M-\xi I}{\varepsilon^2}
- =B+\nu\operatorname{diag}(d_n,d_m)-\zeta I+O_\alpha(\varepsilon^2),
+ =B+\nu\mathrm{diag}(d_n,d_m)-\zeta I+O_\alpha(\varepsilon^2),
  \qquad B=PH_2P+PH_1QG_0QH_1P. \tag{6}
 $$
 
@@ -258,9 +258,9 @@ $4u^7-10u^6+10u^5+56u^4-76u^3+24u^2$。配方后，将负判别式除以 $u^2h$�
 $$
  0<|\varepsilon|<\varepsilon_0(\alpha,S)
  \quad\Longrightarrow\quad
- \operatorname{Re}\lambda_+(\varepsilon)\ge
+ \mathrm{Re}\,\lambda_+(\varepsilon)\ge
  \tfrac12 C(\alpha)\varepsilon^2>0,\qquad
- \lim_{\varepsilon\to0}\frac{\operatorname{Re}\lambda_+(\varepsilon)}{\varepsilon^2}
+ \lim_{\varepsilon\to0}\frac{\mathrm{Re}\,\lambda_+(\varepsilon)}{\varepsilon^2}
  =C(\alpha).
 $$
 
