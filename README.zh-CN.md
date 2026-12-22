@@ -65,6 +65,6 @@ lake env lean verification/P2Audit.lean
 
 ## 引用
 
-引用[本仓库](https://github.com/daizhouhao/HPTBW-formalization)时，请注明实际核验的提交或版本标签。原猜想出自以下论文。
+引用[本仓库](https://github.com/DZHResearch/HPTBW-formalization)时，请注明实际核验的提交或版本标签。原猜想出自以下论文。
 
 Ryan Creedon, Bernard Deconinck and Olga Trichtchenko (2021). [High-Frequency Instabilities of a Boussinesq–Whitham System: A Perturbative Approach](https://doi.org/10.3390/fluids6040136). *Fluids* **6**(4), 136.

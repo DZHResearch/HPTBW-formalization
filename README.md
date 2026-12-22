@@ -1,6 +1,6 @@
 # High-frequency instability of HPT–BW Stokes waves
 
-[![Lean verification](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml)
+[![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml)
 
 [简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)
 
@@ -63,6 +63,6 @@ For the main theorem and its imports alone, use `lake build Physical`. The [repo
 
 ## Citation
 
-Cite this [repository](https://github.com/daizhouhao/HPTBW-formalization) with the commit or tag you checked. The original conjecture appeared in the following paper.
+Cite this [repository](https://github.com/DZHResearch/HPTBW-formalization) with the commit or tag you checked. The original conjecture appeared in the following paper.
 
 Ryan Creedon, Bernard Deconinck and Olga Trichtchenko (2021). [High-Frequency Instabilities of a Boussinesq–Whitham System: A Perturbative Approach](https://doi.org/10.3390/fluids6040136). *Fluids* **6**(4), 136.
