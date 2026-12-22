@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Physical",
+  "theorem_names": [
+    "HPTBW.Physical.any_wavenumber",
+    "HPTBW.Physical.spectral_pair"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

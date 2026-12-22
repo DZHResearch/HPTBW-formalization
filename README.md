@@ -1,5 +1,7 @@
 # High-frequency instability of HPT–BW Stokes waves
 
+[![Lean verification](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml)
+
 [简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)
 
 For every positive wavenumber and depth, sufficiently small right-traveling HPT–Boussinesq–Whitham Stokes waves in the class below admit an exponentially growing perturbation. **The growth rate is quadratic in wave amplitude.** This repository proves the result in Lean 4.
