@@ -36,8 +36,8 @@ Optional [symbolic checks](evidence/README.md#optional-algebra-check) use SymPy.
 
 ## GitHub Actions and Comparator
 
-[Lean verification](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml) builds the project on Linux, checks the axiom report and runs the toolchain's sandboxed `lake comparator`. The homepage badge tracks the workflow on `main`.
+[Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml) builds the project on Linux, checks the axiom report and runs the toolchain's sandboxed `lake comparator`. The homepage badge tracks the workflow on `main`.
 
-The job reads [the frozen periodic file](https://github.com/daizhouhao/HPTBW-formalization/blob/f46a7deb9791dc8356cdfa702db4cd327e941a0d/Physical.lean) from Git history as a separate challenge module. It compares the statements of `any_wavenumber` and `spectral_pair` with the current `Physical` module, checks the [axiom allowlist](../comparator.json) and runs the Lean kernel on the solution export. Both modules use the checkout's imported definitions. The comparison covers these two statements relative to those definitions. The [paper comparison](../docs/Alignment.md) discusses their mathematical interpretation.
+The job reads [the frozen periodic file](https://github.com/DZHResearch/HPTBW-formalization/blob/f46a7deb9791dc8356cdfa702db4cd327e941a0d/Physical.lean) from Git history as a separate challenge module. It compares the statements of `any_wavenumber` and `spectral_pair` with the current `Physical` module, checks the [axiom allowlist](../comparator.json) and runs the Lean kernel on the solution export. Both modules use the checkout's imported definitions. The comparison covers these two statements relative to those definitions. The [paper comparison](../docs/Alignment.md) discusses their mathematical interpretation.
 
 To reproduce the [workflow](../.github/workflows/lean.yml) use a disposable full checkout on Linux with Bubblewrap. The last step adds a temporary Lake target in that checkout. The regular project build remains unchanged.

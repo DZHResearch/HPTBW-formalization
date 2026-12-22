@@ -1,6 +1,6 @@
 # HPTBW v0.2.0
 
-[Original snapshot](https://github.com/daizhouhao/HPTBW-formalization/tree/f46a7deb9791dc8356cdfa702db4cd327e941a0d) · [Current guide](docs/README.md)
+[Original snapshot](https://github.com/DZHResearch/HPTBW-formalization/tree/f46a7deb9791dc8356cdfa702db4cd327e941a0d) · [Current guide](docs/README.md)
 
 The links below follow the current directory layout. Use the original snapshot for the historical file paths and checksums.
 
