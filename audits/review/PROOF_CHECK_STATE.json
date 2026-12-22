@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-22T11:55:10.670638+00:00",
+  "frozen": true,
+  "review_route": "codex native",
+  "reviewer_slots": {
+    "/root/reverse_operator": "completed, same-family",
+    "/root/reverse_model": "interrupted, no final receipt",
+    "/root/reverse_schur": "interrupted, no final receipt"
+  },
+  "fallback": "primary examiner, input manifest, all module source index, proof-term closure, detailed manual semantic checks and independent derivation",
+  "external_acceptance": false,
+  "source_manifest": "3d6663a92daf8ea4d85855ff1b086bef3bc812061db57b4b27300cdd437822c9",
+  "trace": "99ecd3321c409e99f6f553befa6ebf20bf52a828c9b1951bb5771dd961d80852",
+  "audit": "049f552a7f07c70d6f67fd0234acf83dea2f168d98d0d92b35fc7b32ca64ccca",
+  "check": "Fresh project objects using local dependencies. No fresh Mathlib replay."
+}

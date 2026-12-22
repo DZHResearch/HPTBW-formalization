@@ -1,0 +1,570 @@
+structure HPTBW.Paper.Stokes : Type
+number of parameters: 0
+fields:
+  HPTBW.Paper.Stokes.η : ℝ → Profile
+  HPTBW.Paper.Stokes.u : ℝ → Profile
+  HPTBW.Paper.Stokes.c : ℝ → ℝ
+constructor:
+  HPTBW.Paper.Stokes.mk (η u : ℝ → Profile) (c : ℝ → ℝ) : Stokes
+def HPTBW.Paper.Branch : ℝ → Stokes → Prop :=
+fun α S => S.c 0 = c₀ α ∧ ContinuousAt S.c 0 ∧ small S.η ∧ small S.u ∧ ∀ᶠ (e : ℝ) in nhds 0, Steady α e S
+def HPTBW.Paper.Steady : ℝ → ℝ → Stokes → Prop :=
+fun α e S =>
+  SmoothEven (S.η e) ∧
+    SmoothEven (S.u e) ∧
+      2 * S.η e 1 = e ∧
+        ∀ (j : ℤ),
+          S.c e * S.η e j = S.u e j + conv (S.η e) (S.u e) j ∧
+            S.c e * S.u e j = symbol α j * S.η e j + conv (S.u e) (S.u e) j / 2
+def HPTBW.Paper.SmoothEven : Profile → Prop :=
+fun f => (∀ (j : ℤ), f (-j) = f j) ∧ ∀ (n : ℕ), Summable fun j => (1 + |↑j|) ^ n * |f j|
+def HPTBW.Paper.small : (ℝ → Profile) → Prop :=
+fun f => Filter.Tendsto (fun e => ∑' (j : ℤ), |f e j|) (nhds 0) (nhds 0)
+def HPTBW.Paper.symbol : ℝ → ℤ → ℝ :=
+fun α j => if j = 0 then 1 else Real.tanh (α * ↑j) / (α * ↑j)
+def HPTBW.Paper.Ω : ℝ → ℝ → ℝ → ℝ :=
+fun α σ q => -α * c₀ α * q + σ * ω α q
+def HPTBW.Paper.ω : ℝ → ℝ → ℝ :=
+fun α q => (if q < 0 then -1 else 1) * √(α * q * Real.tanh (α * q))
+def HPTBW.Paper.c₀ : ℝ → ℝ :=
+fun α => √(Real.tanh α / α)
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  Zone μ₀ ∧
+    lam₀ ≠ 0 ∧ ∃ n m, m - n = 2 ∧ lam₀ = -Complex.I * ↑(Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(Ω α (-1) (↑m + μ₀))
+def HPTBW.Paper.H1 : Paper.Vector → Prop :=
+fun v => Summable fun j => (1 + ↑j ^ 2) * (‖(v j).1‖ ^ 2 + ‖(v j).2‖ ^ 2)
+def HPTBW.Paper.conv : Profile → Profile → ℤ → ℝ :=
+fun f g j => ∑' (k : ℤ), f (j - k) * g k
+def HPTBW.Paper.cross : Profile → (ℤ → ℂ) → ℤ → ℂ :=
+fun f g j => ∑' (k : ℤ), ↑(f (j - k)) * g k
+def HPTBW.Paper.linearized : ℝ → Stokes → ℝ → ℝ → Paper.Vector → Paper.Vector :=
+fun α S e μ v j =>
+  have q := ↑j + μ;
+  have h := fun k => (v k).1;
+  have r := fun k => (v k).2;
+  have a := Complex.I * ↑α * ↑q;
+  (a * (↑(S.c e) * h j - r j - cross (S.u e) h j - cross (S.η e) r j),
+    a * (↑(S.c e) * r j - cross (S.u e) r j) - Complex.I * ↑(Real.tanh (α * q)) * h j)
+def HPTBW.Paper.Eigen : ℝ → Stokes → ℝ → ℝ → ℂ → Prop :=
+fun α S e μ lam' => ∃ v, H1 v ∧ v ≠ 0 ∧ linearized α S e μ v = lam' • v
+def HPTBW.Paper.Instability : ℝ → Stokes → Prop :=
+fun α S =>
+  ∃ μ₀ μ₂ lam₀ lam₂ μ Λ,
+    Collision α μ₀ lam₀ ∧
+      0 < lam₂.re ∧
+        Filter.Tendsto (fun e => (μ e - μ₀) / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds μ₂) ∧
+          Filter.Tendsto (fun e => (Λ e - lam₀) / ↑e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂) ∧
+            Filter.Tendsto (fun e => (Λ e).re / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂.re) ∧
+              ∃ e₀, 0 < e₀ ∧ ∀ (e : ℝ), 0 < |e| → |e| < e₀ → Zone (μ e) ∧ 0 < (Λ e).re ∧ Eigen α S e (μ e) (Λ e)
+def HPTBW.Paper.P1 : Prop :=
+∀ (α : ℝ), 0 < α → (∃ S, Branch α S) ∧ ∀ (S : Stokes), Branch α S → Instability α S
+theorem HPTBW.Paper.p1 : P1 :=
+of_germ_blocks germ_blocks
+def HPTBW.F.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u => N x u / (8 * x * (1 - u) * (u + x) * (x + 2))
+def HPTBW.wave : ℝ → ℝ → ℝ :=
+fun α q => √(q * Real.tanh (α * q) / Real.tanh α)
+def HPTBW.Paper.scale : ℝ → ℝ :=
+fun α => α * c₀ α
+def HPTBW.Paper.growth : ℝ → ℝ → ℝ :=
+fun α x =>
+  have u := wave α x;
+  scale α * x * (x + 2) * F x u / (2 * √(u * (2 - u)))
+def HPTBW.Paper.freq : ℝ → ℝ → ℂ :=
+fun α x => -Complex.I * ↑(scale α * (x + wave α x))
+def HPTBW.Paper.shift : ℝ → ℂ → ℂ :=
+fun α z => -Complex.I * ↑(scale α) * z
+p1 : P1
+@explicit_growth : ∀ {α : ℝ},
+  0 < α →
+    ∃ x ν lam₂ Λ,
+      0 < x ∧
+        x < 1 / 2 ∧
+          wave α x + wave α (x + 2) = 2 ∧
+            Collision α (-x) (freq α x) ∧
+              0 < growth α x ∧
+                lam₂.re = growth α x ∧
+                  Filter.Tendsto (fun e => (Λ e - freq α x) / ↑e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds lam₂) ∧
+                    Filter.Tendsto (fun e => (Λ e).re / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (growth α x)) ∧
+                      ∀ (S : Stokes),
+                        Branch α S →
+                          ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            Zone (-x + ν * e ^ 2) ∧
+                              growth α x / 2 * e ^ 2 ≤ (Λ e).re ∧ Eigen α S e (-x + ν * e ^ 2) (Λ e)
+@spectral_pair : ∀ {α : ℝ},
+  0 < α →
+    ∃ x ν δ K Λp Λm,
+      0 < x ∧
+        x < 1 / 2 ∧
+          wave α x + wave α (x + 2) = 2 ∧
+            Collision α (-x) (freq α x) ∧
+              0 < growth α x ∧
+                0 < K ∧
+                  AnalyticAt ℝ Λp 0 ∧
+                    AnalyticAt ℝ Λm 0 ∧
+                      Λp 0 = freq α x ∧
+                        Λm 0 = freq α x ∧
+                          (∀ (e : ℝ), Λm e = -(starRingEnd ℂ) (Λp e)) ∧
+                            (∀ᶠ (e : ℝ) in nhds 0,
+                                Λp (-e) = Λp e ∧
+                                  Λm (-e) = Λm e ∧
+                                    ‖Λp e - (freq α x + ↑e ^ 2 * (shift α ↑δ + ↑(growth α x)))‖ ≤ K * |e| ^ 4 ∧
+                                      ‖Λm e - (freq α x + ↑e ^ 2 * (shift α ↑δ - ↑(growth α x)))‖ ≤ K * |e| ^ 4) ∧
+                              ∀ (S : Stokes),
+                                Branch α S →
+                                  ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                    Zone (-x + ν * e ^ 2) ∧
+                                      0 < (Λp e).re ∧
+                                        (Λm e).re < 0 ∧
+                                          Eigen α S e (-x + ν * e ^ 2) (Λp e) ∧ Eigen α S e (-x + ν * e ^ 2) (Λm e)
+any_wavenumber : ∀ (κ h₀ : ℝ),
+  0 < κ →
+    0 < h₀ →
+      have α := κ * h₀;
+      (∃ S, Branch α S) ∧
+        ∃ μ₀ ν C lam₀ Λ,
+          Zone μ₀ ∧
+            lam₀ ≠ 0 ∧
+              (∃ n m, m - n = 2 ∧ lam₀ = -Complex.I * ↑(Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(Ω α (-1) (↑m + μ₀))) ∧
+                0 < C ∧
+                  Filter.Tendsto Λ (nhdsWithin 0 {0}ᶜ) (nhds lam₀) ∧
+                    Filter.Tendsto (fun ε => (Λ ε).re / ε ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds C) ∧
+                      ∀ (S : Stokes),
+                        Branch α S →
+                          ∀ᶠ (ε : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            Zone (μ₀ + ν * ε ^ 2) ∧
+                              ‖lam₀‖ / 2 < ‖Λ ε‖ ∧
+                                0 < (Λ ε).re ∧
+                                  C / 2 * ε ^ 2 ≤ (Λ ε).re ∧
+                                    ∃ v, H1 v ∧ v ≠ 0 ∧ linearized α S ε (μ₀ + ν * ε ^ 2) v = Λ ε • v
+'HPTBW.Paper.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.full_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.via_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.indirect_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.germ_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.of_germ_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.explicit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.analytic_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.realized_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.analytic_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.analyticRoot_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Blocks.analytic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.flip_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.PencilData.det_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.det_of_emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.even_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.even_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.Eigen.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.spectral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.physical_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.any_wavenumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def HPTBW.Physical.T : ℝ :=
+2 * Real.pi
+@[reducible] def HPTBW.Physical.Circle : Type :=
+AddCircle Physical.T
+@[reducible] def HPTBW.Physical.Fn : Type :=
+C(Physical.Circle, ℂ)
+@[reducible] def HPTBW.Physical.L : AddSubgroup (AddCircle Physical.T →ₘ[AddCircle.haarAddCircle] ℂ) :=
+MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle
+def HPTBW.Physical.cf : Physical.Fn → ℤ → ℂ :=
+fun f j => fourierCoeff (⇑f) j
+def HPTBW.Physical.emb : Physical.Fn →L[ℂ] ↥Physical.L :=
+ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ
+def HPTBW.Physical.D : Physical.Fn → Physical.Fn → Prop :=
+fun f g => ∀ (x : ℝ), HasDerivAt (fun t => f ↑t) (g ↑x) x
+def HPTBW.Physical.Smooth : Physical.Fn → Prop :=
+fun f => ∃ u, u 0 = f ∧ ∀ (n : ℕ), Physical.D (u n) (u (n + 1))
+def HPTBW.Physical.RealEven : Physical.Fn → Prop :=
+fun f => (∀ (x : Physical.Circle), f (-x) = f x) ∧ ∀ (x : Physical.Circle), (starRingEnd ℂ) (f x) = f x
+def HPTBW.Physical.WeakD : ↥Physical.L → ↥Physical.L → Prop :=
+fun f g => ∀ (φ ψ : Physical.Fn), Physical.D φ ψ → inner ℂ (Physical.emb φ) g = -inner ℂ (Physical.emb ψ) f
+def HPTBW.Physical.Sob : (ℤ → ℂ) → Prop :=
+fun a => Summable fun j => (1 + ↑j ^ 2) * ‖a j‖ ^ 2
+def HPTBW.Physical.Domain : Physical.Fn → Prop :=
+fun h => ∃ g, Physical.WeakD (Physical.emb h) g
+structure HPTBW.Physical.Family : Type
+number of parameters: 0
+fields:
+  HPTBW.Physical.Family.η : ℝ → Physical.Fn
+  HPTBW.Physical.Family.u : ℝ → Physical.Fn
+  HPTBW.Physical.Family.c : ℝ → ℝ
+constructor:
+  HPTBW.Physical.Family.mk (η u : ℝ → Physical.Fn) (c : ℝ → ℝ) : Physical.Family
+def HPTBW.Physical.K : ℝ → Physical.Fn → Physical.Fn :=
+fun α f => Physical.syn fun j => ↑(symbol α j) * Physical.cf f j
+def HPTBW.Physical.ksym : ℝ → ℝ → ℝ :=
+fun α q => if α * q = 0 then 1 else Real.tanh (α * q) / (α * q)
+def HPTBW.Physical.shiftedK : ℝ → ℝ → Physical.Fn → Physical.Fn :=
+fun α μ f => Physical.syn fun j => ↑(Physical.ksym α (↑j + μ)) * Physical.cf f j
+def HPTBW.Physical.flux₁ : ℝ → Physical.Fn → Physical.Fn → Physical.Fn :=
+fun c η u => ↑c • η - u - η * u
+def HPTBW.Physical.flux₂ : ℝ → Physical.Fn → Physical.Fn :=
+fun c u => ↑c • u - 2⁻¹ • (u * u)
+def HPTBW.Physical.Equation8 : ℝ → ℝ → Physical.Fn → Physical.Fn → Prop :=
+fun α c η u =>
+  (∃ p q,
+      Physical.D η p ∧
+        Physical.D u q ∧
+          (∀ (x : Physical.Circle), ↑c * p x - q x - (p x * u x + η x * q x) = 0) ∧
+            ∀ (x : Physical.Circle), ↑c * q x - (Physical.K α p) x - u x * q x = 0) ∧
+    Physical.cf (Physical.flux₁ c η u) 0 = 0 ∧ Physical.cf (Physical.flux₂ c u - Physical.K α η) 0 = 0
+def HPTBW.Physical.Stokes : ℝ → Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            Physical.Smooth (S.η e) ∧
+              Physical.RealEven (S.η e) ∧
+                Physical.Smooth (S.u e) ∧
+                  Physical.RealEven (S.u e) ∧
+                    2 * Physical.cf (S.η e) 1 = ↑e ∧ Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Match : Physical.Family → Stokes → ℝ → Prop :=
+fun S A e =>
+  S.c e = A.c e ∧ (∀ (j : ℤ), Physical.cf (S.η e) j = ↑(A.η e j)) ∧ ∀ (j : ℤ), Physical.cf (S.u e) j = ↑(A.u e j)
+def HPTBW.Physical.Tangent : ℝ →
+  ℝ → Physical.Fn → Physical.Fn → ℝ → Physical.Fn → Physical.Fn → Physical.Fn → Physical.Fn → Prop :=
+fun α c η u μ h r P Q =>
+  ∀ (x : ℝ),
+    have y := ↑x;
+    have H := fun t => η y + t * Physical.liftWave μ h x;
+    have U := fun t => u y + t * Physical.liftWave μ r x;
+    HasDerivAt (fun t => ↑c * H t - U t - H t * U t) (Physical.liftWave μ P x) 0 ∧
+      HasDerivAt
+        (fun t =>
+          ↑c * U t - 2⁻¹ * (U t * U t) - ((Physical.K α η) y + t * Physical.liftWave μ (Physical.shiftedK α μ h) x))
+        (Physical.liftWave μ Q x) 0
+def HPTBW.Physical.Bloch : ℝ → ℝ → Physical.Fn → ↥Physical.L → Prop :=
+fun α μ F R => ∃ d, Physical.WeakD (Physical.emb F) d ∧ ↑α • (d + (Complex.I * ↑μ) • Physical.emb F) = R
+def HPTBW.Physical.Eigen : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    Physical.Domain h ∧
+      Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          Physical.Tangent α c η u μ h r P Q ∧
+            Physical.Bloch α μ P (z • Physical.emb h) ∧ Physical.Bloch α μ Q (z • Physical.emb r)
+def HPTBW.Physical.Evolves : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → (ℝ → Physical.Fn) → (ℝ → Physical.Fn) → Prop :=
+fun α c η u μ H R =>
+  ∀ (t : ℝ),
+    Physical.Domain (H t) ∧
+      Physical.Domain (R t) ∧
+        ∃ P Q A B,
+          Physical.Tangent α c η u μ (H t) (R t) P Q ∧
+            HasDerivAt (fun s => Physical.emb (H s)) A t ∧
+              HasDerivAt (fun s => Physical.emb (R s)) B t ∧ Physical.Bloch α μ P A ∧ Physical.Bloch α μ Q B
+def HPTBW.Physical.Growing : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r,
+    0 < ‖h‖ + ‖r‖ ∧
+      (Physical.Evolves α c η u μ (fun t => Physical.amp z t • h) fun t => Physical.amp z t • r) ∧
+        ∀ (t : ℝ), ‖Physical.amp z t • h‖ + ‖Physical.amp z t • r‖ = Real.exp (z.re * t) * (‖h‖ + ‖r‖)
+def HPTBW.Physical.Mode : ℝ → ℝ → ℂ → ℤ → Prop :=
+fun α μ z n =>
+  ∃ a b,
+    a ≠ 0 ∧
+      have h := a • fourier n;
+      have r := b • fourier n;
+      Physical.Domain h ∧
+        Physical.Domain r ∧
+          ∃ P Q,
+            Physical.Tangent α (c₀ α) 0 0 μ h r P Q ∧
+              Physical.Bloch α μ P (z • Physical.emb h) ∧ Physical.Bloch α μ Q (z • Physical.emb r)
+@Physical.cf_syn : ∀ {a : ℤ → ℂ}, (Summable fun j => ‖a j‖) → ∀ (j : ℤ), Physical.cf (Physical.syn a) j = a j
+Physical.cf_inj : Function.Injective Physical.cf
+@Physical.D.cf_eq : ∀ {f g : Physical.Fn},
+  Physical.D f g → ∀ (j : ℤ), Physical.cf g j = Complex.I * ↑j * Physical.cf f j
+Physical.D_mode : ∀ (j : ℤ), Physical.D (fourier j) ((Complex.I * ↑j) • fourier j)
+Physical.product_sum : ∀ (f g : Physical.Fn),
+  (Summable fun j => ‖Physical.cf g j‖) →
+    ∀ (j : ℤ), HasSum (fun k => Physical.cf f (j - k) * Physical.cf g k) (Physical.cf (f * g) j)
+Physical.realEven_iff : ∀ (f : Physical.Fn),
+  Physical.RealEven f ↔
+    (∀ (j : ℤ), Physical.cf f (-j) = Physical.cf f j) ∧ ∀ (j : ℤ), (starRingEnd ℂ) (Physical.cf f j) = Physical.cf f j
+@Physical.sob_abs : ∀ {a : ℤ → ℂ}, Physical.Sob a → Summable fun j => ‖a j‖
+Physical.sob_bound : ∃ K,
+  0 < K ∧ ∀ (a : ℤ → ℂ), Physical.Sob a → (∑' (j : ℤ), ‖a j‖) ^ 2 ≤ K * ∑' (j : ℤ), (1 + ↑j ^ 2) * ‖a j‖ ^ 2
+Physical.smooth_iff : ∀ (f : Physical.Fn), Physical.Smooth f ↔ Physical.Rapid (Physical.cf f)
+Physical.weak_iff : ∀ (f g : ↥Physical.L),
+  Physical.WeakD f g ↔ ∀ (j : ℤ), fourierCoeff (↑↑g) j = Complex.I * ↑j * fourierCoeff (↑↑f) j
+@Physical.weak_parseval : ∀ {f g : ↥Physical.L},
+  Physical.WeakD f g → HasSum (fun j => (1 + ↑j ^ 2) * ‖fourierCoeff (↑↑f) j‖ ^ 2) (‖f‖ ^ 2 + ‖g‖ ^ 2)
+@Physical.realize_L : ∀ {a : ℤ → ℂ}, (Summable fun j => ‖a j‖ ^ 2) → ∃ f, ∀ (j : ℤ), fourierCoeff (↑↑f) j = a j
+Physical.sobolev_L_iff : ∀ (f : ↥Physical.L), (∃ g, Physical.WeakD f g) ↔ Physical.Sob (fourierCoeff ↑↑f)
+Physical.sobolev_iff : ∀ (f : Physical.Fn), (∃ g, Physical.WeakD (Physical.emb f) g) ↔ Physical.Sob (Physical.cf f)
+@Physical.continuous_rep : ∀ {f g : ↥Physical.L}, Physical.WeakD f g → ∃! u, Physical.emb u = f
+Physical.disp_cf : ∀ (α μ : ℝ) (f : ↥Physical.L) (j : ℤ),
+  fourierCoeff (↑↑(Physical.disp α μ f)) j = ↑(Real.tanh (α * (↑j + μ))) * fourierCoeff (↑↑f) j
+@Physical.K_cf : ∀ {α : ℝ},
+  0 < α →
+    ∀ {f : Physical.Fn}, Physical.Smooth f → ∀ (j : ℤ), Physical.cf (Physical.K α f) j = ↑(symbol α j) * Physical.cf f j
+@Physical.small_cf : ∀ {α : ℝ},
+  0 < α →
+    ∀ (η u : ℝ → Physical.Fn) (c : ℝ → ℝ),
+      Filter.Tendsto c (nhds 0) (nhds (c₀ α)) →
+        Filter.Tendsto η (nhds 0) (nhds 0) →
+          Filter.Tendsto u (nhds 0) (nhds 0) →
+            (∀ᶠ (e : ℝ) in nhds 0,
+                Physical.Smooth (η e) ∧
+                  Physical.Smooth (u e) ∧
+                    (∀ (x : Physical.Circle), ↑(c e) * (η e) x = (u e) x + (η e) x * (u e) x) ∧
+                      ∀ (j : ℤ),
+                        Physical.cf (↑(c e) • u e - 2⁻¹ • (u e * u e)) j = ↑(symbol α j) * Physical.cf (η e) j) →
+              Filter.Tendsto (fun e => ∑' (j : ℤ), ‖Physical.cf (η e) j‖) (nhds 0) (nhds 0) ∧
+                Filter.Tendsto (fun e => ∑' (j : ℤ), ‖Physical.cf (u e) j‖) (nhds 0) (nhds 0)
+Physical.variations : ∀ (c : ℝ) (η u h r : Physical.Fn),
+  HasDerivAt (fun t => Physical.flux₁ c (η + t • h) (u + t • r)) (Physical.var₁ c η u h r) 0 ∧
+    HasDerivAt (fun t => Physical.flux₂ c (u + t • r)) (Physical.var₂ c u r) 0
+@Physical.bloch_rule : ∀ {f g : Physical.Fn},
+  Physical.D f g →
+    ∀ (μ x : ℝ),
+      HasDerivAt (fun t => Complex.exp (Complex.I * ↑μ * ↑t) * f ↑t)
+        (Complex.exp (Complex.I * ↑μ * ↑x) * (g ↑x + Complex.I * ↑μ * f ↑x)) x
+@Physical.bloch_iff : ∀ {α : ℝ},
+  0 < α →
+    ∀ (μ : ℝ) (F : Physical.Fn) (R : ↥Physical.L),
+      Physical.Bloch α μ F R ↔ ∀ (j : ℤ), Complex.I * ↑α * ↑(↑j + μ) * Physical.cf F j = (Physical.coeffL j) R
+Physical.pair_H1 : ∀ (h r : Physical.Fn), H1 (Physical.pair h r) ↔ Physical.Domain h ∧ Physical.Domain r
+Physical.pair_surj : ∀ (v : Paper.Vector), H1 v → ∃ h r, Physical.pair h r = v
+Physical.pair_ne : ∀ (h r : Physical.Fn), Physical.pair h r ≠ 0 ↔ h ≠ 0 ∨ r ≠ 0
+Physical.pair_iff : ∀ (α : ℝ),
+  0 < α →
+    ∀ (S : Stokes) (e μ : ℝ) (z : ℂ) (η u : Physical.Fn),
+      (∀ (j : ℤ), Physical.cf η j = ↑(S.η e j)) →
+        (∀ (j : ℤ), Physical.cf u j = ↑(S.u e j)) →
+          ∀ (h r : Physical.Fn),
+            Physical.Domain h →
+              Physical.Domain r →
+                (Physical.Bloch α μ (Physical.var₁ (S.c e) η u h r) (z • Physical.emb h) ∧
+                    Physical.Bloch α μ (Physical.var₂ (S.c e) u r)
+                      (z • Physical.emb r + Complex.I • Physical.disp α μ (Physical.emb h)) ↔
+                  linearized α S e μ (Physical.pair h r) = z • Physical.pair h r)
+Physical.eigen_iff : ∀ (α : ℝ),
+  0 < α →
+    ∀ (S : Stokes) (e μ : ℝ) (z : ℂ) (η u : Physical.Fn),
+      (∀ (j : ℤ), Physical.cf η j = ↑(S.η e j)) →
+        (∀ (j : ℤ), Physical.cf u j = ↑(S.u e j)) → (Physical.PhysEigen α (S.c e) η u μ z ↔ Eigen α S e μ z)
+@Physical.smooth_match : ∀ {f : Physical.Fn} {a : Profile},
+  (∀ (j : ℤ), Physical.cf f j = ↑(a j)) → (Physical.Smooth f ∧ Physical.RealEven f ↔ SmoothEven a)
+@Physical.steady_iff : ∀ {α e : ℝ} {S : Physical.Family} {A : Stokes},
+  0 < α → Physical.Match S A e → (Physical.Steady α e S ↔ Steady α e A)
+@Physical.to_fourier : ∀ {α : ℝ}, 0 < α → ∀ {S : Physical.Family}, Physical.Branch α S → Branch α (Physical.encode S)
+@Physical.from_fourier : ∀ {α : ℝ}, 0 < α → ∀ {A : Stokes}, Branch α A → Physical.Branch α (Physical.decode A)
+@Physical.roundtrip : ∀ {α : ℝ} {S : Physical.Family},
+  Physical.Branch α S →
+    ∀ᶠ (e : ℝ) in nhds 0,
+      (Physical.decode (Physical.encode S)).η e = S.η e ∧
+        (Physical.decode (Physical.encode S)).u e = S.u e ∧ (Physical.decode (Physical.encode S)).c e = S.c e
+@Physical.roundtrip_coeff : ∀ {α : ℝ} {A : Stokes},
+  Branch α A →
+    ∀ᶠ (e : ℝ) in nhds 0,
+      (Physical.encode (Physical.decode A)).η e = A.η e ∧
+        (Physical.encode (Physical.decode A)).u e = A.u e ∧ (Physical.encode (Physical.decode A)).c e = A.c e
+@Physical.shifted_zero : ∀ {α : ℝ}, 0 < α → ∀ (f : Physical.Fn), Physical.shiftedK α 0 f = Physical.K α f
+@Physical.shifted_deriv : ∀ {α : ℝ},
+  0 < α →
+    ∀ (μ : ℝ) {f : Physical.Fn},
+      Physical.Domain f → Physical.Bloch α μ (Physical.shiftedK α μ f) (Complex.I • Physical.disp α μ (Physical.emb f))
+Physical.phase_mode : ∀ (μ x : ℝ) (j : ℤ), Physical.phase μ x * (fourier j) ↑x = Physical.phase (↑j + μ) x
+Physical.bloch_symbol : ∀ (α μ : ℝ) {f : Physical.Fn},
+  Physical.Domain f →
+    ∀ (x : ℝ),
+      HasSum (fun j => Physical.cf f j * Physical.phase (↑j + μ) x) (Physical.liftWave μ f x) ∧
+        HasSum (fun j => ↑(Physical.ksym α (↑j + μ)) * Physical.cf f j * Physical.phase (↑j + μ) x)
+          (Physical.liftWave μ (Physical.shiftedK α μ f) x)
+@Physical.rest_iff : ∀ {α : ℝ}, 0 < α → ∀ (F : Physical.Fn), Physical.Rest α F ↔ F = 0
+@Physical.stationary_iff : ∀ {α : ℝ},
+  0 < α → ∀ (e : ℝ) (S : Physical.Family), Physical.Stationary α e S ↔ Physical.Steady α e S
+Physical.tangent_iff : ∀ (α c : ℝ) (η u : Physical.Fn) (μ : ℝ) (h r P Q : Physical.Fn),
+  Physical.Tangent α c η u μ h r P Q ↔ P = Physical.var₁ c η u h r ∧ Q = Physical.var₂ c u r - Physical.shiftedK α μ h
+@Physical.tangent_eigen_iff : ∀ {α : ℝ},
+  0 < α → ∀ (c : ℝ) (η u : Physical.Fn) (μ : ℝ) (z : ℂ), Physical.Eigen α c η u μ z ↔ Physical.PhysEigen α c η u μ z
+@Physical.spectrum_iff : ∀ {α e : ℝ},
+  0 < α →
+    ∀ {S : Physical.Family} {A : Stokes},
+      Physical.Match S A e → ∀ (μ : ℝ) (z : ℂ), Physical.Eigen α (S.c e) (S.η e) (S.u e) μ z ↔ Eigen α A e μ z
+@Physical.K_deriv : ∀ {α : ℝ},
+  0 < α →
+    ∀ {f g : Physical.Fn},
+      Physical.Smooth f → Physical.Smooth g → Physical.D f g → Physical.D (Physical.K α f) (Physical.K α g)
+@Physical.equation8_iff : ∀ {α : ℝ},
+  0 < α →
+    ∀ (c : ℝ) {η u : Physical.Fn},
+      Physical.Smooth η →
+        Physical.Smooth u →
+          (Physical.Equation8 α c η u ↔ Physical.flux₁ c η u = 0 ∧ Physical.flux₂ c u = Physical.K α η)
+@Physical.stokes_iff : ∀ {α : ℝ}, 0 < α → ∀ (S : Physical.Family), Physical.Stokes α S ↔ Physical.Branch α S
+@Physical.branch_equivalence : ∀ {α : ℝ},
+  0 < α → ∀ (S : Physical.Family), Physical.Stokes α S ↔ ∃ A, Branch α A ∧ ∀ᶠ (e : ℝ) in nhds 0, Physical.Match S A e
+@Physical.flat : ∀ {α : ℝ} {S : Physical.Family}, Physical.Stokes α S → S.c 0 = c₀ α ∧ S.η 0 = 0 ∧ S.u 0 = 0
+@Physical.mode_exists : ∀ {α μ σ : ℝ},
+  0 < α → σ ^ 2 = 1 → ∀ (n : ℤ) {z : ℂ}, z ≠ 0 → z = -Complex.I * ↑(Ω α σ (↑n + μ)) → Physical.Mode α μ z n
+@Physical.collision_modes : ∀ {α μ : ℝ} {z : ℂ},
+  0 < α → Collision α μ z → ∃ n m, m - n = 2 ∧ Physical.Mode α μ z n ∧ Physical.Mode α μ z m
+Physical.amp_norm : ∀ (z : ℂ) (t : ℝ), ‖Physical.amp z t‖ = Real.exp (z.re * t)
+@Physical.Eigen.evolves : ∀ {α c μ : ℝ} {η u : Physical.Fn} {z : ℂ},
+  Physical.Eigen α c η u μ z → Physical.Growing α c η u μ z
+Physical.any_wavenumber : ∀ (κ h₀ : ℝ),
+  0 < κ →
+    0 < h₀ →
+      have α := κ * h₀;
+      (∃ S, Physical.Stokes α S) ∧
+        ∃ μ₀ ν C lam₀ Λ,
+          Collision α μ₀ lam₀ ∧
+            (∃ n m, m - n = 2 ∧ Physical.Mode α μ₀ lam₀ n ∧ Physical.Mode α μ₀ lam₀ m) ∧
+              0 < C ∧
+                Filter.Tendsto Λ (nhdsWithin 0 {0}ᶜ) (nhds lam₀) ∧
+                  Filter.Tendsto (fun ε => (Λ ε).re / ε ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds C) ∧
+                    ∀ (S : Physical.Family),
+                      Physical.Stokes α S →
+                        (S.c 0 = c₀ α ∧ S.η 0 = 0 ∧ S.u 0 = 0) ∧
+                          ∀ᶠ (ε : ℝ) in nhdsWithin 0 {0}ᶜ,
+                            Zone (μ₀ + ν * ε ^ 2) ∧
+                              ‖lam₀‖ / 2 < ‖Λ ε‖ ∧
+                                0 < (Λ ε).re ∧
+                                  C / 2 * ε ^ 2 ≤ (Λ ε).re ∧
+                                    Physical.MatrixEigen α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε) ∧
+                                      Physical.Eigen α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε) ∧
+                                        Physical.Growing α (S.c ε) (S.η ε) (S.u ε) (μ₀ + ν * ε ^ 2) (Λ ε)
+@Physical.spectral_pair : ∀ {α : ℝ},
+  0 < α →
+    ∃ x ν δ K Λp Λm,
+      0 < x ∧
+        x < 1 / 2 ∧
+          wave α x + wave α (x + 2) = 2 ∧
+            Collision α (-x) (freq α x) ∧
+              0 < growth α x ∧
+                0 < K ∧
+                  AnalyticAt ℝ Λp 0 ∧
+                    AnalyticAt ℝ Λm 0 ∧
+                      Λp 0 = freq α x ∧
+                        Λm 0 = freq α x ∧
+                          (∀ (e : ℝ), Λm e = -(starRingEnd ℂ) (Λp e)) ∧
+                            (∀ᶠ (e : ℝ) in nhds 0,
+                                Λp (-e) = Λp e ∧
+                                  Λm (-e) = Λm e ∧
+                                    ‖Λp e - (freq α x + ↑e ^ 2 * (shift α ↑δ + ↑(growth α x)))‖ ≤ K * |e| ^ 4 ∧
+                                      ‖Λm e - (freq α x + ↑e ^ 2 * (shift α ↑δ - ↑(growth α x)))‖ ≤ K * |e| ^ 4) ∧
+                              ∀ (S : Physical.Family),
+                                Physical.Stokes α S →
+                                  ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                    Zone (-x + ν * e ^ 2) ∧
+                                      0 < (Λp e).re ∧
+                                        (Λm e).re < 0 ∧
+                                          Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + ν * e ^ 2) (Λp e) ∧
+                                            Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + ν * e ^ 2) (Λm e)
+'HPTBW.Physical.cf_syn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.cf_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.D.cf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.D_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.realEven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.sob_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.sob_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.smooth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.weak_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.realize_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.sobolev_L_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.sobolev_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.continuous_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.disp_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.K_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.small_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.bloch_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.bloch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.pair_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.pair_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.pair_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.smooth_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.steady_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.to_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.from_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.roundtrip_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.shifted_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.phase_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.bloch_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.tangent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.tangent_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.K_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.equation8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.stokes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.branch_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.mode_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.collision_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.amp_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.Eigen.evolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.any_wavenumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.spectral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+def HPTBW.Physical.timesL : Physical.Fn → ↥Physical.L → ↥Physical.L :=
+fun a g => MeasureTheory.MemLp.toLp (fun x => a x * ↑↑g x) ⋯
+def HPTBW.Physical.action : ℝ →
+  ℝ →
+    ℝ →
+      Physical.Fn →
+        Physical.Fn →
+          Physical.Fn →
+            Physical.Fn → Physical.Fn → Physical.Fn → ↥Physical.L → ↥Physical.L → ↥Physical.L × ↥Physical.L :=
+fun α c μ η u dη du h r p q =>
+  (↑α •
+      (↑c • p - q - (Physical.emb (du * h) + Physical.timesL u p) - (Physical.emb (dη * r) + Physical.timesL η q) +
+        (Complex.I * ↑μ) • Physical.emb (Physical.var₁ c η u h r)),
+    ↑α •
+        (↑c • q - (Physical.emb (du * r) + Physical.timesL u q) +
+          (Complex.I * ↑μ) • Physical.emb (Physical.var₂ c u r)) -
+      Complex.I • Physical.disp α μ (Physical.emb h))
+def HPTBW.Physical.MatrixEigen : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ dη du h r p q,
+    Physical.D η dη ∧
+      Physical.D u du ∧
+        Physical.WeakD (Physical.emb h) p ∧
+          Physical.WeakD (Physical.emb r) q ∧
+            (h ≠ 0 ∨ r ≠ 0) ∧ Physical.action α c μ η u dη du h r p q = (z • Physical.emb h, z • Physical.emb r)
+@Physical.action_iff : ∀ {α e : ℝ},
+  0 < α →
+    ∀ {S : Physical.Family} {A : Stokes},
+      Physical.Match S A e →
+        ∀ (μ : ℝ) {dη du h r : Physical.Fn} {p q : ↥Physical.L},
+          Physical.D (S.η e) dη →
+            Physical.D (S.u e) du →
+              Physical.WeakD (Physical.emb h) p →
+                Physical.WeakD (Physical.emb r) q →
+                  ∀ (y : ↥Physical.L × ↥Physical.L),
+                    Physical.action α (S.c e) μ (S.η e) (S.u e) dη du h r p q = y ↔
+                      linearized α A e μ (Physical.pair h r) = Physical.output y
+@Physical.matrix_iff : ∀ {α e : ℝ},
+  0 < α →
+    ∀ {S : Physical.Family} {A : Stokes},
+      Physical.Match S A e →
+        Physical.Smooth (S.η e) →
+          Physical.Smooth (S.u e) →
+            ∀ (μ : ℝ) (z : ℂ), Physical.MatrixEigen α (S.c e) (S.η e) (S.u e) μ z ↔ Eigen α A e μ z
+'HPTBW.Physical.product_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.output_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.action_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.action_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 87 declarations against the standard axiom list.

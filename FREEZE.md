@@ -1,0 +1,10 @@
+# HPTBW v0.2.0
+
+- [Periodic-function theorem](Physical.lean) and [Fourier theorem](Conjecture.lean)
+- [Mathematical proof](audits/review/Proof.md) and [PDF](audits/review/Proof.pdf)
+- [Reverse audit](audits/review/PROOF_AUDIT.md) and [six-step audit](audits/six-steps/PROOF_AUDIT.md)
+- [Kernel replay](audits/six-steps/evidence/replay.txt) covers 74 project modules and 1,427 constants with pinned, precompiled external imports. The replay scope excludes rebuilding or replaying Mathlib.
+- [Build and axiom results](evidence/README.md) record a successful build and 87 audited declarations.
+- [Lean toolchain](lean-toolchain), [Lake lockfile](lake-manifest.json), and [optional symbolic-check requirements](verification/requirements.txt) pin the verification environment.
+
+The local dependency archive contains source exports for all nine Lake dependencies at their locked commits. Extract the inner ZIPs under the project's `.lake/packages` directory for source inspection. The standard online build uses the manifest as described in [README](README.md#reproduction). The dependency archive contains sources and does not include the platform-specific Lean binaries or compiled caches.

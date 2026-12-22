@@ -1,0 +1,12 @@
+PASS tanh elimination
+PASS middle resolvent
+PASS resonant root x + 2
+PASS resonant root x
+PASS reciprocal projections
+PASS time-normalized squared growth
+PASS positive leading coefficient
+PASS certificate
+SymPy 1.14.0
+N = 3*u**6 - 26*u**5 + 74*u**4 - 76*u**3 + 24*u**2 + x**3*(2 - 2*u) + x**2*(4*u**4 - 16*u**3 + 27*u**2 - 28*u + 12) + x*(-8*u**5 + 48*u**4 - 92*u**3 + 74*u**2 - 24*u)
+linear = -14*u**5 + 63*u**4 - 92*u**3 + 74*u**2 - 24*u
+weights = [576, 7584, 42300, 130968, 246068, 286208, 199959, 76158, 12096]

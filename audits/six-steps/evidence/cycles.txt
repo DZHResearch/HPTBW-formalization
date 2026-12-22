@@ -1,0 +1,7 @@
+HPTBW.Paper.Stokes -> HPTBW.Paper.Stokes.mk -> HPTBW.Paper.Stokes
+HPTBW.Blocks -> HPTBW.Blocks.mk -> HPTBW.Blocks
+HPTBW.Data -> HPTBW.Data.mk -> HPTBW.Data
+HPTBW.Paper.Chart -> HPTBW.Paper.Chart.mk -> HPTBW.Paper.Chart
+HPTBW.Paper.FullPencil -> HPTBW.Paper.FullPencil.mk -> HPTBW.Paper.FullPencil
+HPTBW.PencilData -> HPTBW.PencilData.mk -> HPTBW.PencilData
+HPTBW.Physical.Family -> HPTBW.Physical.Family.mk -> HPTBW.Physical.Family

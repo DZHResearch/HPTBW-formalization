@@ -1,46 +1,60 @@
-# HPT–BW 行波的二阶高频不稳定性
+# High-frequency instability of HPT–BW Stokes waves
 
-本项目研究 HPT–BW 系统在固定正水深参数下的二阶高频谱不稳定性，对应 Creedon、Deconinck 与 Trichtchenko（2021）第 4 节。研究采用正波速分支、两个零积分常数和原方程的时间单位。[原论文](https://doi.org/10.3390/fluids6040136)
+[中文逐项核查](docs/Alignment.md) · [数学证明稿](docs/Proof.md) · [Verification](evidence/README.md)
 
-Lean 已证明原始 Fourier 模型的 [HPTBW.Paper.p1](HPTBW/Main.lean)。对每个正水深参数，行波分支存在，且所有满足 [Branch](HPTBW/Model.lean) 的分支在充分小的正负非零振幅下都有二阶不稳定特征值和非零 H¹ 特征向量。加强定理 [explicit_growth](HPTBW/Growth.lean) 给出原时间单位的显式增长率极限与半系数下界。阈值可依赖分支。[spectral_pair](HPTBW/SpectralPair.lean#L36) 进一步证明了式 (2) 的两条实解析谱支与共同的四阶余项界。两支共用同一 Bloch 参数，互为负共轭，余项控制完整复特征值。
+This Lean 4 project proves the $p=2$ instability conjecture stated after (49) in [Creedon, Deconinck and Trichtchenko, *Fluids* **6** (2021), 136](https://doi.org/10.3390/fluids6040136). The [main theorem](Physical.lean#L38) starts with the **periodic differential equations** in [§2, (8)–(12)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) and returns a solution of the [Bloch eigenproblem (19)–(20)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5) with positive growth.
 
-| 路径 | 内容 |
+Fix any $\kappa,h_0>0$ and put $\alpha=\kappa h_0$. Small, smooth, real even right-traveling Stokes waves exist with both integration constants zero. For every such branch and all sufficiently small positive or negative nonzero amplitudes, two distinct modes with index difference two give a nonzero collision at zero amplitude, from which an unstable eigenvalue emerges. In the nondimensional time of (8),
+
+$$
+\mu=\mu_0+\nu\varepsilon^2,\quad
+\Lambda\to\lambda_0\ne0,\quad
+\frac{\operatorname{Re}\Lambda}{\varepsilon^2}\to C>0,\quad
+\operatorname{Re}\Lambda\ge C\varepsilon^2/2 .
+$$
+
+The witness includes a nonzero periodic $H^1$ pair and a solution of the time-dependent linearized equations on the same Bloch fibre. Its envelope norm grows by the factor $\exp(t\operatorname{Re}\Lambda)$. The amplitude threshold may depend on the depth parameter and the branch.
+
+## Where to start
+
+| Lean declaration in `HPTBW.Physical` | Result |
 | --- | --- |
-| [HPTBW/](HPTBW/) | Lean 源码 |
-| [proof/](proof/) | [数学证明稿](proof/Proof.md)和[离线 HTML](proof/Proof.html) |
-| [verification/](verification/) | 精确符号检查与重点定理的公理审计 |
-| [references/](references/) | 文献、全文链接、DOI 与前期研究记录 |
-| [logs/](logs/) | 构建、审计和原有中间日志 |
+| [`Stokes`](HPTBW/EquationEight.lean) | Classical steady equations, normalized first harmonic and smallness in the uniform norm. |
+| [`branch_equivalence`](Physical.lean#L15) | A periodic branch is equivalent to a locally matching solution of the all-mode Fourier problem. |
+| [`sobolev_L_iff`](HPTBW/Weak.lean) | The weak derivative defined by periodic integration by parts is equivalent to the weighted square-sum condition. |
+| [`action_iff` and `matrix_iff`](HPTBW/Operator.lean) | Equality of the two operator representations for arbitrary domain inputs, and equivalence of their eigenproblems. |
+| [`spectrum_iff`](HPTBW/PhysicalPDE.lean) | Eigenvalue equivalence for the first variations of the physical fluxes. |
+| [`any_wavenumber`](Physical.lean#L38) | Existence, collision modes, quadratic growth, the matrix eigenproblem and time evolution. |
+| [`spectral_pair`](Physical.lean#L70) | Two locally even, real-analytic curves with a common fourth-order complex error bound. |
 
-## 可恢复研究
+The [Fourier theorem](Conjecture.lean) is an intermediate result. The proof retains every integer mode, with a two-dimensional reduction after inversion on the complement. The conclusion is spectral instability in the sense of §3. Global spectral decomposition on the real line, the complete isola and nonlinear instability are outside this claim.
 
-先读 [研究交接](research/HANDOFF.md)、[进度与依赖](research/Progress.md) 及 [最新检查点](research/checkpoints/)。[失败记录](research/Failures.md) 保留已排除的做法。[主定理核验](research/checkpoints/02-p1.md)、[显式增长率核验](research/checkpoints/03-growth.md) 和 [两条谱支与四阶余项](research/checkpoints/04-pair.md) 分别记录三个阶段的证据。
+## Reproduction
 
-## 复现
+Install [Elan](https://github.com/leanprover/elan). The toolchain and Mathlib are pinned to v4.36.0. Run the following from the repository root.
 
-| 检查 | 结果 |
-| --- | --- |
-| Lean 构建 | 54 个项目模块通过 |
-| 公理审计 | 双谱支定理、主定理、增长率定理及所查中间结论仅依赖 `propext`、`Classical.choice` 和 `Quot.sound` |
-| SymPy | 12 项精确有理式检查通过 |
-
-Lean 与 Mathlib 使用 v4.36.0，工具链和依赖提交由仓库根目录的配置锁定。安装 Elan 和 Python 后，从仓库根目录运行以下命令。
-
-```text
+```sh
 lake exe cache get
 lake build
-lake env lean verification/P1Audit.lean
-lake env lean verification/GrowthAudit.lean
-lake env lean verification/PairAudit.lean
-lake env leanchecker --fresh --verbose HPTBW.SpectralPair
-python -m pip install -r verification/requirements.txt
-python verification/verify.py
+lake env lean verification/Audit.lean
 ```
 
-以下旧日志对应最初 32 个模块的快照。迁移时使用锁定版本的本地 Mathlib 缓存完成构建。公理审计中附有条件组装定理的 `#check` 输出。[构建日志](logs/build.log) · [公理审计](logs/axioms.log) · [符号检查](logs/symbolic.log)
+To build just the entry point and its imports, run `lake build Physical`. In a separate file, inspect the statement and transitive axioms with
 
-## 版本记录
+```lean
+import Physical
 
-根提交存档迁移时发现的 HPTBW 文件快照。整理目录、补充复现入口和重新核验均通过后续提交记录。迁移时未找到这些文件早于该快照的 Git 提交。
+#print HPTBW.Physical.Stokes
+#print HPTBW.Physical.MatrixEigen
+#check HPTBW.Physical.any_wavenumber
+#print axioms HPTBW.Physical.any_wavenumber
+```
 
+The [audit script](verification/check_axioms.py) uses the Python standard library. The second command replays the entry module against its imports using Lean's kernel.
 
+```sh
+lake env python verification/check_axioms.py
+lake env leanchecker --verbose Physical
+```
+
+A more expensive replay including the imported environment is available with `lake env leanchecker --fresh --verbose Physical`. See the [verification record](evidence/README.md) for the scope of the executed checks.

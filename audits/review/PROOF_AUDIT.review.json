@@ -1,0 +1,8 @@
+{
+  "renderer": "local KaTeX and marked",
+  "math_elements": 106,
+  "tables": 4,
+  "print_pages": 6,
+  "print_display_overflows": 0,
+  "assessment": "local layout check only"
+}

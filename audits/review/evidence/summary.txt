@@ -1,0 +1,5 @@
+manifest 90 3d6663a92daf8ea4d85855ff1b086bef3bc812061db57b4b27300cdd437822c9
+modules 74 source lines 7284 import DAG OK
+reachable modules 64 constants 962 distinct directed edges 5847 back edges 7
+unused ['HPTBW.AnalyticDet', 'HPTBW.AnalyticSplit', 'HPTBW.Complement', 'HPTBW.EvenRoot', 'HPTBW.Fourier', 'HPTBW.Mirror', 'HPTBW.Parity', 'HPTBW.QuarticBound', 'HPTBW.Reverse', 'HPTBW.SpectralPair']
+'HPTBW.Physical.any_wavenumber' depends on axioms: [propext, Classical.choice, Quot.sound]

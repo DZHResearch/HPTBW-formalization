@@ -1,4 +1,9 @@
-/.lake/
-/.venv/
+.lake/
+*.olean
+*.ilean
+*.olean.*
 __pycache__/
-*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
