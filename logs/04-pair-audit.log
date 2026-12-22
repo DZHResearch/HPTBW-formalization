@@ -1,0 +1,83 @@
+def HPTBW.Paper.freq : ℝ → ℝ → ℂ :=
+fun α x => -Complex.I * ↑(HPTBW.Paper.scale α * (x + HPTBW.wave α x))
+def HPTBW.Paper.scale : ℝ → ℝ :=
+fun α => α * HPTBW.Paper.c₀ α
+def HPTBW.Paper.shift : ℝ → ℂ → ℂ :=
+fun α z => -Complex.I * ↑(HPTBW.Paper.scale α) * z
+def HPTBW.Paper.growth : ℝ → ℝ → ℝ :=
+fun α x =>
+  have u := HPTBW.wave α x;
+  HPTBW.Paper.scale α * x * (x + 2) * HPTBW.F x u / (2 * √(u * (2 - u)))
+def HPTBW.Paper.Branch : ℝ → HPTBW.Paper.Stokes → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧ HPTBW.Paper.small S.η ∧ HPTBW.Paper.small S.u ∧ ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Paper.Steady α e S
+def HPTBW.Paper.Eigen : ℝ → HPTBW.Paper.Stokes → ℝ → ℝ → ℂ → Prop :=
+fun α S e μ lam' => ∃ v, HPTBW.Paper.H1 v ∧ v ≠ 0 ∧ HPTBW.Paper.linearized α S e μ v = lam' • v
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  HPTBW.Paper.Zone μ₀ ∧
+    lam₀ ≠ 0 ∧
+      ∃ n m,
+        m - n = 2 ∧
+          lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α (-1) (↑m + μ₀))
+def HPTBW.Paper.H1 : HPTBW.Paper.Vector → Prop :=
+fun v => Summable fun j => (1 + ↑j ^ 2) * (‖(v j).1‖ ^ 2 + ‖(v j).2‖ ^ 2)
+def HPTBW.Paper.linearized : ℝ → HPTBW.Paper.Stokes → ℝ → ℝ → HPTBW.Paper.Vector → HPTBW.Paper.Vector :=
+fun α S e μ v j =>
+  have q := ↑j + μ;
+  have h := fun k => (v k).1;
+  have r := fun k => (v k).2;
+  have a := Complex.I * ↑α * ↑q;
+  (a * (↑(S.c e) * h j - r j - HPTBW.Paper.cross (S.u e) h j - HPTBW.Paper.cross (S.η e) r j),
+    a * (↑(S.c e) * r j - HPTBW.Paper.cross (S.u e) r j) - Complex.I * ↑(Real.tanh (α * q)) * h j)
+@HPTBW.Paper.spectral_pair : ∀ {α : ℝ},
+  0 < α →
+    ∃ x ν δ K Λp Λm,
+      0 < x ∧
+        x < 1 / 2 ∧
+          HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 ∧
+            HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+              0 < HPTBW.Paper.growth α x ∧
+                0 < K ∧
+                  AnalyticAt ℝ Λp 0 ∧
+                    AnalyticAt ℝ Λm 0 ∧
+                      Λp 0 = HPTBW.Paper.freq α x ∧
+                        Λm 0 = HPTBW.Paper.freq α x ∧
+                          (∀ (e : ℝ), Λm e = -(starRingEnd ℂ) (Λp e)) ∧
+                            (∀ᶠ (e : ℝ) in nhds 0,
+                                Λp (-e) = Λp e ∧
+                                  Λm (-e) = Λm e ∧
+                                    ‖Λp e -
+                                            (HPTBW.Paper.freq α x +
+                                              ↑e ^ 2 * (HPTBW.Paper.shift α ↑δ + ↑(HPTBW.Paper.growth α x)))‖ ≤
+                                        K * |e| ^ 4 ∧
+                                      ‖Λm e -
+                                            (HPTBW.Paper.freq α x +
+                                              ↑e ^ 2 * (HPTBW.Paper.shift α ↑δ - ↑(HPTBW.Paper.growth α x)))‖ ≤
+                                        K * |e| ^ 4) ∧
+                              ∀ (S : HPTBW.Paper.Stokes),
+                                HPTBW.Paper.Branch α S →
+                                  ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                    HPTBW.Paper.Zone (-x + ν * e ^ 2) ∧
+                                      0 < (Λp e).re ∧
+                                        (Λm e).re < 0 ∧
+                                          HPTBW.Paper.Eigen α S e (-x + ν * e ^ 2) (Λp e) ∧
+                                            HPTBW.Paper.Eigen α S e (-x + ν * e ^ 2) (Λm e)
+'HPTBW.Paper.analytic_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.realized_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.analytic_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.analyticRoot_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Blocks.analytic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.flip_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.PencilData.det_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.det_of_emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.FullPencil.even_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.even_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.Eigen.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.explicit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Paper.spectral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,300 @@
+⚠ [4613/4728] Built HPTBW.Sign (19s)
+warning: HPTBW\Sign.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/Sign.lean:60:0: def HPTBW.b.{u_1} : {R : Type u_1} → [Field R] → R → R :=
+fun {R} [Field R] u => 4 * u ^ 4 - 16 * u ^ 3 + 27 * u ^ 2 - 28 * u + 12
+info: HPTBW/Sign.lean:61:0: def HPTBW.N.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u =>
+  2 * (1 - u) * x ^ 3 + b u * x ^ 2 + (-8 * u ^ 5 + 48 * u ^ 4 - 92 * u ^ 3 + 74 * u ^ 2 - 24 * u) * x + 3 * u ^ 6 -
+          26 * u ^ 5 +
+        74 * u ^ 4 -
+      76 * u ^ 3 +
+    24 * u ^ 2
+info: HPTBW/Sign.lean:62:0: def HPTBW.F.{u_1} : {R : Type u_1} → [Field R] → R → R → R :=
+fun {R} [Field R] x u => N x u / (8 * x * (1 - u) * (u + x) * (x + 2))
+info: HPTBW/Sign.lean:63:0: def HPTBW.Sn.{u_1} : {R : Type u_1} → [Field R] → R → R → R → R :=
+fun {R} [Field R] x u g => g * (x + 2) ^ 2 * F x u / (2 - u)
+info: HPTBW/Sign.lean:64:0: def HPTBW.Sm.{u_1} : {R : Type u_1} → [Field R] → R → R → R → R :=
+fun {R} [Field R] x u g => -(g * x ^ 2 * F x u / u)
+info: HPTBW/Sign.lean:65:0: def HPTBW.bound.{u_1} : {R : Type u_1} → [Field R] → R → R :=
+fun {R} [Field R] u => 2 - 4 * u + u ^ 2
+info: HPTBW/Sign.lean:66:0: HPTBW.sign.{u_1} {R : Type u_1} [Field R] [LinearOrder R] [IsStrictOrderedRing R] (x u g : R) (hx : 0 < x) (hu : 0 < u)
+  (hg : 0 < g) (hl : u ^ 2 < x) (hr : x < bound u) : Sn x u g * Sm x u g < 0
+info: HPTBW/Sign.lean:67:0: 'HPTBW.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4614/4728] Built HPTBW.Model (24s)
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4615/4728] Ran HPTBW.Model:irArts
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Model.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4620/4728] Ran HPTBW.Sign:irArts
+warning: HPTBW\Sign.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Sign.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4621/4728] Built HPTBW.Implicit (23s)
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4622/4728] Built HPTBW.Schur (26s)
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4623/4728] Built HPTBW.Resonance (27s)
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/Resonance.lean:226:0: HPTBW.resonance {α : ℝ} (hα : 0 < α) :
+  ∃ x,
+    0 < x ∧
+      x < 1 / 2 ∧ wave α x + wave α (x + 2) = 2 ∧ 0 < wave α x ∧ wave α x ^ 2 < x ∧ x < 2 - 4 * wave α x + wave α x ^ 2
+info: HPTBW/Resonance.lean:227:0: 'HPTBW.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Resonance.lean:228:0: 'HPTBW.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Resonance.lean:229:0: 'HPTBW.resonance_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Resonance.lean:230:0: 'HPTBW.wave_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Resonance.lean:231:0: 'HPTBW.mode_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Resonance.lean:232:0: 'HPTBW.detuning_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4626/4728] Ran HPTBW.Resonance:irArts
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Resonance.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4627/4728] Built HPTBW.Coupling (20s)
+warning: HPTBW\Coupling.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Coupling.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4628/4728] Ran HPTBW.Coupling:irArts
+warning: HPTBW\Coupling.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Coupling.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4629/4728] Ran HPTBW.Schur:irArts
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Schur.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4630/4728] Ran HPTBW.Implicit:irArts
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Implicit.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4631/4728] Built HPTBW.Fixed (25s)
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Analytic.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4632/4728] Built HPTBW.Mirror (24s)
+warning: HPTBW\Mirror.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4633/4728] Built HPTBW.Fourier (26s)
+warning: HPTBW\Fourier.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4634/4728] Built HPTBW.Limits (30s)
+⚠ [4636/4728] Ran HPTBW.Fixed:irArts
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fixed.lean: imports `Mathlib.Analysis.Analytic.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4637/4728] Built HPTBW.Split (24s)
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4638/4728] Ran HPTBW.Split:irArts
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Split.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4640/4728] Ran HPTBW.Fourier:irArts
+warning: HPTBW\Fourier.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Fourier.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4641/4728] Ran HPTBW.Mirror:irArts
+warning: HPTBW\Mirror.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4642/4728] Built HPTBW.Factory (27s)
+warning: HPTBW\Factory.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4643/4728] Built HPTBW.Collision (26s)
+✔ [4644/4728] Built HPTBW.Gap (26s)
+✔ [4645/4728] Built HPTBW.Harmonic (24s)
+⚠ [4646/4728] Built HPTBW.Weight (19s)
+warning: HPTBW\Weight.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/Weight.lean:103:0: HPTBW.unpack_H1 (f g : ↥W) : Paper.H1 fun j => (unpack f j, unpack g j)
+info: HPTBW/Weight.lean:104:0: HPTBW.unpack_summable (f : ↥W) (n : ℕ) : Summable fun j => (1 + |↑j|) ^ n * ‖unpack f j‖
+info: HPTBW/Weight.lean:105:0: 'HPTBW.unpack_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Weight.lean:106:0: 'HPTBW.unpack_smoothEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Weight.lean:107:0: 'HPTBW.unpack_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4647/4728] Ran HPTBW.Weight:irArts
+warning: HPTBW\Weight.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Weight.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4651/4728] Ran HPTBW.Factory:irArts
+warning: HPTBW\Factory.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4652/4728] Built HPTBW.Multipliers (20s)
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/Multipliers.lean:199:0: HPTBW.multiplier_apply (a : ℤ → ℂ) {C : ℝ} (ha : ∀ (j : ℤ), ‖a j‖ ≤ C) (u : ↥WSeq) (j : ℤ) :
+  ↑((multiplier a ha) u) j = a j * ↑u j
+info: HPTBW/Multipliers.lean:200:0: HPTBW.reciprocal_family {x : ℝ} (hx : 0 < x) (hx' : x < 1 / 2) :
+  ∃ F, AnalyticAt ℂ F (-↑x) ∧ ∀ᶠ (μ : ℂ) in 𝓝 (-↑x), ∀ (u : ↥WSeq) (j : ℤ), ↑((F μ) u) j = 1 / (↑j + μ) * ↑u j
+info: HPTBW/Multipliers.lean:201:0: HPTBW.tanh_family (α x : ℝ) :
+  ∃ F,
+    AnalyticAt ℂ F (-↑x) ∧
+      ∀ᶠ (μ : ℂ) in 𝓝 (-↑x), ∀ (u : ↥WSeq) (j : ℤ), ↑((F μ) u) j = Complex.tanh (↑α * (↑j + μ)) * ↑u j
+info: HPTBW/Multipliers.lean:202:0: 'HPTBW.multiplier_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Multipliers.lean:203:0: 'HPTBW.reciprocal_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Multipliers.lean:204:0: 'HPTBW.tanh_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4653/4728] Built HPTBW.Waves (17s)
+warning: HPTBW\Waves.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4654/4728] Built HPTBW.Wiener (23s)
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4655/4728] Ran HPTBW.Wiener:irArts
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Wiener.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4656/4728] Ran HPTBW.Multipliers:irArts
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\Multipliers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4657/4728] Ran HPTBW.Waves:irArts
+warning: HPTBW\Waves.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4658/4728] Built HPTBW.AnalyticSplit (18s)
+⚠ [4659/4728] Built HPTBW.Reverse (21s)
+warning: HPTBW\Reverse.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4660/4728] Built HPTBW.Transfer (23s)
+✔ [4662/4728] Built HPTBW.Endpoints (24s)
+⚠ [4665/4728] Ran HPTBW.Reverse:irArts
+warning: HPTBW\Reverse.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4666/4728] Built HPTBW.Normal (23s)
+warning: HPTBW\Normal.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4667/4728] Built HPTBW.SpectralFamily (33s)
+warning: HPTBW\SpectralFamily.lean: imports `Mathlib.Analysis.Calculus.DSlope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\SpectralFamily.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/SpectralFamily.lean:179:0: HPTBW.spectral_family {α x : ℝ} (ha : 0 < α) (hx : 0 < x) (hx' : x < 1 / 2) (ν s : ℝ) :
+  ∃ D0 K0 D K,
+    (∀ (u : ↥WSeq) (j : ℤ), ↑(D0 u) j = ↑(s / (x - ↑j) - 1) * ↑u j ∧ ↑(K0 u) j = ↑(scaledK α (x - ↑j)) * ↑u j) ∧
+      ∀ (z : ℂ),
+        AnalyticAt ℂ D (0, z) ∧
+          AnalyticAt ℂ K (0, z) ∧
+            (∀ (u : ↥WSeq) (j : ℤ),
+                ↑((D (0, z)) u) j = (z / ↑(x - ↑j) + ↑(s * ν / (x - ↑j) ^ 2)) * ↑u j ∧
+                  ↑((K (0, z)) u) j = ↑(-ν * deriv (scaledK α) (x - ↑j)) * ↑u j) ∧
+              ∀ᶠ (p : ℝ × ℂ) in 𝓝 (0, z),
+                ∀ (u : ↥WSeq) (j : ℤ),
+                  ↑((D0 + ↑p.1 ^ 2 • D (↑p.1, p.2)) u) j =
+                      ((↑s + ↑p.1 ^ 2 * p.2) / ↑(x - ↑j - ν * p.1 ^ 2) - 1) * ↑u j ∧
+                    ↑((K0 + ↑p.1 ^ 2 • K (↑p.1, p.2)) u) j = ↑(scaledK α (x - ↑j - ν * p.1 ^ 2)) * ↑u j
+info: HPTBW/SpectralFamily.lean:180:0: 'HPTBW.spectral_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4668/4728] Built HPTBW.WeightedConv (24s)
+warning: HPTBW\WeightedConv.lean: imports `Mathlib.Topology.Algebra.Module.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/WeightedConv.lean:142:0: 'HPTBW.unpack_wc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/WeightedConv.lean:143:0: 'HPTBW.reflectW_wc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/WeightedConv.lean:144:0: 'HPTBW.conjW_wc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/WeightedConv.lean:145:0: 'HPTBW.unpack_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/WeightedConv.lean:146:0: 'HPTBW.unpack_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4669/4728] Ran HPTBW.WeightedConv:irArts
+warning: HPTBW\WeightedConv.lean: imports `Mathlib.Topology.Algebra.Module.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4670/4728] Ran HPTBW.Normal:irArts
+warning: HPTBW\Normal.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4671/4728] Ran HPTBW.SpectralFamily:irArts
+warning: HPTBW\SpectralFamily.lean: imports `Mathlib.Analysis.Calculus.DSlope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HPTBW\SpectralFamily.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4672/4728] Built HPTBW.Carrier (21s)
+✔ [4674/4728] Built HPTBW.Assembly (18s)
+⚠ [4676/4728] Built HPTBW.BaseInverse (19s)
+warning: HPTBW\BaseInverse.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/BaseInverse.lean:159:0: HPTBW.stabil_isUnit {α x : ℝ} (ha : 0 < α) (hx : 0 < x) (hx' : x < 1 / 2) (hr : wave α x + wave α (x + 2) = 2)
+  {D : WOp2} (hD : ∀ (u : ↥WSeq × ↥WSeq) (j : ℤ), pairAt (D u) j = stabil α x j (pairAt u j)) : IsUnit D
+info: HPTBW/BaseInverse.lean:160:0: 'HPTBW.stabil_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/BaseInverse.lean:161:0: 'HPTBW.stabil_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4677/4728] Built HPTBW.Complement (20s)
+⚠ [4678/4728] Ran HPTBW.BaseInverse:irArts
+warning: HPTBW\BaseInverse.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4680/4728] Built HPTBW.QuarticBound (21s)
+warning: HPTBW\QuarticBound.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4681/4728] Ran HPTBW.QuarticBound:irArts
+warning: HPTBW\QuarticBound.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4682/4728] Built HPTBW.Drift (22s)
+info: HPTBW/Drift.lean:51:0: HPTBW.drift_m {α x : ℝ} (ha : 0 < α) (hx : 0 < x) :
+  -((x + wave α x) / x) + x / (2 * slopeB x (wave α x)) * deriv (scaledK α) x = -1 - deriv (wave α) x
+info: HPTBW/Drift.lean:52:0: HPTBW.drift_n {α x : ℝ} (ha : 0 < α) (hx : 0 < x) (hr : wave α x + wave α (x + 2) = 2) :
+  -((x + wave α x) / (x + 2)) + (x + 2) / (2 * slopeA x (wave α x)) * deriv (scaledK α) (x + 2) =
+    -1 + deriv (wave α) (x + 2)
+info: HPTBW/Drift.lean:53:0: 'HPTBW.drift_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Drift.lean:54:0: 'HPTBW.drift_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4684/4728] Built HPTBW.CarrierSquares (23s)
+⚠ [4686/4728] Built HPTBW.Raw (22s)
+warning: HPTBW\Raw.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4687/4728] Ran HPTBW.Raw:irArts
+warning: HPTBW\Raw.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4688/4728] Built HPTBW.CarrierSymm (21s)
+ℹ [4690/4728] Built HPTBW.Projections (23s)
+info: HPTBW/Projections.lean:155:0: 'HPTBW.unpack_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:156:0: 'HPTBW.J_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:157:0: 'HPTBW.JV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:158:0: 'HPTBW.VJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:159:0: 'HPTBW.T0V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:160:0: 'HPTBW.JT0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HPTBW/Projections.lean:161:0: 'HPTBW.JN1V' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4692/4728] Built HPTBW.Uniqueness (25s)
+warning: HPTBW\Uniqueness.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: HPTBW/Uniqueness.lean:224:0: HPTBW.Paper.local_unique {α : ℝ} {S T : Stokes} (ha : 0 < α) (hs : Branch α S) (ht : Branch α T) :
+  ∀ᶠ (e : ℝ) in 𝓝[≠] 0, S.η e = T.η e ∧ S.u e = T.u e ∧ S.c e = T.c e
+info: HPTBW/Uniqueness.lean:225:0: 'HPTBW.Paper.local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4693/4728] Ran HPTBW.Uniqueness:irArts
+warning: HPTBW\Uniqueness.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4694/4728] Built HPTBW.RealGerm (24s)
+info: HPTBW/RealGerm.lean:77:0: HPTBW.symmetric_germ {α : ℝ} (ha : 0 < α) :
+  ∃ y,
+    AnalyticAt ℂ y 0 ∧
+      y 0 = 0 ∧ (∀ᶠ (e : ℂ) in 𝓝 0, y e = e • (profileData α).G (y e)) ∧ ∀ᶠ (e : ℝ) in 𝓝 0, SymJet (y ↑e)
+info: HPTBW/RealGerm.lean:78:0: 'HPTBW.symmetric_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4696/4728] Built HPTBW.Steady (25s)
+✔ [4698/4728] Built HPTBW.Existence (26s)
+✔ [4700/4728] Built HPTBW.Second (26s)
+✔ [4702/4728] Built HPTBW.Residual (26s)
+✔ [4704/4728] Built HPTBW.Extend (22s)
+✔ [4706/4728] Built HPTBW.Parity (23s)
+✔ [4708/4728] Built HPTBW.FullPencil (30s)
+✔ [4710/4728] Built HPTBW.Realize (26s)
+✔ [4712/4728] Built HPTBW.Via (27s)
+✔ [4714/4728] Built HPTBW.AnalyticDet (24s)
+✔ [4716/4728] Built HPTBW.EvenRoot (24s)
+✔ [4718/4728] Built HPTBW.Indirect (24s)
+✔ [4720/4728] Built HPTBW.Direct (25s)
+✔ [4722/4728] Built HPTBW.Main (24s)
+✔ [4724/4728] Built HPTBW.Growth (27s)
+✔ [4726/4728] Built HPTBW.SpectralPair (30s)
+Build completed successfully (4728 jobs).

@@ -13,3 +13,5 @@
 阶段 01 · 对带权速度场直接 fun_prop 在类型推断期间超出默认心跳。显式给出复标量常函数和 W 值常函数的 ContinuousAt，再分别使用 smul 和 add。将解析解限制到实轴时用 Function.comp_def 展开复合，防止错误化简目标。
 
 阶段 02 · 对补空间行做 map_add 后整体 Q(a+b) 已消失，继续按整行改写匹配失败。改为逐项使用 Q_apply 和 JV、JT、JNV，最后由 module 核验线性组合。
+
+阶段 04 · 在 Windows 上单次用 leanchecker --verbose 同时重放 11 个指定模块，364 秒后进程以 0xC0000005 退出，没有逐定理诊断。该命令为每个模块从导入环境建立重放任务。改用单一目标 leanchecker --fresh --verbose HPTBW.SpectralPair，在空内核环境重放目标及其依赖。批处理异常的具体原因未查明。

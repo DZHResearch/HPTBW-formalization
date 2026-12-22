@@ -2,7 +2,7 @@
 
 唯一维护目录为 HPTBW-formalization。首读本页和最新检查点，然后按需查符号。不要修改父目录旧副本。原始目标为 HPTBW/Model.lean 中的 Paper.P1，禁止以条件定理、有限截断或只对选定分支的定理替换。
 
-当前主定理已证明。见 [02 主命题](checkpoints/02-p1.md) 和 [03 显式系数](checkpoints/03-growth.md)。历史记录中的条件性入口仍保留，最终入口为 HPTBW.Main 和 HPTBW.Growth。
+当前主定理已证明。见 [02 主命题](checkpoints/02-p1.md) 和 [03 显式系数](checkpoints/03-growth.md)。[04 双谱支与四阶余项](checkpoints/04-pair.md) 已闭合。最新入口为 HPTBW.SpectralPair，早期条件性入口仅保留为证明步骤。
 
 ## 数学基线
 
@@ -20,4 +20,4 @@
 
 ## 恢复命令
 
-Windows PowerShell 在本仓库运行。先查 git status --short 和最新检查点。用 rg -n 定位声明，只读附近行。使用本地锁定缓存时运行 lake --packages=.lake/local-overrides.json build，将完整输出重定向到 .lake，终端只看首个错误与退出码。审计同样使用 lake --packages=.lake/local-overrides.json env lean verification/P1Audit.lean，再对 verification/GrowthAudit.lean 重复。异机按 README 准备锁定依赖后去掉覆盖参数。旧日志目录 logs/original 只作历史资料。
+Windows PowerShell 在本仓库运行。先查 git status --short 和最新检查点。用 rg -n 定位声明，只读附近行。使用本地锁定缓存时运行 lake --packages=.lake/local-overrides.json build，将完整输出重定向到 .lake，终端只看首个错误与退出码。审计同样使用 lake --packages=.lake/local-overrides.json env lean verification/P1Audit.lean，再对 verification/GrowthAudit.lean 与 verification/PairAudit.lean 重复。异机按 README 准备锁定依赖后去掉覆盖参数。旧日志目录 logs/original 只作历史资料。

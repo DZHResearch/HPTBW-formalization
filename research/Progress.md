@@ -36,3 +36,7 @@
 ## 03 · 显式增长系数
 
 [Growth.lean](../HPTBW/Growth.lean) 的 explicit_growth 给出原时间单位的二阶实部极限和半系数下界，所有题设分支共用同一谱曲线。见[审计与边界](checkpoints/03-growth.md)。
+
+## 04 · 两条谱支与共同四阶余项
+
+[HPTBW.Paper.spectral_pair](../HPTBW/SpectralPair.lean) 已证明式 (2) 的两条实解析谱支和共同的四阶复模误差界。解析隐函数的唯一性、半周期平移和特征方程到行列式的逆向推导给出偶性。负共轭对称性在同一 Bloch 参数下产生第二条谱支。[推导与核验](checkpoints/04-pair.md) 取代检查点 03 中有关第二支和余项的未决状态。
