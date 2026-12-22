@@ -16,7 +16,7 @@ $$
 
 两条曲线在零附近均为偶函数，并且 $\Lambda_-=-\overline{\Lambda_+}$。余项界控制整个复数误差。曲线、漂移、余项常数和该估计的邻域在选取行波分支之前确定。
 
-对每条满足 Branch 的行波，在其充分小的双侧非零振幅下，两支在同一 $\mu=-x+\nu\varepsilon^2$ 处同时成立。两者各有非零 $H^1$ 特征向量，且 $\operatorname{Re}\Lambda_+>0>\operatorname{Re}\Lambda_-$。特征方程成立的邻域可依赖分支。行波非空性由 [existence](../../HPTBW/Existence.lean) 保证。结论没有断言这两条曲线穷尽全谱。
+对每条满足 Branch 的行波，在其充分小的双侧非零振幅下，两支在同一 $\mu=-x+\nu\varepsilon^2$ 处同时成立。两者各有非零 $H^1$ 特征向量，且 $\mathrm{Re}\,\Lambda_+>0>\mathrm{Re}\,\Lambda_-$。特征方程成立的邻域可依赖分支。行波非空性由 [existence](../../HPTBW/Existence.lean) 保证。结论没有断言这两条曲线穷尽全谱。
 
 ## 四阶估计如何得到
 

@@ -5,12 +5,12 @@
 $$
 \mu=-x+\nu\varepsilon^2,\qquad
 \lim_{\varepsilon\to0}\frac{\Lambda(\varepsilon)-\lambda_0}{\varepsilon^2}=\lambda_2,\qquad
-\lim_{\varepsilon\to0}\frac{\operatorname{Re}\Lambda(\varepsilon)}{\varepsilon^2}
-=\operatorname{Re}\lambda_2
+\lim_{\varepsilon\to0}\frac{\mathrm{Re}\,\Lambda(\varepsilon)}{\varepsilon^2}
+=\mathrm{Re}\,\lambda_2
 =\frac{g x(x+2) F(x,u)}{2\sqrt{u(2-u)}}=C(\alpha)>0.
 $$
 
-每条满足 Branch 的分支在各自充分小的双侧非零振幅下，均有区间内的 Bloch 参数和对应的非零 H¹ 特征向量，且 $\operatorname{Re}\Lambda\ge C(\alpha)\varepsilon^2/2$。
+每条满足 Branch 的分支在各自充分小的双侧非零振幅下，均有区间内的 Bloch 参数和对应的非零 H¹ 特征向量，且 $\mathrm{Re}\,\Lambda\ge C(\alpha)\varepsilon^2/2$。
 
 由 physical_projections、scaled_projection_product 和 numerator_pos 比较两个正量的平方，证明 $g\sqrt{-B_{nm}B_{mn}}=C(\alpha)$。再对实际矩阵取上半平面根，乘回 $-ig$，由系数连续性得到下界。同系列独立上下文核对了系数、正负号、分支量词及审计输出。证明稿中的第二条谱支和 $O_\alpha(\varepsilon^4)$ 余项超出已核验范围。
 

@@ -9,8 +9,8 @@
 $$
 \mu=\mu_0+\nu\varepsilon^2,\qquad
 \Lambda\to\lambda_0\ne0,\qquad
-\frac{\operatorname{Re}\Lambda}{\varepsilon^2}\to C>0,\qquad
-\operatorname{Re}\Lambda\geq \tfrac12 C\varepsilon^2.
+\frac{\mathrm{Re}\,\Lambda}{\varepsilon^2}\to C>0,\qquad
+\mathrm{Re}\,\Lambda\geq \tfrac12 C\varepsilon^2.
 $$
 
 允许小振幅阈值依赖参数和分支。碰撞的两整数模态之差等于 2。每个背景波数只需找到一个合适的 Floquet 参数，证明无需覆盖所有扰动波数。

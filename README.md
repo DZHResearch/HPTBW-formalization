@@ -19,7 +19,7 @@ Fix a wavenumber $\kappa>0$ and depth $h_0>0$, and set $\alpha=\kappa h_0$. Cons
 For all sufficiently small nonzero amplitudes $\varepsilon$ of either sign, the [two spectral branches](Physical.lean#L70) share a Bloch parameter $\mu=\mu_0+\nu\varepsilon^2$. Their real parts satisfy
 
 $$
-\operatorname{Re}\lambda_\pm(\varepsilon)
+\mathrm{Re}\,\lambda_\pm(\varepsilon)
 = \pm C(\alpha)\varepsilon^2 + O_\alpha(\varepsilon^4),
 \qquad C(\alpha)>0.
 $$
