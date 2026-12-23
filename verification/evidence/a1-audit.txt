@@ -1,0 +1,289 @@
+def HPTBW.A1.Result : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (HPTBW.Island.Plane → ℝ) → Prop :=
+fun α x ν L C R d =>
+  0 < L ∧
+    0 < C ∧
+      0 < R ∧
+        HPTBW.Paper.scale α * C = HPTBW.Paper.growth α x ∧
+          (∀ (u : ℝ), AnalyticAt ℝ d (0, u) ∧ d (0, u) = C ^ 2 * (1 - ((u - ν) / L) ^ 2)) ∧
+            (∀ (u : ℝ), HPTBW.A1.Pair α x (fun x => u) R) ∧
+              (∀ (u : ℝ),
+                  u = ν - L ∨ u = ν + L →
+                    (∃ t, AnalyticAt ℝ t 0 ∧ t 0 = u ∧ (∀ᶠ (e : ℝ) in nhds 0, d (e, t e) = 0) ∧ HPTBW.A1.Pair α x t R) ∧
+                      ∃ t,
+                        AnalyticAt ℝ t 0 ∧
+                          t 0 = u ∧ (∀ᶠ (e : ℝ) in nhds 0, d (e, t e) = e) ∧ ¬HPTBW.A1.SpectralCurve α x t) ∧
+                ∀ (t : ℝ → ℝ),
+                  AnalyticAt ℝ t 0 →
+                    (HPTBW.A1.SpectralCurve α x t ↔ HPTBW.A1.StableSign fun e => d (e, t e)) ∧
+                      (HPTBW.A1.Pair α x t R ↔ HPTBW.A1.StableSign fun e => d (e, t e)) ∧
+                        (t 0 ∈ Set.Ioo (ν - L) (ν + L) → HPTBW.A1.GrowingPair α x t)
+def HPTBW.A1.Pair : ℝ → ℝ → (ℝ → ℝ) → ℝ → Prop :=
+fun α x t R =>
+  ∃ Λp Λm,
+    HPTBW.A1.DataBranch α x t Λp ∧
+      HPTBW.A1.DataBranch α x t Λm ∧
+        ∀ (S : HPTBW.Physical.Family),
+          HPTBW.Physical.Stokes α S →
+            ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+              ∀ (lam : ℂ),
+                ‖lam - HPTBW.Paper.freq α x‖ < R →
+                  (HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t e * e ^ 2) lam ↔ lam = Λp e ∨ lam = Λm e)
+def HPTBW.A1.GrowingPair : ℝ → ℝ → (ℝ → ℝ) → Prop :=
+fun α x t =>
+  ∃ Λp Λm,
+    HPTBW.A1.DataBranch α x t Λp ∧
+      HPTBW.A1.DataBranch α x t Λm ∧ ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, 0 < (Λp e).re ∧ (Λm e).re < 0
+def HPTBW.A1.DataBranch : ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℂ) → Prop :=
+fun α x t Λ =>
+  AnalyticAt ℝ Λ 0 ∧
+    Λ 0 = HPTBW.Paper.freq α x ∧
+      ∃ w u γ,
+        AnalyticAt ℝ w 0 ∧
+          AnalyticAt ℝ u 0 ∧
+            γ ≠ 0 ∧
+              u 0 = (HPTBW.V α x) (1, γ) ∧
+                (∀ (e : ℝ), HPTBW.Physical.pair (w e).1 (w e).2 = HPTBW.Paper.emit α (u e)) ∧
+                  ∀ (S : HPTBW.Physical.Family),
+                    HPTBW.Physical.Stokes α S →
+                      ∀ᶠ (e : ℝ) in nhds 0,
+                        HPTBW.Paper.Zone (-x + t e * e ^ 2) ∧ HPTBW.A1.mode α S e (-x + t e * e ^ 2) (Λ e) (w e)
+def HPTBW.A1.mode : ℝ → HPTBW.Physical.Family → ℝ → ℝ → ℂ → HPTBW.Physical.Fn × HPTBW.Physical.Fn → Prop :=
+fun α S e μ lam w =>
+  HPTBW.Physical.cf w.1 (-2) = 1 ∧
+    HPTBW.Physical.Domain w.1 ∧
+      HPTBW.Physical.Domain w.2 ∧
+        HPTBW.Physical.Bloch α μ (HPTBW.Physical.var₁ (S.c e) (S.η e) (S.u e) w.1 w.2) (lam • HPTBW.Physical.emb w.1) ∧
+          HPTBW.Physical.Bloch α μ (HPTBW.Physical.var₂ (S.c e) (S.u e) w.2)
+            (lam • HPTBW.Physical.emb w.2 + Complex.I • HPTBW.Physical.disp α μ (HPTBW.Physical.emb w.1))
+def HPTBW.A1.SpectralCurve : ℝ → ℝ → (ℝ → ℝ) → Prop :=
+fun α x t =>
+  ∃ S Λ,
+    HPTBW.Physical.Stokes α S ∧
+      AnalyticAt ℝ Λ 0 ∧
+        Λ 0 = HPTBW.Paper.freq α x ∧
+          ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t e * e ^ 2) (Λ e)
+def HPTBW.A1.StableSign : (ℝ → ℝ) → Prop :=
+fun d => (∀ᶠ (e : ℝ) in nhds 0, 0 ≤ d e) ∨ ∀ᶠ (e : ℝ) in nhds 0, d e ≤ 0
+def HPTBW.Physical.Stokes : ℝ → HPTBW.Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            HPTBW.Physical.Smooth (S.η e) ∧
+              HPTBW.Physical.RealEven (S.η e) ∧
+                HPTBW.Physical.Smooth (S.u e) ∧
+                  HPTBW.Physical.RealEven (S.u e) ∧
+                    2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧ HPTBW.Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Eigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    HPTBW.Physical.Domain h ∧
+      HPTBW.Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          HPTBW.Physical.Tangent α c η u μ h r P Q ∧
+            HPTBW.Physical.Bloch α μ P (z • HPTBW.Physical.emb h) ∧
+              HPTBW.Physical.Bloch α μ Q (z • HPTBW.Physical.emb r)
+def HPTBW.Physical.Domain : HPTBW.Physical.Fn → Prop :=
+fun h => ∃ g, HPTBW.Physical.WeakD (HPTBW.Physical.emb h) g
+def HPTBW.Physical.Bloch : ℝ → ℝ → HPTBW.Physical.Fn → ↥HPTBW.Physical.L → Prop :=
+fun α μ F R =>
+  ∃ d, HPTBW.Physical.WeakD (HPTBW.Physical.emb F) d ∧ ↑α • (d + (Complex.I * ↑μ) • HPTBW.Physical.emb F) = R
+def HPTBW.Physical.pair : HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Paper.Vector :=
+fun h r j => (HPTBW.Physical.cf h j, HPTBW.Physical.cf r j)
+def HPTBW.Physical.cf : HPTBW.Physical.Fn → ℤ → ℂ :=
+fun f j => fourierCoeff (⇑f) j
+def HPTBW.Paper.emit : ℝ → ↥HPTBW.W × ↥HPTBW.W → HPTBW.Paper.Vector :=
+fun α u j => (HPTBW.unpack u.1 j, ↑(HPTBW.Paper.c₀ α) * HPTBW.unpack u.2 j)
+def HPTBW.V : ℝ → ℝ → HPTBW.Two →L[ℂ] ↥HPTBW.W × ↥HPTBW.W :=
+fun α x =>
+  HPTBW.insertLine✝ (-2) (HPTBW.slopeA x (HPTBW.wave α x)) ∘SL ContinuousLinearMap.fst ℂ ℂ ℂ +
+    HPTBW.insertLine✝ 0 (HPTBW.slopeB x (HPTBW.wave α x)) ∘SL ContinuousLinearMap.snd ℂ ℂ ℂ
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  HPTBW.Paper.Zone μ₀ ∧
+    lam₀ ≠ 0 ∧
+      ∃ n m,
+        m - n = 2 ∧
+          lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α (-1) (↑m + μ₀))
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+def HPTBW.Physical.localPoint : ℝ → ℝ → ℝ → ℂ → ℂ :=
+fun α x e z => HPTBW.Paper.freq α x + ↑e ^ 2 * HPTBW.Paper.shift α z
+@HPTBW.Island.reductionOfGraph : ∀ {α x a d : ℝ} {T : HPTBW.Paper.Stokes},
+  0 < α →
+    ∀ (f : HPTBW.Island.Family (↥HPTBW.W × ↥HPTBW.W)),
+      (∀ (v : HPTBW.Two), f.P.R (f.P.S v) = v) →
+        (∀ (t : ℝ), ∀ᶠ (p : HPTBW.Island.Plane) in nhds (0, t), HPTBW.Island.Ready α x T f p) →
+          (∀ (t : ℝ) (v : HPTBW.Two),
+              (f.small (0, ↑t) (f.P.N ∘SL f.P.V)) v =
+                (↑(a + t * (-1 + deriv (HPTBW.wave α) (x + 2))) * v.1 + ↑(HPTBW.physicalN α x) * v.2,
+                  ↑(HPTBW.physicalM α x) * v.1 + ↑(d + t * (-1 - deriv (HPTBW.wave α) x)) * v.2)) →
+            ∀ {G : HPTBW.Two → HPTBW.Island.Col (↥HPTBW.W × ↥HPTBW.W)},
+              AnalyticAt ℂ G 0 →
+                G 0 = f.P.N ∘SL f.P.V →
+                  (∀ᶠ (p : HPTBW.Two) in nhds 0, G p = f.H p (p.1 • f.step p (G p))) →
+                    ∃ r, HPTBW.Island.Reduction α x T (fun p => f.small p (G (HPTBW.Island.Family.atScale p))) a d r
+@HPTBW.Island.local_spec : ∀ {α x a d r : ℝ} {S : HPTBW.Paper.Stokes} {A : HPTBW.Two → HPTBW.Island.Mat},
+  HPTBW.Island.Reduction α x S A a d r →
+    0 < HPTBW.physicalN α x →
+      ∀ (t : ℝ),
+        ∀ᶠ (p : HPTBW.Island.Plane) in nhds (0, t),
+          p.1 ≠ 0 →
+            HPTBW.Paper.Zone (-x + p.2 * p.1 ^ 2) ∧
+              ∀ (z : ℂ), HPTBW.Island.EP α x S r p z ↔ (z - ↑(HPTBW.Island.middle A p)) ^ 2 = -↑(HPTBW.Island.gap A p)
+HPTBW.Physical.p2 : HPTBW.Physical.P2
+HPTBW.Physical.pair_synthW : ∀ (α : ℝ) (w : ↥HPTBW.W × ↥HPTBW.W),
+  HPTBW.Physical.pair ((HPTBW.Physical.synthW α) w).1 ((HPTBW.Physical.synthW α) w).2 = HPTBW.Paper.emit α w
+HPTBW.Physical.readN_apply : ∀ (w : ↥HPTBW.W × ↥HPTBW.W), HPTBW.Physical.readN w = HPTBW.unpack w.1 (-2)
+@HPTBW.A1.chart : ∀ {α x : ℝ} {Y : ℂ → HPTBW.Data.Jet ↥HPTBW.W},
+  0 < α →
+    0 < x →
+      x < 1 / 2 →
+        HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 →
+          HPTBW.Paper.Germ α Y → Nonempty (HPTBW.A1.Chart α x (HPTBW.Paper.stokes α Y))
+HPTBW.A1.vec_eq : ∀ (A : HPTBW.Island.Mat) (z : ℂ),
+  (z - HPTBW.Island.tr A) ^ 2 = -HPTBW.Island.disc A → A (HPTBW.A1.vec A z) = z • HPTBW.A1.vec A z
+@HPTBW.A1.vec_snd : ∀ {A : HPTBW.Island.Mat} {z : ℂ},
+  (A HPTBW.Blocks.e₂).1 ≠ 0 →
+    (A HPTBW.Blocks.e₁).2 ≠ 0 → (z - HPTBW.Island.tr A) ^ 2 = -HPTBW.Island.disc A → (HPTBW.A1.vec A z).2 ≠ 0
+@HPTBW.A1.Chart.raw_analytic : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} (C : HPTBW.A1.Chart α x T) {t : ℝ → ℝ} {z : ℝ → ℂ},
+  AnalyticAt ℝ t 0 → AnalyticAt ℝ z 0 → AnalyticAt ℝ (fun e => C.raw (HPTBW.A1.Chart.path t e) (z e)) 0
+@HPTBW.A1.Chart.lift : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} (C : HPTBW.A1.Chart α x T) (p : HPTBW.Island.Plane) (z : ℂ)
+  (v : HPTBW.Two),
+  (have q := HPTBW.Island.Family.atScale (HPTBW.Island.realPt p);
+    C.G q = C.f.H q (q.1 • C.f.step q (C.G q))) →
+    (C.A (HPTBW.Island.realPt p)) v = z • v →
+      HPTBW.Island.Ready α x T C.f p →
+        have u := (C.B (HPTBW.Island.realPt p)) v;
+        HPTBW.Paper.linearized α T p.1 (-x + p.2 * p.1 ^ 2) (HPTBW.Paper.emit α u) =
+          HPTBW.Island.loc α x p.1 z • HPTBW.Paper.emit α u
+@HPTBW.A1.Chart.complexRoot : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} (C : HPTBW.A1.Chart α x T),
+  0 < HPTBW.physicalN α x →
+    ∀ {t : ℝ → ℝ} {z : ℝ → ℂ},
+      AnalyticAt ℝ t 0 →
+        AnalyticAt ℝ z 0 →
+          (∀ᶠ (e : ℝ) in nhds 0, (z e - ↑(HPTBW.Island.middle C.A (e, t e))) ^ 2 = -↑(HPTBW.Island.gap C.A (e, t e))) →
+            ∀ᶠ (e : ℝ) in nhds 0,
+              (z e - HPTBW.Island.tr (C.A (HPTBW.A1.Chart.path t e))) ^ 2 =
+                -HPTBW.Island.disc (C.A (HPTBW.A1.Chart.path t e))
+@HPTBW.A1.matchAll : ∀ {α : ℝ} {T : HPTBW.Paper.Stokes},
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      ∀ {S : HPTBW.Physical.Family}, HPTBW.Physical.Stokes α S → ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Physical.Match S T e
+@HPTBW.A1.toMode : ∀ {α : ℝ} {T : HPTBW.Paper.Stokes} {e μ : ℝ} {lam : ℂ} {S : HPTBW.Physical.Family},
+  0 < α →
+    HPTBW.Physical.Match S T e →
+      ∀ {u : HPTBW.A1.X},
+        HPTBW.Physical.readN u = 1 →
+          HPTBW.Paper.linearized α T e μ (HPTBW.Paper.emit α u) = lam • HPTBW.Paper.emit α u →
+            HPTBW.A1.mode α S e μ lam ((HPTBW.Physical.synthW α) u)
+@HPTBW.A1.Chart.dataBranch : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} {z : ℝ → ℂ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x →
+        HPTBW.physicalM α x < 0 →
+          AnalyticAt ℝ t 0 →
+            AnalyticAt ℝ z 0 →
+              (∀ᶠ (e : ℝ) in nhds 0,
+                  (z e - ↑(HPTBW.Island.middle C.A (e, t e))) ^ 2 = -↑(HPTBW.Island.gap C.A (e, t e))) →
+                HPTBW.A1.DataBranch α x t fun e => HPTBW.Physical.localPoint α x e (z e)
+@HPTBW.A1.splitRoots : ∀ {d : ℝ → ℝ},
+  AnalyticAt ℝ d 0 →
+    d 0 ≠ 0 →
+      ∃ s,
+        AnalyticAt ℝ s 0 ∧ ∀ᶠ (e : ℝ) in nhds 0, s e ^ 2 = -↑(d e) ∧ (0 < d 0 → 0 < (s e).im) ∧ (d 0 < 0 → 0 < (s e).re)
+@HPTBW.A1.sameSignRoots : ∀ {d : ℝ → ℝ},
+  AnalyticAt ℝ d 0 →
+    ((∀ᶠ (e : ℝ) in nhds 0, 0 ≤ d e) ∨ ∀ᶠ (e : ℝ) in nhds 0, d e ≤ 0) →
+      ∃ s, AnalyticAt ℝ s 0 ∧ ∀ᶠ (e : ℝ) in nhds 0, s e ^ 2 = -↑(d e)
+@HPTBW.A1.DataBranch.eigen : ∀ {α x : ℝ} {t : ℝ → ℝ} {Λ : ℝ → ℂ},
+  HPTBW.A1.DataBranch α x t Λ →
+    0 < α →
+      ∀ (S : HPTBW.Physical.Family),
+        HPTBW.Physical.Stokes α S →
+          ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t e * e ^ 2) (Λ e)
+@HPTBW.A1.Chart.spectrum : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x →
+        AnalyticAt ℝ t 0 →
+          ∀ {S : HPTBW.Physical.Family},
+            HPTBW.Physical.Stokes α S →
+              ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                ∀ (lam : ℂ),
+                  ‖lam - HPTBW.Paper.freq α x‖ < HPTBW.Paper.scale α * C.r →
+                    HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t e * e ^ 2) lam →
+                      ∃ z,
+                        lam = HPTBW.Physical.localPoint α x e z ∧
+                          (z - ↑(HPTBW.Island.middle C.A (e, t e))) ^ 2 = -↑(HPTBW.Island.gap C.A (e, t e))
+@HPTBW.A1.Chart.necessary : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x →
+        AnalyticAt ℝ t 0 → HPTBW.A1.SpectralCurve α x t → HPTBW.A1.StableSign fun e => HPTBW.Island.gap C.A (e, t e)
+@HPTBW.A1.Chart.constantSign : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x → ∀ (u : ℝ), HPTBW.A1.StableSign fun e => HPTBW.Island.gap C.A (e, u)
+@HPTBW.A1.edgePath : ∀ {ν L D B C : ℝ} {h d : HPTBW.Island.Field2},
+  HPTBW.Island.Shape ν L D B C h d →
+    ∀ (u : ℝ),
+      u = ν - L ∨ u = ν + L → ∀ (k : ℝ), ∃ t, AnalyticAt ℝ t 0 ∧ t 0 = u ∧ ∀ᶠ (e : ℝ) in nhds 0, d (e, t e) = k * e
+@HPTBW.A1.crossing : ∀ {d : ℝ → ℝ}, (∀ᶠ (e : ℝ) in nhds 0, d e = e) → ¬HPTBW.A1.StableSign d
+@HPTBW.A1.Chart.branches : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x →
+        HPTBW.physicalM α x < 0 →
+          AnalyticAt ℝ t 0 →
+            ∀ {s : ℝ → ℂ},
+              AnalyticAt ℝ s 0 →
+                (∀ᶠ (e : ℝ) in nhds 0, s e ^ 2 = -↑(C.Δ t e)) →
+                  (HPTBW.A1.DataBranch α x t fun e => HPTBW.Physical.localPoint α x e (C.center t e + s e)) ∧
+                    HPTBW.A1.DataBranch α x t fun e => HPTBW.Physical.localPoint α x e (C.center t e - s e)
+@HPTBW.A1.Chart.sufficient : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x →
+        HPTBW.physicalM α x < 0 →
+          AnalyticAt ℝ t 0 → HPTBW.A1.StableSign (C.Δ t) → HPTBW.A1.Pair α x t (HPTBW.Paper.scale α * C.r)
+@HPTBW.A1.Chart.interior : ∀ {α x : ℝ} {T : HPTBW.Paper.Stokes} {t : ℝ → ℝ} (C : HPTBW.A1.Chart α x T),
+  0 < α →
+    HPTBW.Paper.Branch α T →
+      0 < HPTBW.physicalN α x → HPTBW.physicalM α x < 0 → AnalyticAt ℝ t 0 → 0 < C.Δ t 0 → HPTBW.A1.GrowingPair α x t
+@HPTBW.Physical.a1 : ∀ {α : ℝ},
+  0 < α →
+    (∃ S, HPTBW.Physical.Stokes α S) ∧
+      ∃ x ν L C R d,
+        0 < x ∧
+          x < 1 / 2 ∧
+            HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 ∧
+              HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧ HPTBW.A1.Result α x ν L C R d
+'HPTBW.Island.reductionOfGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.local_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.pair_synthW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.readN_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.vec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.vec_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.raw_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.complexRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.matchAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.toMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.dataBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.splitRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.sameSignRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.DataBranch.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.constantSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.edgePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A1.Chart.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.a1' depends on axioms: [propext, Classical.choice, Quot.sound]

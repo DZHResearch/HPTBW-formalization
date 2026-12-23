@@ -1,5 +1,7 @@
 # High-frequency instability of HPT–BW Stokes waves
 
+**A1** · [Analytic normalized eigenpairs and the exact path criterion](HPTBW/A1.lean#L110) · [Proof in Chinese](docs/A1.md) · [Verification](research/checkpoints/14-a1.md)
+
 [![Lean verification](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml)
 
 [简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "project_modules": 103,
+  "project_sources_checked": 103,
+  "project_constants": 1899,
+  "external_direct_imports": 46,
+  "skipped": 0,
+  "declarations": 26,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "verification/A1Audit.lean": "f9c82ea269ce35b89c319c8aeae1f6d065fa828dcabeee3623ef792d4bb8d8a7",
+    "verification/A1Replay.lean": "d639a4af1d524d6afc3daa03598797fae2027a467db2e2b1bee40d9dbb70f2bc",
+    "verification/a1_verify.py": "3432fcd2a76596216021c7bf128a3f051a4c228fa859ec2a781e6b1b90b62007",
+    "verification/a1_build.py": "c37901eadc2db35248e2f12257bf1df2936d3cdd10054044b20b75261c978478",
+    "verification/run_a1.py": "781a1c85b8379645aa512ee416ae6c2d1e4b9436281f3c6ade6476fda13f15cd",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lake-manifest.json": "d7f8f9f8f86383c566057571ebb3715befd7b14991300c3220d90366ec4516e3",
+    "lakefile.toml": "afceaad2270daf1b1c94e181bd4955b4c012315a103dad3066d77b1b2030956a",
+    "verification/evidence/a1-audit.txt": "434e546a992096ec8474c6744afd6dd3a478e40dab1d5b43277fc9f981b207a5",
+    "verification/evidence/a1-replay.txt": "c12f60e0da4f24dc47672a2b99c82aa8c57a1822562850d6f5d0d3e042f63751",
+    "verification/evidence/a1-build.txt": "66f1c44b73e39920f0e832b279af1d883cd881c6abe7ac4d6b2f13489b514752"
+  }
+}

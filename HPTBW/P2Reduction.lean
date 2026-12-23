@@ -84,6 +84,24 @@ private theorem scaledGood (f : Family (W × W)) (G : Two → Col (W × W))
     simpa [Family.atScale] using! hc.tendsto (0,t)
   exact ht.eventually (hg.and hu)
 
+theorem reductionOfGraph {α x a d : ℝ} {T : Stokes} (ha : 0 < α) (f : Family (W × W))
+    (rs : ∀ v, f.P.R (f.P.S v) = v)
+    (hready : ∀ t : ℝ, ∀ᶠ p : Plane in 𝓝 (0,t), Ready α x T f p)
+    (hi : ∀ (t : ℝ) (v : Two), f.small (0,t) (f.P.N.comp f.P.V) v =
+    (((a+t*(-1+deriv (wave α) (x+2)):ℝ):ℂ)*v.1 + (physicalN α x:ℂ)*v.2,
+      (physicalM α x:ℂ)*v.1 + ((d+t*(-1-deriv (wave α) x):ℝ):ℂ)*v.2))
+    {G : Two → Col (W × W)} (hG : AnalyticAt ℂ G 0) (h0 : G 0 = f.P.N.comp f.P.V)
+    (hg : ∀ᶠ p in 𝓝 (0:Two), G p = f.H p (p.1 • f.step p (G p))) :
+    ∃ r, Reduction α x T (fun p => f.small p (G (Family.atScale p))) a d r := by
+  obtain ⟨r,hr',good⟩ := scaledGood f G hG hg
+  refine ⟨r,hr',fun t => f.analyticSmall hG t,?_,?_⟩
+  · intro t w
+    have he : Family.atScale (0,t) = 0 := by simp [Family.atScale]
+    exact (congrArg (fun g => f.small (0,t) g w) ((congrArg G he).trans h0)).trans (hi t w)
+  intro t
+  filter_upwards [hready t,good t] with p hh gg
+  exact atPoint ha f rs p (G (Family.atScale ((p.1:ℂ),(p.2:ℂ)))) hh gg
+
 theorem abstractReduction {α x a d : ℝ} {T : Stokes} (ha : 0 < α) (f : Family (W × W))
     (rs : ∀ v, f.P.R (f.P.S v) = v)
     (hready : ∀ t : ℝ, ∀ᶠ p : Plane in 𝓝 (0,t), Ready α x T f p)
@@ -92,15 +110,8 @@ theorem abstractReduction {α x a d : ℝ} {T : Stokes} (ha : 0 < α) (f : Famil
       (physicalM α x:ℂ)*v.1 + ((d+t*(-1-deriv (wave α) x):ℝ):ℂ)*v.2)) :
     ∃ A r, Reduction α x T A a d r := by
   obtain ⟨G,hG,h0,hg⟩ := f.graph
-  let A (p : Two) := f.small p (G (Family.atScale p))
-  obtain ⟨r,hr',good⟩ := scaledGood f G hG hg
-  refine ⟨A,r,hr',fun t => f.analyticSmall hG t,?_,?_⟩
-  · intro t w
-    have he : Family.atScale (0,t) = 0 := by simp [Family.atScale]
-    exact (congrArg (fun g => f.small (0,t) g w) ((congrArg G he).trans h0)).trans (hi t w)
-  intro t
-  filter_upwards [hready t,good t] with p hh gg
-  exact atPoint ha f rs p (G (Family.atScale ((p.1:ℂ),(p.2:ℂ)))) hh gg
+  obtain ⟨r,H⟩ := reductionOfGraph ha f rs hready hi hG h0 hg
+  exact ⟨_,r,H⟩
 
 theorem reduce {α x : ℝ} {Y : ℂ → Data.Jet W}
     (ha : 0 < α) (hx : 0 < x) (hx' : x < 1/2)

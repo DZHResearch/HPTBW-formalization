@@ -1,0 +1,30 @@
+Project modules: 103, constants: 1899, external direct imports: 46
+#[HPTBW.A1, HPTBW.A1Paths, HPTBW.A1Criterion, HPTBW.ResonanceImplicit, HPTBW.A1Lift, HPTBW.A1Roots, HPTBW.Implicit, HPTBW.Resonance, HPTBW.A1Graph, HPTBW.P2, HPTBW.MorseInverse, HPTBW.Fourier, HPTBW.A1Synthesis, HPTBW.P2Oval, HPTBW.P2Ellipse, HPTBW.P2Reduction, HPTBW.P2Shape, HPTBW.P2Assemble, HPTBW.MorseDivision, HPTBW.AnalyticSplit, HPTBW.Model, Physical, HPTBW.P2Statement, HPTBW.P2Spectrum, HPTBW.P2Geometry, HPTBW.P2Edges, HPTBW.P2Limits, HPTBW.FiveJet, HPTBW.Split, HPTBW.Fixed, Conjecture, HPTBW.Operator, HPTBW.PhysicalCollision, HPTBW.P2Roots, HPTBW.P2Dual, HPTBW.P2Residual, HPTBW.Schur, HPTBW.SpectralPair, HPTBW.ProductRule, HPTBW.EquationEight, HPTBW.Evolution, HPTBW.P2Kernel, HPTBW.Reverse, HPTBW.PhysicalEigen, HPTBW.Residual, HPTBW.BaseInverse, HPTBW.P2Columns, HPTBW.AnalyticDet, HPTBW.EvenRoot, HPTBW.Growth, HPTBW.Mirror, HPTBW.QuarticBound, HPTBW.Weak, HPTBW.CircleProduct, HPTBW.PhysicalPDE, HPTBW.P2Graph, HPTBW.Factory, HPTBW.Variation, HPTBW.Multiplier, HPTBW.Steady, HPTBW.Transfer, HPTBW.Harmonic, HPTBW.Gap, HPTBW.Endpoints, HPTBW.Multipliers, HPTBW.P2Symbols, HPTBW.Realize, HPTBW.Parity, HPTBW.Main, HPTBW.SpectralFamily, HPTBW.CircleDeriv, HPTBW.CircleBase, HPTBW.Shifted, HPTBW.P2Fixed, HPTBW.SmoothCircle, HPTBW.Collision, HPTBW.CarrierSquares, HPTBW.CarrierSymm, HPTBW.Normal, HPTBW.Limits, HPTBW.Coupling, HPTBW.FullPencil, HPTBW.Projections, HPTBW.Uniqueness, HPTBW.Direct, HPTBW.Indirect, HPTBW.Extend, HPTBW.BranchEquiv, HPTBW.WeightedConv, HPTBW.Carrier, HPTBW.Waves, HPTBW.Sign, HPTBW.Existence, HPTBW.Raw, HPTBW.Second, HPTBW.Drift, HPTBW.Via, HPTBW.PhysicalSteady, HPTBW.Weight, HPTBW.Wiener, HPTBW.Assembly, HPTBW.RealGerm, HPTBW.SmallCircle]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.Island.reductionOfGraph
+Checked HPTBW.Island.local_spec
+Checked HPTBW.Physical.p2
+Checked HPTBW.Physical.pair_synthW
+Checked HPTBW.Physical.readN_apply
+Checked HPTBW.A1.chart
+Checked HPTBW.A1.vec_eq
+Checked HPTBW.A1.vec_snd
+Checked HPTBW.A1.Chart.raw_analytic
+Checked HPTBW.A1.Chart.lift
+Checked HPTBW.A1.Chart.complexRoot
+Checked HPTBW.A1.matchAll
+Checked HPTBW.A1.toMode
+Checked HPTBW.A1.Chart.dataBranch
+Checked HPTBW.A1.splitRoots
+Checked HPTBW.A1.sameSignRoots
+Checked HPTBW.A1.DataBranch.eigen
+Checked HPTBW.A1.Chart.spectrum
+Checked HPTBW.A1.Chart.necessary
+Checked HPTBW.A1.Chart.constantSign
+Checked HPTBW.A1.edgePath
+Checked HPTBW.A1.crossing
+Checked HPTBW.A1.Chart.branches
+Checked HPTBW.A1.Chart.sufficient
+Checked HPTBW.A1.Chart.interior
+Checked HPTBW.Physical.a1
+Project kernel replay successful

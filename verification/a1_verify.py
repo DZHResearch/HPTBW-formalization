@@ -1,0 +1,64 @@
+"""Check the a1 build transcript, declaration list and kernel replay.
+
+Run from the repository root after saving the build, audit and replay logs.
+No third-party Python packages are needed. All input logs must be UTF-8.
+"""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+def digest(f):
+    return hashlib.sha256(f.read_bytes()).hexdigest()
+
+base = Path("verification")
+logs = Path(sys.argv[1]) if len(sys.argv) > 1 else base / "evidence"
+def read(f):
+    return f.read_text(encoding="utf-8-sig")
+
+auditfile = base / "A1Audit.lean"
+replayfile = base / "A1Replay.lean"
+audit = read(logs / "a1-audit.txt")
+replay = read(logs / "a1-replay.txt")
+build = read(logs / "a1-build.txt")
+names = re.findall(r"^#print axioms (\S+)$", read(auditfile), re.M)
+require(names and len(names) == len(set(names)), "empty or duplicate audit entries")
+require(re.findall(r"^#check @(\S+)$", read(auditfile), re.M) == names, "check targets")
+require(re.findall(r"^Checked (\S+)$", replay, re.M) == names, "replay targets")
+entries = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", audit, re.M)
+require([k for k, _ in entries] == names, "missing axiom entry")
+standard = {"propext", "Classical.choice", "Quot.sound"}
+for k, v in entries:
+    require(set(v.split(", ")) == standard, (k, v))
+require(not re.search(r"error[:(]|warning:|sorryAx", audit), "Lean audit diagnostic")
+require("Unsafe or partial constants skipped by Lean.Replay: 0" in replay.splitlines(), "skips")
+require(replay.rstrip().endswith("Project kernel replay successful"), "incomplete replay")
+counts = re.search(r"Project modules: (\d+), constants: (\d+), external direct imports: (\d+)", replay)
+require(counts, "missing replay counts")
+modules, constants, external = map(int, counts.groups())
+closure = set(replay.splitlines()[1].removeprefix("#[").removesuffix("]").split(", "))
+require(len(closure) == modules, "unexpected module count")
+expected = {m.replace(".", "/") + ".lean" for m in closure}
+rows = re.findall(r"^([0-9a-f]{64}) (\S+\.lean)$", build, re.M)
+require(len(rows) == modules and build.splitlines()[-1] == f"OK {modules} project source files", "build count")
+require({s for _, s in rows} == expected, "build and replay differ")
+require(names[-1] == "HPTBW.Physical.a1", "missing final theorem")
+danger = re.compile(r"\b(sorry|admit|sorryAx|native_decide|unsafe|implemented_by|skipKernelTC)\b|^\s*(?:private\s+)?axiom\b", re.M)
+for value, path in rows:
+    f = Path(path)
+    require(digest(f) == value, "changed after build " + path)
+    require(not danger.search(read(f)), "check source " + path)
+files = [auditfile, replayfile, base / "a1_verify.py", base / "a1_build.py", base / "run_a1.py",
+         Path("lean-toolchain"), Path("lake-manifest.json"), Path("lakefile.toml")]
+files += [logs / ("a1-" + name + ".txt") for name in ("audit", "replay", "build")]
+print(json.dumps(dict(
+    status="passed", project_modules=modules, project_sources_checked=len(rows), project_constants=constants,
+    external_direct_imports=external, skipped=0, declarations=len(names),
+    axioms=sorted(standard), toolchain=read(Path("lean-toolchain")).strip(),
+    sha256={p.as_posix():digest(p) for p in files}
+), indent=2))
