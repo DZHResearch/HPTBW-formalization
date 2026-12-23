@@ -1,0 +1,9 @@
+HPTBW\DiscriminantData.lean:108:45: warning: This simp argument is unused:
+HPTBW\P3Location.lean:34:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+HPTBW\P3Scale.lean:44:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+HPTBW\P3Scale.lean:44:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+HPTBW\SchurSlice.lean:76:15: warning: This simp argument is unused:
+HPTBW\SchurSlice.lean:86:21: warning: This simp argument is unused:
+HPTBW\SixColumn0.lean:478:2: warning: Unused tactic linter: `push_cast` does not change the goal.
+HPTBW\SixColumn4.lean:365:2: warning: Unused tactic linter: `push_cast` does not change the goal.
+HPTBW\SixRows.lean:73:49: warning: Variable name `hj5` is not explicitly referenced.

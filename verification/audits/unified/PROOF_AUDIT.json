@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "project_modules": 254,
+  "project_constants": 19824,
+  "external_direct_imports": 52,
+  "skipped": 0,
+  "declarations": 92,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "verification/UnifiedAudit.lean": "bf5ddff35956b71b0d3a03f8986a662c1a65a3b377450f5e70d7826951c572d9",
+    "verification/UnifiedReplay.lean": "6eb14801500a0f557620bfcb1b891244a1a996773a28afff027f3ffe5ca85fe9",
+    "verification/unified_build.py": "162e179625c59c0275c8b5e200944e4da66b1c03638110eba62327bc6801f892",
+    "verification/unified_verify.py": "b7764828a4da93011e14e412133022067628585765129f415fea578eed4b0df2",
+    "verification/run_unified.py": "2b61dda9885cd5c0474aa84aadae8b89f769b878e9d3b76a64677f741ed324fd",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lake-manifest.json": "d7f8f9f8f86383c566057571ebb3715befd7b14991300c3220d90366ec4516e3",
+    "lakefile.toml": "afceaad2270daf1b1c94e181bd4955b4c012315a103dad3066d77b1b2030956a",
+    "verification/evidence/unified-audit.txt": "2ab84bad4e746d71202bcbf38eae352c4d6c4858dfd76fc23c831e5d1349f3ee",
+    "verification/evidence/unified-replay.txt": "7e12952e91af290239f4d04bad65bf372c265a32ca9ef5f93215f68be7199436",
+    "verification/evidence/unified-build.txt": "c4cd863b268be6aed1f7b4ec707c586cd0e286d18e213b778053c688537345eb"
+  }
+}

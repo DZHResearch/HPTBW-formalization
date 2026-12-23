@@ -6,6 +6,8 @@
 
 For every positive wavenumber and depth, sufficiently small right-traveling HPT–Boussinesq–Whitham Stokes waves in the class below admit an exponentially growing perturbation. **The growth rate is quadratic in wave amplitude.** This repository proves the result in Lean 4.
 
+This branch also covers [the isolated cubic zero](docs/P3Signed.md), [higher gaps and a sixth-order exception](docs/P4.md), and [joint verification](research/checkpoints/09-unified.md).
+
 ## The conjecture
 
 At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. Does the collision produce instability at every wavenumber? Creedon, Deconinck and Trichtchenko conjectured that it does, based on numerical evidence for the sign of the coupling coefficient [in §4 after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10).

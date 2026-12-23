@@ -1,5 +1,7 @@
 # Verification · 机器核验
 
+[Unified P1–P4 audit / 统一核验](audits/unified/PROOF_AUDIT.md) · [复现方式](../research/checkpoints/09-unified.md) · [一般阶反向核对](general_reverse.md)
+
 [English](../README.md) · [中文首页](../README.zh-CN.md) · [Build and audit records](evidence/README.md)
 
 Run the [build commands](../README.md#reproduction) first. All paths below are relative to the repository root. The audit requires Python 3 with its standard library.
