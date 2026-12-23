@@ -1,0 +1,286 @@
+def HPTBW.A3.Statement : Prop :=
+∀ (a : ℝ),
+  0 < a →
+    have x := HPTBW.P3.loc a;
+    have μ := -x + ↑(HPTBW.A3.index x);
+    have n := -3 - HPTBW.A3.index x;
+    have m := -HPTBW.A3.index x;
+    (∃ S, HPTBW.Physical.Stokes a S) ∧
+      0 < x ∧
+        HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 ∧
+          HPTBW.Paper.Zone μ ∧
+            m - n = 3 ∧
+              ↑n + μ = -(x + 3) ∧
+                ↑m + μ = -x ∧
+                  HPTBW.Paper.freq a x ≠ 0 ∧
+                    HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a 1 (↑n + μ)) ∧
+                      HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a (-1) (↑m + μ)) ∧ HPTBW.A3.Family a x
+def HPTBW.A3.Family : ℝ → ℝ → Prop :=
+fun a x =>
+  0 < HPTBW.A3.radiusSq a x 0 ∧
+    ∃ M H,
+      AnalyticAt ℝ M 0 ∧
+        AnalyticAt ℝ H 0 ∧
+          M 0 = -x + ↑(HPTBW.A3.index x) ∧
+            H 0 = 0 ∧
+              ∀ (b : ℝ),
+                0 < HPTBW.A3.radiusSq a x b →
+                  have μ := fun e => M e - H e * b;
+                  have q := √(HPTBW.A3.radiusSq a x b);
+                  AnalyticAt ℝ μ 0 ∧
+                    μ 0 = -x + ↑(HPTBW.A3.index x) ∧
+                      HPTBW.A3.gamma a x b q ≠ HPTBW.A3.gamma a x b (-q) ∧
+                        HPTBW.A3.Solution a x μ H q (HPTBW.A3.gamma a x b q) ∧
+                          HPTBW.A3.Solution a x μ H (-q) (HPTBW.A3.gamma a x b (-q))
+def HPTBW.A3.Solution : ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℂ → Prop :=
+fun a x μ H q γ =>
+  γ ≠ 0 ∧
+    ∃ Λ V w ρ,
+      AnalyticAt ℂ Λ 0 ∧
+        AnalyticAt ℂ V 0 ∧
+          AnalyticAt ℂ w 0 ∧
+            (∀ (e : ℂ), HPTBW.Physical.pair (w e).1 (w e).2 = HPTBW.A3.modes x (V e)) ∧
+              Λ 0 = HPTBW.Paper.freq a x ∧
+                HPTBW.A3.Initial a x (HPTBW.A3.coeffs (V 0)) γ ∧
+                  AnalyticAt ℝ ρ 0 ∧
+                    ρ 0 = HPTBW.Paper.scale a * q ∧
+                      (∀ᶠ (e : ℝ) in nhds 0,
+                          (Λ ↑e).re = H e * ρ e ∧ (HPTBW.A3.modes x (V ↑e) (-3 - HPTBW.A3.index x)).1 = 1) ∧
+                        ∀ (S : HPTBW.Physical.Family),
+                          HPTBW.Physical.Stokes a S →
+                            ∀ᶠ (e : ℝ) in nhds 0,
+                              HPTBW.A3.Mode a x S e (μ e) (Λ ↑e) (w ↑e) ∧
+                                HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) (HPTBW.AllOp.zoneMu (μ e)) (Λ ↑e)
+def HPTBW.A3.Mode : ℝ → ℝ → HPTBW.Physical.Family → ℝ → ℝ → ℂ → HPTBW.Physical.Fn × HPTBW.Physical.Fn → Prop :=
+fun a x S e μ z w =>
+  HPTBW.Physical.cf w.1 (-3 - HPTBW.A3.index x) = 1 ∧
+    HPTBW.Physical.Domain w.1 ∧
+      HPTBW.Physical.Domain w.2 ∧
+        ∃ P Q,
+          HPTBW.Physical.Tangent a (S.c e) (S.η e) (S.u e) μ w.1 w.2 P Q ∧
+            HPTBW.Physical.Bloch a μ P (z • HPTBW.Physical.emb w.1) ∧
+              HPTBW.Physical.Bloch a μ Q (z • HPTBW.Physical.emb w.2)
+def HPTBW.A3.Solves : ℝ → HPTBW.Physical.Family → ℝ → ℝ → ℂ → HPTBW.Paper.Vector → Prop :=
+fun a S e μ z v =>
+  ∃ h r P Q,
+    HPTBW.Physical.pair h r = v ∧
+      HPTBW.Physical.Domain h ∧
+        HPTBW.Physical.Domain r ∧
+          (h ≠ 0 ∨ r ≠ 0) ∧
+            HPTBW.Physical.Tangent a (S.c e) (S.η e) (S.u e) μ h r P Q ∧
+              HPTBW.Physical.Bloch a μ P (z • HPTBW.Physical.emb h) ∧
+                HPTBW.Physical.Bloch a μ Q (z • HPTBW.Physical.emb r)
+def HPTBW.A3.Initial : ℝ → ℝ → HPTBW.Paper.Vector → ℂ → Prop :=
+fun a x v g =>
+  v (-3) = (1, ↑(HPTBW.Paper.ω a (-(x + 3)) / (a * -(x + 3)))) ∧
+    v 0 = (g, ↑(-HPTBW.Paper.ω a (-x) / (a * -x)) * g) ∧ ∀ (j : ℤ), j ≠ -3 → j ≠ 0 → v j = 0
+def HPTBW.A3.gamma : ℝ → ℝ → ℝ → ℝ → ℂ :=
+fun a x b q =>
+  have w := HPTBW.AllOp.rightV a (x + 3);
+  -(↑(HPTBW.AllOp.slope a x (x + 3)) * (HPTBW.A3.root (HPTBW.AllOp.leftV a x) w b q - ↑w * ↑b))
+def HPTBW.A3.radiusSq : ℝ → ℝ → ℝ → ℝ :=
+fun a x b =>
+  HPTBW.A3.rad (HPTBW.AllOp.slope a x x) (HPTBW.AllOp.slope a x (x + 3)) (HPTBW.AllOp.leftV a x)
+    (HPTBW.AllOp.rightV a (x + 3)) b
+def HPTBW.A3.rad : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a d v w b => -(1 / (a * d)) - ((v - w) * b / 2) ^ 2
+def HPTBW.A3.index : ℝ → ℤ :=
+fun x => -⌊-x + 1 / 2⌋
+def HPTBW.A3.modes : ℝ → ↥HPTBW.W × ↥HPTBW.W → HPTBW.Paper.Vector :=
+fun x v j => HPTBW.A3.coeffs v (j + HPTBW.A3.index x)
+def HPTBW.A3.coeffs : ↥HPTBW.W × ↥HPTBW.W → HPTBW.Paper.Vector :=
+fun v j => (HPTBW.unpack v.1 j, HPTBW.unpack v.2 j)
+@[reducible] def HPTBW.W : AddSubgroup (PreLp fun x => ℂ) :=
+lp (fun x => ℂ) 1
+def HPTBW.wt : ℤ → ℝ :=
+fun j => 2 ^ j.natAbs
+def HPTBW.unpack : ↥HPTBW.W → ℤ → ℂ :=
+fun f j => ↑f j / ↑(HPTBW.wt j)
+def HPTBW.Physical.Stokes : ℝ → HPTBW.Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            HPTBW.Physical.Smooth (S.η e) ∧
+              HPTBW.Physical.RealEven (S.η e) ∧
+                HPTBW.Physical.Smooth (S.u e) ∧
+                  HPTBW.Physical.RealEven (S.u e) ∧
+                    2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧ HPTBW.Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Tangent : ℝ →
+  ℝ →
+    HPTBW.Physical.Fn →
+      HPTBW.Physical.Fn → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Physical.Fn → Prop :=
+fun α c η u μ h r P Q =>
+  ∀ (x : ℝ),
+    have y := ↑x;
+    have H := fun t => η y + t * HPTBW.Physical.liftWave μ h x;
+    have U := fun t => u y + t * HPTBW.Physical.liftWave μ r x;
+    HasDerivAt (fun t => ↑c * H t - U t - H t * U t) (HPTBW.Physical.liftWave μ P x) 0 ∧
+      HasDerivAt
+        (fun t =>
+          ↑c * U t - 2⁻¹ * (U t * U t) -
+            ((HPTBW.Physical.K α η) y + t * HPTBW.Physical.liftWave μ (HPTBW.Physical.shiftedK α μ h) x))
+        (HPTBW.Physical.liftWave μ Q x) 0
+def HPTBW.Physical.Bloch : ℝ → ℝ → HPTBW.Physical.Fn → ↥HPTBW.Physical.L → Prop :=
+fun α μ F R =>
+  ∃ d, HPTBW.Physical.WeakD (HPTBW.Physical.emb F) d ∧ ↑α • (d + (Complex.I * ↑μ) • HPTBW.Physical.emb F) = R
+def HPTBW.Physical.pair : HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Paper.Vector :=
+fun h r j => (HPTBW.Physical.cf h j, HPTBW.Physical.cf r j)
+def HPTBW.Paper.linearized : ℝ → HPTBW.Paper.Stokes → ℝ → ℝ → HPTBW.Paper.Vector → HPTBW.Paper.Vector :=
+fun α S e μ v j =>
+  have q := ↑j + μ;
+  have h := fun k => (v k).1;
+  have r := fun k => (v k).2;
+  have a := Complex.I * ↑α * ↑q;
+  (a * (↑(S.c e) * h j - r j - HPTBW.Paper.cross (S.u e) h j - HPTBW.Paper.cross (S.η e) r j),
+    a * (↑(S.c e) * r j - HPTBW.Paper.cross (S.u e) r j) - Complex.I * ↑(Real.tanh (α * q)) * h j)
+def HPTBW.Paper.freq : ℝ → ℝ → ℂ :=
+fun α x => -Complex.I * ↑(HPTBW.Paper.scale α * (x + HPTBW.wave α x))
+def HPTBW.Paper.Ω : ℝ → ℝ → ℝ → ℝ :=
+fun α σ q => -α * HPTBW.Paper.c₀ α * q + σ * HPTBW.Paper.ω α q
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+@HPTBW.A3.scaled : ∀ {f C : HPTBW.Center.Entry} {s : ℂ},
+  AnalyticAt ℂ f 0 →
+    AnalyticAt ℂ C 0 →
+      C 0 = 0 →
+        (∀ᶠ (e : ℂ) in nhds 0, f (0, e, 0) = HPTBW.A3.coupling C e * s) →
+          ∀ (b u : ℂ),
+            ∃ F,
+              AnalyticAt ℂ F (0, u) ∧
+                (∀ᶠ (p : HPTBW.Morse.P) in nhds (0, u), f (HPTBW.A3.path C b p) = HPTBW.A3.coupling C p.1 * F p) ∧
+                  ∀ᶠ (w : ℂ) in nhds u, F (0, w) = s + (w * HPTBW.Morse.dz f 0 + b * HPTBW.Center.dy f)
+@HPTBW.A3.kernel : ∀ {A D C : HPTBW.Center.Entry} {a d v w b q : ℝ},
+  HPTBW.Center.Centered A D C a d v w →
+    q ≠ 0 →
+      q ^ 2 = HPTBW.A3.rad a d v w b →
+        ∃ t g,
+          HPTBW.A3.Kernel A D C (↑b) t g ∧ t 0 = HPTBW.A3.root v w b q ∧ g 0 = -(↑d * (HPTBW.A3.root v w b q - ↑w * ↑b))
+@HPTBW.A3.reconstruct : ∀ {a x : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 →
+        HPTBW.Paper.Germ a Y →
+          ∃ l r,
+            ∀ᶠ (u : HPTBW.AllOp.RealPt) in nhds 0,
+              ∀ (g : ℂ),
+                have w := (u.2.2, ↑u.1, ↑u.2.1);
+                g * HPTBW.AllOp.block l 0 w + HPTBW.AllOp.block l (-3) w = 0 →
+                  g * HPTBW.AllOp.block l (-3) w + HPTBW.AllOp.block r (-3) w = 0 →
+                    have v := HPTBW.A3.coeffs (HPTBW.A3.packed a Y (↑u.1) (HPTBW.A3.mix l r (HPTBW.AllOp.embed u) g));
+                    (v (-3)).1 = 1 ∧
+                      (v 0).1 = g ∧
+                        HPTBW.Paper.linearized a (HPTBW.Paper.stokes a Y) u.1 (-(x + u.2.1)) v =
+                          HPTBW.AllOp.lam a x Y (HPTBW.AllOp.embed u) • v
+@HPTBW.A3.analytic_mix : ∀ {a x : ℝ} {Y : HPTBW.Five.YType},
+  HPTBW.Paper.Germ a Y →
+    ∀ (l : HPTBW.AllOp.Col 3 a x Y 0) (r : HPTBW.AllOp.Col 3 a x Y (-3)) {p : ℂ → HPTBW.AllOp.Point} {g : ℂ → ℂ},
+      AnalyticAt ℂ p 0 →
+        p 0 = 0 →
+          AnalyticAt ℂ g 0 →
+            AnalyticAt ℂ (fun e => HPTBW.A3.packed a Y e (HPTBW.A3.mix l r (p e) (g e))) 0 ∧
+              AnalyticAt ℂ (fun e => HPTBW.AllOp.lam a x Y (p e)) 0
+@HPTBW.A3.initial : ∀ {a x : ℝ} {Y : HPTBW.Five.YType} {v : HPTBW.Paper.Vector},
+  0 < a →
+    0 < x →
+      HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 →
+        HPTBW.Paper.linearized a (HPTBW.Paper.stokes a Y) 0 (-x) v = HPTBW.Paper.freq a x • v →
+          (v (-3)).1 = 1 → ∀ {g : ℂ}, (v 0).1 = g → HPTBW.A3.Initial a x v g
+HPTBW.A3.collision : ∀ (a x : ℝ),
+  0 < a →
+    0 < x →
+      HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 →
+        have μ := -x + ↑(HPTBW.A3.index x);
+        have n := -3 - HPTBW.A3.index x;
+        have m := -HPTBW.A3.index x;
+        HPTBW.Paper.Zone μ ∧
+          m - n = 3 ∧
+            ↑n + μ = -(x + 3) ∧
+              ↑m + μ = -x ∧
+                HPTBW.Paper.freq a x ≠ 0 ∧
+                  HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a 1 (↑n + μ)) ∧
+                    HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a (-1) (↑m + μ))
+@HPTBW.A3.physical : ∀ {a e x μ : ℝ} {S : HPTBW.Physical.Family} {A : HPTBW.Paper.Stokes} {z : ℂ}
+  {v : ↥HPTBW.W × ↥HPTBW.W},
+  0 < a →
+    HPTBW.Physical.Match S A e →
+      (HPTBW.A3.coeffs v (-3)).1 = 1 →
+        HPTBW.Paper.linearized a A e μ (HPTBW.A3.coeffs v) = z • HPTBW.A3.coeffs v →
+          HPTBW.A3.Solves a S e (μ + ↑(HPTBW.A3.index x)) z (HPTBW.A3.modes x v) ∧
+            HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) (HPTBW.AllOp.zoneMu (μ + ↑(HPTBW.A3.index x))) z
+HPTBW.A3.synthesis_coeff : ∀ (x : ℝ) (v : ↥HPTBW.W × ↥HPTBW.W),
+  HPTBW.Physical.pair ((HPTBW.A3.synthesis x) v).1 ((HPTBW.A3.synthesis x) v).2 = HPTBW.A3.modes x v
+@HPTBW.A3.same_mode : ∀ {a x e μ : ℝ} {S : HPTBW.Physical.Family} {z : ℂ} {v : ↥HPTBW.W × ↥HPTBW.W},
+  (HPTBW.A3.modes x v (-3 - HPTBW.A3.index x)).1 = 1 →
+    HPTBW.A3.Solves a S e μ z (HPTBW.A3.modes x v) → HPTBW.A3.Mode a x S e μ z ((HPTBW.A3.synthesis x) v)
+@HPTBW.A3.branch : ∀ {a x : ℝ} {z y H t g : ℂ → ℂ},
+  0 < a →
+    0 < x →
+      HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 →
+        ∀ (R : HPTBW.A3.Reduction a x),
+          AnalyticAt ℂ z 0 →
+            AnalyticAt ℂ y 0 →
+              AnalyticAt ℂ H 0 →
+                AnalyticAt ℂ t 0 →
+                  AnalyticAt ℂ g 0 →
+                    z 0 = 0 →
+                      y 0 = 0 →
+                        H 0 = 0 →
+                          g 0 ≠ 0 →
+                            (∀ᶠ (e : ℝ) in nhds 0,
+                                (starRingEnd ℂ) (z ↑e) = z ↑e ∧
+                                  (starRingEnd ℂ) (y ↑e) = y ↑e ∧ (starRingEnd ℂ) (H ↑e) = H ↑e) →
+                              (∀ᶠ (e : ℂ) in nhds 0,
+                                  have w := (H e * t e + z e, e, y e);
+                                  g e * HPTBW.AllOp.block R.l 0 w + HPTBW.AllOp.block R.l (-3) w = 0 ∧
+                                    g e * HPTBW.AllOp.block R.l (-3) w + HPTBW.AllOp.block R.r (-3) w = 0) →
+                                HPTBW.A3.Solution a x (HPTBW.A3.floquet x y) (HPTBW.A3.realPart H) (t 0).im (g 0)
+@HPTBW.A3.family : ∀ {a x : ℝ},
+  0 < a → 0 < x → HPTBW.wave a x + HPTBW.wave a (x + 3) = 3 → ∀ (R : HPTBW.A3.Reduction a x), HPTBW.A3.Family a x
+HPTBW.A3.a3 : HPTBW.A3.Statement
+@HPTBW.AllOp.crossing : ∀ {p : ℕ} {a x : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      1 < ↑p →
+        HPTBW.wave a x + HPTBW.wave a (x + ↑p) = ↑p →
+          ∀ (l : HPTBW.AllOp.Col p a x Y 0) (r : HPTBW.AllOp.Col p a x Y (-↑p)),
+            HPTBW.Center.Crossing (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) (HPTBW.AllOp.block l (-↑p))
+              (HPTBW.AllOp.slope a x x) (HPTBW.AllOp.slope a x (x + ↑p)) (HPTBW.AllOp.leftV a x)
+              (HPTBW.AllOp.rightV a (x + ↑p))
+@HPTBW.Center.Crossing.recenter : ∀ {A D C : HPTBW.Center.Entry} {a d v w : ℝ},
+  HPTBW.Center.Crossing A D C a d v w →
+    HPTBW.Center.RealGerm A →
+      HPTBW.Center.RealGerm D →
+        HPTBW.Center.RealGerm C →
+          ∃ z y,
+            HPTBW.Center.Joint A D z y ∧
+              HPTBW.Center.Centered (HPTBW.Center.shift z y A) (HPTBW.Center.shift z y D) (HPTBW.Center.shift z y C) a d
+                v w
+@HPTBW.AllOp.germMatches : ∀ {a : ℝ} {Y : HPTBW.Five.YType} {S : HPTBW.Physical.Family},
+  0 < a →
+    HPTBW.Paper.Germ a Y →
+      HPTBW.Physical.Stokes a S → ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Physical.Match S (HPTBW.Paper.stokes a Y) e
+@HPTBW.symmetric_germ : ∀ {α : ℝ},
+  0 < α →
+    ∃ y,
+      AnalyticAt ℂ y 0 ∧
+        y 0 = 0 ∧
+          (∀ᶠ (e : ℂ) in nhds 0, y e = e • (HPTBW.profileData α).G (y e)) ∧ ∀ᶠ (e : ℝ) in nhds 0, HPTBW.SymJet (y ↑e)
+'HPTBW.A3.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.analytic_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.synthesis_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.same_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.A3.a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.AllOp.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Center.Crossing.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.AllOp.germMatches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.symmetric_germ' depends on axioms: [propext, Classical.choice, Quot.sound]

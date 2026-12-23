@@ -1,0 +1,20 @@
+Project modules: 127, constants: 7728, external direct imports: 45
+#[HPTBW.A3, HPTBW.A3Branch, HPTBW.A3Synthesis, HPTBW.A3Flat, HPTBW.A3Roots, HPTBW.A3Physical, HPTBW.AllOpPhysical, HPTBW.P3Modes, HPTBW.A3Scale, HPTBW.A3Lift, HPTBW.AllOp, HPTBW.P3Location, HPTBW.Collision, HPTBW.CenterCrossing, HPTBW.SchurSlope, HPTBW.AllOpSchur, HPTBW.AllOpResidual, Physical, HPTBW.P3Exp, HPTBW.Model, HPTBW.Resonance, HPTBW.CenterReal, HPTBW.SchurSlice, HPTBW.AllOpPencil, HPTBW.AllOpDual, Conjecture, HPTBW.Operator, HPTBW.PhysicalCollision, HPTBW.P3Bounds, HPTBW.Center, HPTBW.MorseReal, HPTBW.SchurSym, HPTBW.CenterReflection, HPTBW.SixJac, HPTBW.AllOpBase, HPTBW.AllOpInverse, HPTBW.P2Dual, HPTBW.SpectralPair, HPTBW.ProductRule, HPTBW.EquationEight, HPTBW.Evolution, HPTBW.MorseNormal, HPTBW.SixData, HPTBW.AllOpGap, HPTBW.FiveWaveAn, HPTBW.FullPencil, HPTBW.PhysicalEigen, HPTBW.Residual, HPTBW.BaseInverse, HPTBW.AnalyticDet, HPTBW.AnalyticSplit, HPTBW.EvenRoot, HPTBW.Growth, HPTBW.Mirror, HPTBW.QuarticBound, HPTBW.Weak, HPTBW.CircleProduct, HPTBW.PhysicalPDE, HPTBW.MorseFactor, HPTBW.FiveJet, HPTBW.SixFix, HPTBW.Drift, HPTBW.Gap, HPTBW.GeneralResonance, HPTBW.FiveBase, HPTBW.Existence, HPTBW.SpectralFamily, HPTBW.Variation, HPTBW.Multiplier, HPTBW.Steady, HPTBW.Transfer, HPTBW.Harmonic, HPTBW.Endpoints, HPTBW.Multipliers, HPTBW.Realize, HPTBW.Split, HPTBW.Fixed, HPTBW.Reverse, HPTBW.Parity, HPTBW.Main, HPTBW.CircleDeriv, HPTBW.CircleBase, HPTBW.Shifted, HPTBW.MorseInverse, HPTBW.P4, HPTBW.SixSplit, HPTBW.SixBase, HPTBW.GeneralDeep, HPTBW.Schur, HPTBW.Assembly, HPTBW.RealGerm, HPTBW.SmoothCircle, HPTBW.CarrierSquares, HPTBW.CarrierSymm, HPTBW.Normal, HPTBW.Limits, HPTBW.Coupling, HPTBW.Projections, HPTBW.Factory, HPTBW.Implicit, HPTBW.Uniqueness, HPTBW.Direct, HPTBW.Indirect, HPTBW.Extend, HPTBW.BranchEquiv, HPTBW.MorseDivision, HPTBW.P4Comparison, HPTBW.P4Low, HPTBW.P4High, HPTBW.P4Certificate, HPTBW.P4Location, HPTBW.GeneralSubstitution, HPTBW.GeneralFinite, HPTBW.WeightedConv, HPTBW.Carrier, HPTBW.Waves, HPTBW.Sign, HPTBW.Raw, HPTBW.Second, HPTBW.Via, HPTBW.PhysicalSteady, HPTBW.P4Formula, HPTBW.GeneralFlat, HPTBW.Weight, HPTBW.Wiener, HPTBW.SmallCircle, HPTBW.GeneralDivision]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.A3.scaled
+Checked HPTBW.A3.kernel
+Checked HPTBW.A3.reconstruct
+Checked HPTBW.A3.analytic_mix
+Checked HPTBW.A3.initial
+Checked HPTBW.A3.collision
+Checked HPTBW.A3.physical
+Checked HPTBW.A3.synthesis_coeff
+Checked HPTBW.A3.same_mode
+Checked HPTBW.A3.branch
+Checked HPTBW.A3.family
+Checked HPTBW.A3.a3
+Checked HPTBW.AllOp.crossing
+Checked HPTBW.Center.Crossing.recenter
+Checked HPTBW.AllOp.germMatches
+Checked HPTBW.symmetric_germ
+Project kernel replay successful

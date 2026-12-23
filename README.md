@@ -1,5 +1,7 @@
 # High-frequency instability of HPT–BW Stokes waves
 
+**A3 · Analytic spectral data for gap three.** At every positive depth the two normalized eigenpairs and the moving Floquet exponent admit analytic continuations along a family of paths through the collision. [Lean theorem](HPTBW/A3.lean#L105) · [Proof and scope](docs/A3.md) · [Checks](research/checkpoints/13-a3.md)
+
 [![Lean verification](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/daizhouhao/HPTBW-formalization/actions/workflows/lean.yml)
 
 [简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)

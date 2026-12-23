@@ -1,5 +1,7 @@
 # HPT–BW 斯托克斯波的二阶高频失稳
 
+**A3 · 三阶碰撞处的谱数据解析性。** 任意正水深下，沿一族通过碰撞点的解析 Floquet 路径，可以同时解析延拓两支特征值与归一化特征函数。[Lean 主定理](HPTBW/A3.lean#L105) · [证明及范围](docs/A3.md) · [核验记录](research/checkpoints/13-a3.md)
+
 [English](README.md) · [主定理](Physical.lean#L38) · [数学证明](docs/Proof.md) · [本地复现](#本地复现) · [核验记录](verification/README.md)
 
 对任意正波数和正水深，下述右行小振幅斯托克斯波都存在随时间指数增长的扰动。**增长率的首项与波振幅的平方成正比。** 本仓库用 Lean 4 证明了这一结论。
