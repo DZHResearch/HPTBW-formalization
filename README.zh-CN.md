@@ -1,8 +1,14 @@
 # A2 · 沿解析路径追踪整个失稳区间
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">第 7 页，式 (30) 前</a>
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
 
-**能否用解析的 Floquet 指数追踪整个局部失稳区间？**
+## 论文原文
+
+> “To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**第 4.1 节，第 7 页，式 (30) 前**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)
+
+## 我们的结论
 
 对 p = 2，一族解析的 Floquet 路径覆盖整个局部失稳区间，并追踪两个端点和唯一的最大增长点。
 

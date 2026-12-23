@@ -1,8 +1,14 @@
 # A2 · Analytic paths across the unstable interval
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">p. 7, before (30)</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**Can analytic Floquet paths track the entire local unstable interval?**
+## Original passage
+
+> “To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**§4.1, p. 7, immediately before (30)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)
+
+## Our result
 
 For p = 2, a family of analytic Floquet paths covers the local unstable interval and tracks both endpoints and the unique maximizer of growth.
 
