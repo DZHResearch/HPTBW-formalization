@@ -1,5 +1,7 @@
 # HPT–BW 斯托克斯波的二阶高频失稳
 
+[![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1)
+
 **A1** · [解析归一化特征对与路径判据](HPTBW/A1.lean#L110) · [中文证明](docs/A1.md) · [核验](research/checkpoints/14-a1.md)
 
 [English](README.md) · [主定理](Physical.lean#L38) · [数学证明](docs/Proof.md) · [本地复现](#本地复现) · [核验记录](verification/README.md)
