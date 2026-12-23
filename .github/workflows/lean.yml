@@ -2,7 +2,7 @@ name: Lean verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, p3, p4, p5, a1, a2, a3]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,14 @@ jobs:
       - name: Audit the permitted axioms
         run: lake env python3 verification/check_axioms.py
 
-      - name: Compare the two periodic theorems with v0.2.0
+      - name: Replay the P1 proof in the Lean kernel
+        run: |
+          set -euo pipefail
+          lake env lean -j2 -s65536 --run verification/audits/six-steps/evidence/Replay.lean | tee kernel-replay.log
+          grep -Fx 'Unsafe or partial constants skipped by Lean.Replay: 0' kernel-replay.log
+          grep -Fx 'Project kernel replay successful' kernel-replay.log
+
+      - name: Compare the P1 theorem statements with Comparator
         run: |
           set -euo pipefail
           git show f46a7deb9791dc8356cdfa702db4cd327e941a0d:Physical.lean > Challenge.lean
