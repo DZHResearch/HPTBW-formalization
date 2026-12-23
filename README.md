@@ -1,8 +1,14 @@
 # P5 · A three-term expansion for the collision wavenumber
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21">p. 21, Lemma A3, item 2</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**How fast does the collision wavenumber grow with the mode gap?**
+## Original passage
+
+> “In fact, the sequence {k(p; α)} must grow at least linearly as |p| → ∞. Formal arguments suggest quadratic growth in this limit.”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**Appendix B, p. 21, second consequence of Lemma A3**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21)
+
+## Our result
 
 At fixed α > 0 the magnitude of the collision wavenumber grows quadratically with the mode gap, with leading coefficient tanh(α)/4.
 
