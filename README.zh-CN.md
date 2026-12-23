@@ -1,8 +1,14 @@
 # P4 · 一般模态差的增长阶数与六阶例外
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18">第 18 页，第 6 节第 2 段</a>
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
 
-**首个非零的增长项是否总在 p 阶出现？**
+## 论文原文
+
+> “We restrict to p = 2 and p = 3 in this work, but our method can provide asymptotic expressions for p > 3 isolas. We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**第 6 节，第 18 页，以 “We restrict” 开头的段落**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)
+
+## 我们的结论
 
 固定整数 p ≥ 4，除有限个水深外，局部谱岛宽度与最大增长率均为 p 阶。在一个 p = 4 的例外水深，两者都是六阶。
 

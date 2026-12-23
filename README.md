@@ -1,8 +1,14 @@
 # P4 · Growth at higher mode gaps and a sixth-order exception
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18">p. 18, §6, ¶2</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**Must the first nonzero growth term always occur at order p?**
+## Original passage
+
+> “We restrict to p = 2 and p = 3 in this work, but our method can provide asymptotic expressions for p > 3 isolas. We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**§6, p. 18, paragraph beginning “We restrict”**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)
+
+## Our result
 
 For each fixed integer p ≥ 4, the local isola width and peak growth are of order p outside a finite set of depths. At one exceptional depth for p = 4 both are of order six.
 
