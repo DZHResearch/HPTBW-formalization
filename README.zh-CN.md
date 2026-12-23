@@ -8,16 +8,84 @@
 
 p 表示傅里叶模态编号差，ε 是第一余弦系数，α 是无量纲水深。点击原文出处查看论文页码，点击 Lean 状态查看对应的定理或已完成的步骤。P1 保留原文拼写 *wavenumer*。
 
-| 编号 | 性质 | 英文原文与出处 | 简述 | Lean 证明 | GitHub 上传 | 云端核验 |
-|---|---|---|---|---|---|---|
-| **P1** | 猜想 | [第 10 页，式 (49) 后](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).” | 任意正波数下，p = 2 均有二阶高频失稳。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L38) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Amain) |
-| **P2** | 微扰结果 | [第 10 页，图 3 下方](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).” | p = 2 的局部谱岛渐近于椭圆，已严格刻画端点和最大增长率。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P2.lean#L63) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p2](https://github.com/DZHResearch/HPTBW-formalization/tree/p2) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap2) |
-| **P3** | 猜想 | [第 12 页，式 (53) 后](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).” | 作者猜想临界水深下 p = 3 仍无失稳。已在该精确水深证明五阶失稳。 | [已证伪](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P3Signed.lean#L121) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3) |
-| **P4** | 猜想 | [第 18 页，第 6 节第 2 段](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)<br>“We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.” | 固定 p ≥ 4，除有限个水深外，谱岛宽度和最大增长率均为 p 阶。p = 4 有六阶例外。 | [已证上界与例外](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L44) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p4)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4) |
-| **P5** | 形式预期 | [第 21 页，引理 A3 后第 2 点](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21)<br>“Formal arguments suggest quadratic growth in this limit.” | 固定正水深参数，碰撞波数的绝对值随模态差呈二次增长。已给出三项展开。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean#L50) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/e58e418cdec483e4c283a7c42de47485666e890d)<br>[p5](https://github.com/DZHResearch/HPTBW-formalization/tree/p5) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5) |
-| **A1** | 解析性假设 | [第 7 页，式 (26) 前](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“As &#124;ε&#124; increases, we assume the spectral data vary analytically \[24\] with ε:” | p = 2 的归一化特征对满足解析性判据。固定 Floquet 指数或固定二阶系数时解析，穿越端点时可失效。 | [已证明判据](https://github.com/DZHResearch/HPTBW-formalization/blob/b0883fbef2e31ce92cfcee8e6d06bce224a4fcf4/HPTBW/A1.lean#L110) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/b0883fbef2e31ce92cfcee8e6d06bce224a4fcf4)<br>[a1](https://github.com/DZHResearch/HPTBW-formalization/tree/a1) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1) |
-| **A2** | 解析性假设 | [第 7 页，式 (30) 前](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:” | p = 2 的解析 Floquet 路径覆盖整个局部不稳定区间、两端点和唯一最大增长点。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/d33e6a4bc82a0eeb18b834689628ccc367ae4352/HPTBW/A2.lean#L26) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/d33e6a4bc82a0eeb18b834689628ccc367ae4352)<br>[a2](https://github.com/DZHResearch/HPTBW-formalization/tree/a2) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa2) |
-| **A3** | 解析性假设 | [第 12 页，第 5 节首段](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We assume these data and the Floquet exponent vary analytically with ε.” | 对每个正水深，p = 3 的两支归一化特征对沿构造的 Floquet 路径族在零振幅处解析。 | [已证明（路径族）](https://github.com/DZHResearch/HPTBW-formalization/blob/9a2cc25c505276645d3af37c2709ccd2244f8f15/HPTBW/A3.lean#L105) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/9a2cc25c505276645d3af37c2709ccd2244f8f15)<br>[a3](https://github.com/DZHResearch/HPTBW-formalization/tree/a3) | [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa3) |
+<table>
+<thead>
+  <tr>
+    <th valign="top">编号</th>
+    <th valign="top">性质</th>
+    <th valign="top" width="360">英文原文与出处</th>
+    <th valign="top" width="230">简述</th>
+    <th valign="top" width="132">Lean</th>
+    <th valign="top">GitHub 上传</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td valign="top"><strong>P1</strong></td>
+    <td valign="top">猜想</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10">第 10 页，式 (49) 后</a><br>“We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).”</td>
+    <td valign="top">任意正波数下，p = 2 均有二阶高频失稳。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L38">已证明</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51379627833">核验通过</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834">已上传</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/p4">p4</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>P2</strong></td>
+    <td valign="top">微扰结果</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10">第 10 页，图 3 下方</a><br>“For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).”</td>
+    <td valign="top">p = 2 的局部谱岛渐近于椭圆，已严格刻画端点和最大增长率。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P2.lean#L63">已证明</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51377441908">核验通过</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834">已上传</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/p2">p2</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>P3</strong></td>
+    <td valign="top">猜想</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">第 12 页，式 (53) 后</a><br>“We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).”</td>
+    <td valign="top">作者猜想临界水深下 p = 3 仍无失稳。已在该精确水深证明五阶失稳。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P3Signed.lean#L121">已证伪</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376180740">核验通过</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834">已上传</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/p4">p4</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>P4</strong></td>
+    <td valign="top">猜想</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18">第 18 页，第 6 节第 2 段</a><br>“We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.”</td>
+    <td valign="top">固定 p ≥ 4，除有限个水深外，谱岛宽度和最大增长率均为 p 阶。p = 4 有六阶例外。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L44">已证上界与例外</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376180564">核验状态</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834">已上传并验签</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/p4">p4</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>P5</strong></td>
+    <td valign="top">形式预期</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21">第 21 页，引理 A3 后第 2 点</a><br>“Formal arguments suggest quadratic growth in this limit.”</td>
+    <td valign="top">固定正水深参数，碰撞波数的绝对值随模态差呈二次增长。已给出三项展开。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean#L50">已证明</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376181770">核验通过</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/e58e418cdec483e4c283a7c42de47485666e890d">已上传并验签</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/p5">p5</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>A1</strong></td>
+    <td valign="top">解析性假设</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">第 7 页，式 (26) 前</a><br>“As &#124;ε&#124; increases, we assume the spectral data vary analytically [24] with ε:”</td>
+    <td valign="top">p = 2 的归一化特征对满足解析性判据。固定 Floquet 指数或固定二阶系数时解析，穿越端点时可失效。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/b0883fbef2e31ce92cfcee8e6d06bce224a4fcf4/HPTBW/A1.lean#L110">已证明判据</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376180937">核验通过</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/b0883fbef2e31ce92cfcee8e6d06bce224a4fcf4">已上传并验签</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/a1">a1</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>A2</strong></td>
+    <td valign="top">解析性假设</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">第 7 页，式 (30) 前</a><br>“To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:”</td>
+    <td valign="top">p = 2 的解析 Floquet 路径覆盖整个局部不稳定区间、两端点和唯一最大增长点。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/d33e6a4bc82a0eeb18b834689628ccc367ae4352/HPTBW/A2.lean#L26">已证明</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376182992">核验状态</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/d33e6a4bc82a0eeb18b834689628ccc367ae4352">已上传并验签</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/a2">a2</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>A3</strong></td>
+    <td valign="top">解析性假设</td>
+    <td valign="top"><a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">第 12 页，第 5 节首段</a><br>“We assume these data and the Floquet exponent vary analytically with ε.”</td>
+    <td valign="top">对每个正水深，p = 3 的两支归一化特征对沿构造的 Floquet 路径族在零振幅处解析。</td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/9a2cc25c505276645d3af37c2709ccd2244f8f15/HPTBW/A3.lean#L105">已证明（路径族）</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51376181024">核验状态</a></td>
+    <td valign="top"><a href="https://github.com/DZHResearch/HPTBW-formalization/commit/9a2cc25c505276645d3af37c2709ccd2244f8f15">已上传并验签</a><br><a href="https://github.com/DZHResearch/HPTBW-formalization/tree/a3">a3</a></td>
+  </tr>
+</tbody>
+</table>
 
 ## P4 与 P5 的证明范围
 
