@@ -1,0 +1,16 @@
+hptbw_isolap3.nb sha256 b7640ce67e186c60f8b91d847213ea26ab8817e81cfd09f41c43c6c76d6c549f
+OK two physical directions agree
+OK S_3n
+OK S_3m
+OK curlyS_3
+OK A3c
+OK A5b
+OK A5d
+OK v26
+OK v29
+OK v60
+OK v63
+OK v288
+OK v336
+OK b3Core = R
+OK curlyS_3 = (a*c0)^2*x*(x+3)*b3

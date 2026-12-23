@@ -1,0 +1,25 @@
+Project modules: 124, constants: 9459, external direct imports: 44
+#[HPTBW.P3Correspondence, HPTBW.FiveMain, HPTBW.FiveMatch, HPTBW.FiveDetune, HPTBW.FiveFinish, HPTBW.FiveColumn0, HPTBW.FiveColumn3, HPTBW.FiveQuintic, HPTBW.FiveOpSym, HPTBW.FiveExtract, HPTBW.FiveGoal, HPTBW.FiveJetFactor, HPTBW.FiveWaveJet, HPTBW.FiveOpRoot, Physical, HPTBW.FivePaths, HPTBW.FiveAlgebra, HPTBW.FiveRows, HPTBW.FiveWave, HPTBW.FiveJetSymbols, HPTBW.FiveFix, HPTBW.FiveJet, HPTBW.FiveWaveAn, HPTBW.FiveOp, Conjecture, HPTBW.Operator, HPTBW.PhysicalCollision, HPTBW.FiveExpand, HPTBW.FiveRawSym, HPTBW.FiveWaveExplicit, HPTBW.FiveJac, HPTBW.FiveWaveSupp, HPTBW.FiveWaveMul, HPTBW.FiveJetSymBase, HPTBW.P3, HPTBW.FiveBase, HPTBW.FiveOpBorder, HPTBW.FiveOpLift, HPTBW.SpectralPair, HPTBW.ProductRule, HPTBW.EquationEight, HPTBW.Evolution, HPTBW.FiveRawK, HPTBW.FiveWaveVel, HPTBW.FiveData, HPTBW.FiveWaveRec, HPTBW.P3Low, HPTBW.P3High, HPTBW.P3Certificate, HPTBW.P3Split, HPTBW.P3Scale, HPTBW.Existence, HPTBW.P3Modes, HPTBW.Schur, HPTBW.FiveOpInv, HPTBW.FiveOpSymbols, HPTBW.FullPencil, HPTBW.FiveOpGap, HPTBW.AnalyticDet, HPTBW.AnalyticSplit, HPTBW.EvenRoot, HPTBW.Growth, HPTBW.Mirror, HPTBW.QuarticBound, HPTBW.Weak, HPTBW.CircleProduct, HPTBW.PhysicalPDE, HPTBW.FiveRaw, HPTBW.Drift, HPTBW.P3Formula, HPTBW.P3Location, HPTBW.Implicit, HPTBW.Assembly, HPTBW.RealGerm, HPTBW.Steady, HPTBW.Collision, HPTBW.BaseInverse, HPTBW.Multipliers, HPTBW.Harmonic, HPTBW.Residual, HPTBW.SpectralFamily, HPTBW.Gap, HPTBW.Realize, HPTBW.Split, HPTBW.Fixed, HPTBW.Reverse, HPTBW.Parity, HPTBW.Main, HPTBW.Model, HPTBW.Transfer, HPTBW.CircleDeriv, HPTBW.CircleBase, HPTBW.Shifted, HPTBW.P3Exp, HPTBW.CarrierSymm, HPTBW.CarrierSquares, HPTBW.Normal, HPTBW.Resonance, HPTBW.Endpoints, HPTBW.Coupling, HPTBW.Projections, HPTBW.Factory, HPTBW.Uniqueness, HPTBW.Direct, HPTBW.Indirect, HPTBW.Extend, HPTBW.Limits, HPTBW.BranchEquiv, HPTBW.P3Bounds, HPTBW.Carrier, HPTBW.WeightedConv, HPTBW.Waves, HPTBW.Sign, HPTBW.Raw, HPTBW.Second, HPTBW.Via, HPTBW.PhysicalSteady, HPTBW.PhysicalEigen, HPTBW.Wiener, HPTBW.Weight, HPTBW.Multiplier, HPTBW.Variation, HPTBW.SmallCircle, HPTBW.SmoothCircle]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.P3.critical_fifth
+Checked HPTBW.Five.fixed_depth
+Checked HPTBW.Five.jac_ne
+Checked HPTBW.Five.second
+Checked HPTBW.Five.fourth
+Checked HPTBW.Five.offdiag
+Checked HPTBW.Five.centered
+Checked HPTBW.Five.Detuned.diagonal
+Checked HPTBW.Five.realize
+Checked HPTBW.Five.eigen_of_det
+Checked HPTBW.Five.two_roots
+Checked HPTBW.Physical.spectrum_iff
+Checked HPTBW.Five.reduction
+Checked HPTBW.Five.critical_instability
+Checked HPTBW.CDT.reciprocity
+Checked HPTBW.CDT.rows
+Checked HPTBW.CDT.signed
+Checked HPTBW.CDT.square
+Checked HPTBW.CDT.zero_iff
+Checked HPTBW.CDT.critical_zero
+Checked HPTBW.CDT.counterexample
+Project kernel replay successful
