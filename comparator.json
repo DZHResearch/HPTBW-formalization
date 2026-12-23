@@ -1,9 +1,13 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Physical",
+  "solution_module": "HPTBW.ArcMain",
   "theorem_names": [
-    "HPTBW.Physical.any_wavenumber",
-    "HPTBW.Physical.spectral_pair"
+    "HPTBW.AllOp.general_isola",
+    "HPTBW.AllOp.sixth_isola"
   ],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
