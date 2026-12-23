@@ -8,6 +8,8 @@ For every positive wavenumber and depth, sufficiently small right-traveling HPT�
 
 This branch also covers [the isolated cubic zero](docs/P3Signed.md), [higher gaps and a sixth-order exception](docs/P4.md), and [joint verification](research/checkpoints/09-unified.md).
 
+**A2**　[Analytic Floquet paths for equation (30)](docs/A2.md) cover the local gap-two instability interval, its endpoints and the unique growth maximum. [Lean theorem](HPTBW/A2.lean#L26) · [Verification](research/checkpoints/12-a2.md)
+
 ## The conjecture
 
 At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. Does the collision produce instability at every wavenumber? Creedon, Deconinck and Trichtchenko conjectured that it does, based on numerical evidence for the sign of the coupling coefficient [in §4 after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10).

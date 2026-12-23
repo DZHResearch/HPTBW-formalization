@@ -1,0 +1,195 @@
+def HPTBW.Physical.A2 : Prop :=
+∀ (α : ℝ),
+  0 < α →
+    (∃ S, HPTBW.Physical.Stokes α S) ∧
+      ∃ x,
+        0 < x ∧
+          x < 1 / 2 ∧
+            HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 ∧
+              HPTBW.Paper.Collision α (-x) (HPTBW.Paper.freq α x) ∧
+                ∃ ν L D B C r h d a b m,
+                  HPTBW.Island.Shape ν L D B C h d ∧
+                    0 < r ∧
+                      AnalyticAt ℝ a 0 ∧
+                        AnalyticAt ℝ b 0 ∧
+                          AnalyticAt ℝ m 0 ∧
+                            a 0 = ν - L ∧
+                              b 0 = ν + L ∧
+                                m 0 = ν ∧
+                                  (∀ (s : ℝ),
+                                      HPTBW.Physical.FloquetJet x (ν + L * s) (HPTBW.Physical.floquet x a b s)) ∧
+                                    (HPTBW.Physical.FloquetJet x ν fun e => -x + m e * e ^ 2) ∧
+                                      ∀ (S : HPTBW.Physical.Family),
+                                        HPTBW.Physical.Stokes α S →
+                                          ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                            have I := Set.Icc (ν - 2 * L) (ν + 2 * L);
+                                            have f :=
+                                              HPTBW.Physical.arc α x e (HPTBW.Island.sectionAt h e)
+                                                (HPTBW.Island.sectionAt d e) 1;
+                                            HPTBW.Island.Edges ν L (HPTBW.Island.sectionAt d e) (a e) (b e) ∧
+                                              Set.BijOn (HPTBW.Physical.blend a b e) (Set.Icc (-1) 1)
+                                                  (Set.Icc (a e) (b e)) ∧
+                                                (∀ t ∈ I,
+                                                    HPTBW.Paper.Zone (-x + t * e ^ 2) ∧
+                                                      (∀ (z : ℂ),
+                                                          HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e)
+                                                                (-x + t * e ^ 2) (HPTBW.Physical.localPoint α x e z) ∧
+                                                              ‖↑e ^ 2 * z‖ < r ↔
+                                                            (z - ↑(h (e, t))) ^ 2 = -↑(d (e, t))) ∧
+                                                        ((∃ z,
+                                                            HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e)
+                                                                (-x + t * e ^ 2) (HPTBW.Physical.localPoint α x e z) ∧
+                                                              ‖↑e ^ 2 * z‖ < r ∧
+                                                                0 < (HPTBW.Physical.localPoint α x e z).re) ↔
+                                                          t ∈ Set.Ioo (a e) (b e))) ∧
+                                                  (∀ t ∈ Set.Icc (a e) (b e),
+                                                      HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2)
+                                                          (f t) ∧
+                                                        (0 < (f t).re ↔ t ∈ Set.Ioo (a e) (b e))) ∧
+                                                    m e ∈ Set.Ioo (a e) (b e) ∧
+                                                      ∀ t ∈ Set.Icc (a e) (b e), t ≠ m e → (f t).re < (f (m e)).re
+def HPTBW.Physical.FloquetJet : ℝ → ℝ → (ℝ → ℝ) → Prop :=
+fun x c μ =>
+  AnalyticAt ℝ μ 0 ∧ μ 0 = -x ∧ deriv μ 0 = 0 ∧ ∃ R, AnalyticAt ℝ R 0 ∧ ∀ (e : ℝ), μ e = -x + c * e ^ 2 + e ^ 3 * R e
+def HPTBW.Physical.floquet : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun x a b s e => -x + HPTBW.Physical.blend a b e s * e ^ 2
+def HPTBW.Physical.blend : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun a b e s => (a e + b e) / 2 + (b e - a e) / 2 * s
+structure HPTBW.Island.Shape (ν L D B C : ℝ) (h d : HPTBW.Island.Field2) : Prop
+number of parameters: 7
+fields:
+  HPTBW.Island.Shape.len : 0 < L
+  HPTBW.Island.Shape.height : B < 0
+  HPTBW.Island.Shape.width : 0 < C
+  HPTBW.Island.Shape.ah : ∀ (t : ℝ), AnalyticAt ℝ h (0, t)
+  HPTBW.Island.Shape.ad : ∀ (t : ℝ), AnalyticAt ℝ d (0, t)
+  HPTBW.Island.Shape.h0 : ∀ (t : ℝ), h (0, t) = D + B * (t - ν)
+  HPTBW.Island.Shape.d0 : ∀ (t : ℝ), d (0, t) = C ^ 2 * (1 - ((t - ν) / L) ^ 2)
+constructor:
+  HPTBW.Island.Shape.mk {ν L D B C : ℝ} {h d : HPTBW.Island.Field2} (len : 0 < L) (height : B < 0) (width : 0 < C)
+    (ah : ∀ (t : ℝ), AnalyticAt ℝ h (0, t)) (ad : ∀ (t : ℝ), AnalyticAt ℝ d (0, t))
+    (h0 : ∀ (t : ℝ), h (0, t) = D + B * (t - ν)) (d0 : ∀ (t : ℝ), d (0, t) = C ^ 2 * (1 - ((t - ν) / L) ^ 2)) :
+    HPTBW.Island.Shape ν L D B C h d
+def HPTBW.Island.Edges : ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun ν L f a b =>
+  ν - 2 * L < a ∧
+    a < ν ∧
+      ν < b ∧
+        b < ν + 2 * L ∧ ∀ t ∈ Set.Icc (ν - 2 * L) (ν + 2 * L), (0 < f t ↔ t ∈ Set.Ioo a b) ∧ (f t = 0 ↔ t = a ∨ t = b)
+def HPTBW.Physical.arc : ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℂ :=
+fun α x e h d s t => HPTBW.Physical.localPoint α x e (↑(h t) + Complex.I * ↑s * ↑√(d t))
+def HPTBW.Physical.localPoint : ℝ → ℝ → ℝ → ℂ → ℂ :=
+fun α x e z => HPTBW.Paper.freq α x + ↑e ^ 2 * HPTBW.Paper.shift α z
+def HPTBW.Paper.Zone : ℝ → Prop :=
+fun μ => -(1 / 2) ≤ μ ∧ μ < 1 / 2
+def HPTBW.Paper.Collision : ℝ → ℝ → ℂ → Prop :=
+fun α μ₀ lam₀ =>
+  HPTBW.Paper.Zone μ₀ ∧
+    lam₀ ≠ 0 ∧
+      ∃ n m,
+        m - n = 2 ∧
+          lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α 1 (↑n + μ₀)) ∧ lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω α (-1) (↑m + μ₀))
+def HPTBW.Physical.Stokes : ℝ → HPTBW.Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            HPTBW.Physical.Smooth (S.η e) ∧
+              HPTBW.Physical.RealEven (S.η e) ∧
+                HPTBW.Physical.Smooth (S.u e) ∧
+                  HPTBW.Physical.RealEven (S.u e) ∧
+                    2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧ HPTBW.Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Eigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    HPTBW.Physical.Domain h ∧
+      HPTBW.Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          HPTBW.Physical.Tangent α c η u μ h r P Q ∧
+            HPTBW.Physical.Bloch α μ P (z • HPTBW.Physical.emb h) ∧
+              HPTBW.Physical.Bloch α μ Q (z • HPTBW.Physical.emb r)
+HPTBW.General.analyticRoot_slice : ∀ (f : ℝ × ℝ → ℝ) (θ z b : ℝ),
+  b ≠ 0 →
+    f (θ, z) = 0 →
+      AnalyticAt ℝ f (θ, z) →
+        HasDerivAt (fun w => f (θ, w)) b z →
+          ∃ r,
+            AnalyticAt ℝ r θ ∧
+              r θ = z ∧ (∀ᶠ (e : ℝ) in nhds θ, f (e, r e) = 0) ∧ ∀ᶠ (p : ℝ × ℝ) in nhds (θ, z), f p = 0 → p.2 = r p.1
+@HPTBW.Island.reduce : ∀ {α x : ℝ} {Y : ℂ → HPTBW.Data.Jet ↥HPTBW.W},
+  0 < α →
+    0 < x →
+      x < 1 / 2 →
+        HPTBW.wave α x + HPTBW.wave α (x + 2) = 2 →
+          HPTBW.Paper.Germ α Y → ∃ A a d r, HPTBW.Island.Reduction α x (HPTBW.Paper.stokes α Y) A a d r
+@HPTBW.Island.local_spec : ∀ {α x a d r : ℝ} {S : HPTBW.Paper.Stokes} {A : HPTBW.Two → HPTBW.Island.Mat},
+  HPTBW.Island.Reduction α x S A a d r →
+    0 < HPTBW.physicalN α x →
+      ∀ (t : ℝ),
+        ∀ᶠ (p : HPTBW.Island.Plane) in nhds (0, t),
+          p.1 ≠ 0 →
+            HPTBW.Paper.Zone (-x + p.2 * p.1 ^ 2) ∧
+              ∀ (z : ℂ), HPTBW.Island.EP α x S r p z ↔ (z - ↑(HPTBW.Island.middle A p)) ^ 2 = -↑(HPTBW.Island.gap A p)
+@HPTBW.Island.shape : ∀ {α x a d : ℝ} {A : HPTBW.Two → HPTBW.Island.Mat},
+  0 < α →
+    0 < x →
+      HPTBW.physicalN α x * HPTBW.physicalM α x < 0 →
+        (∀ (t : ℝ), AnalyticAt ℂ A (0, ↑t)) →
+          (∀ (t : ℝ) (v : HPTBW.Two),
+              (A (0, ↑t)) v =
+                (↑(a + t * (-1 + deriv (HPTBW.wave α) (x + 2))) * v.1 + ↑(HPTBW.physicalN α x) * v.2,
+                  ↑(HPTBW.physicalM α x) * v.1 + ↑(d + t * (-1 - deriv (HPTBW.wave α) x)) * v.2)) →
+            have k := (-1 + deriv (HPTBW.wave α) (x + 2) - (-1 - deriv (HPTBW.wave α) x)) / 2;
+            have B := (-1 + deriv (HPTBW.wave α) (x + 2) + (-1 - deriv (HPTBW.wave α) x)) / 2;
+            have ν := HPTBW.Paper.drift α x a d;
+            have C := √(-(HPTBW.physicalN α x * HPTBW.physicalM α x));
+            HPTBW.Island.Shape ν (C / k) (a + ν * (-1 + deriv (HPTBW.wave α) (x + 2))) B C
+              (fun p => (HPTBW.Island.tr (A (HPTBW.Island.realPt p))).re) fun p =>
+              (HPTBW.Island.disc (A (HPTBW.Island.realPt p))).re
+@HPTBW.Island.Shape.analytic_edges : ∀ {ν L D B C : ℝ} {h d : HPTBW.Island.Field2},
+  HPTBW.Island.Shape ν L D B C h d →
+    ∃ a b,
+      AnalyticAt ℝ a 0 ∧
+        AnalyticAt ℝ b 0 ∧
+          a 0 = ν - L ∧
+            b 0 = ν + L ∧ ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Island.Edges ν L (HPTBW.Island.sectionAt d e) (a e) (b e)
+@HPTBW.Island.Shape.analytic_peak : ∀ {ν L D B C : ℝ} {h d : HPTBW.Island.Field2},
+  HPTBW.Island.Shape ν L D B C h d →
+    ∃ m,
+      AnalyticAt ℝ m 0 ∧
+        m 0 = ν ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            have I := Set.Icc (ν - 2 * L) (ν + 2 * L);
+            m e ∈ I ∧ 0 < d (e, m e) ∧ ∀ t ∈ I, t ≠ m e → d (e, t) < d (e, m e)
+@HPTBW.Physical.floquet_jet : ∀ {t : ℝ → ℝ} {c : ℝ} (x : ℝ),
+  AnalyticAt ℝ t 0 → t 0 = c → HPTBW.Physical.FloquetJet x c fun e => -x + t e * e ^ 2
+@HPTBW.Physical.floquet_family : ∀ {a b : ℝ → ℝ} {ν L : ℝ} (x : ℝ),
+  AnalyticAt ℝ a 0 →
+    AnalyticAt ℝ b 0 →
+      a 0 = ν - L → b 0 = ν + L → ∀ (s : ℝ), HPTBW.Physical.FloquetJet x (ν + L * s) (HPTBW.Physical.floquet x a b s)
+@HPTBW.Physical.blend_bij : ∀ {a b : ℝ → ℝ} {e : ℝ},
+  a e < b e → Set.BijOn (HPTBW.Physical.blend a b e) (Set.Icc (-1) 1) (Set.Icc (a e) (b e))
+@HPTBW.Physical.local_growth : ∀ {α x e r t u v : ℝ} {S : HPTBW.Physical.Family},
+  0 < e ^ 2 * HPTBW.Paper.scale α →
+    (∀ (z : ℂ),
+        HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2) (HPTBW.Physical.localPoint α x e z) ∧
+            ‖↑e ^ 2 * z‖ < r ↔
+          (z - ↑u) ^ 2 = -↑v) →
+      ((∃ z,
+          HPTBW.Physical.Eigen α (S.c e) (S.η e) (S.u e) (-x + t * e ^ 2) (HPTBW.Physical.localPoint α x e z) ∧
+            ‖↑e ^ 2 * z‖ < r ∧ 0 < (HPTBW.Physical.localPoint α x e z).re) ↔
+        0 < v)
+HPTBW.Physical.a2 : HPTBW.Physical.A2
+'HPTBW.General.analyticRoot_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.local_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.Shape.analytic_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Island.Shape.analytic_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.floquet_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.floquet_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.blend_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.local_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.a2' depends on axioms: [propext, Classical.choice, Quot.sound]

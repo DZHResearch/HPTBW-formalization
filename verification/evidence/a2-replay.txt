@@ -1,0 +1,15 @@
+Project modules: 96, constants: 1721, external direct imports: 41
+#[HPTBW.A2, HPTBW.A2Geometry, HPTBW.A2Paths, HPTBW.A2Statement, HPTBW.P2, HPTBW.ResonanceImplicit, HPTBW.P2Oval, HPTBW.P2Ellipse, HPTBW.P2Reduction, HPTBW.P2Shape, HPTBW.P2Assemble, HPTBW.Implicit, HPTBW.Resonance, HPTBW.P2Statement, HPTBW.P2Spectrum, HPTBW.P2Geometry, HPTBW.P2Edges, HPTBW.P2Limits, Physical, HPTBW.P2Roots, HPTBW.P2Dual, HPTBW.P2Residual, Conjecture, HPTBW.Operator, HPTBW.PhysicalCollision, HPTBW.P2Kernel, HPTBW.Reverse, HPTBW.PhysicalEigen, HPTBW.Residual, HPTBW.BaseInverse, HPTBW.P2Columns, HPTBW.SpectralPair, HPTBW.ProductRule, HPTBW.EquationEight, HPTBW.Evolution, HPTBW.P2Graph, HPTBW.Factory, HPTBW.Variation, HPTBW.Multiplier, HPTBW.Steady, HPTBW.Transfer, HPTBW.Harmonic, HPTBW.Gap, HPTBW.Endpoints, HPTBW.Multipliers, HPTBW.P2Symbols, HPTBW.Growth, HPTBW.AnalyticDet, HPTBW.AnalyticSplit, HPTBW.EvenRoot, HPTBW.Mirror, HPTBW.QuarticBound, HPTBW.Weak, HPTBW.CircleProduct, HPTBW.PhysicalPDE, HPTBW.P2Fixed, HPTBW.Schur, HPTBW.CircleBase, HPTBW.SmoothCircle, HPTBW.Collision, HPTBW.CarrierSquares, HPTBW.CarrierSymm, HPTBW.Normal, HPTBW.Split, HPTBW.Limits, HPTBW.Coupling, HPTBW.Main, HPTBW.Realize, HPTBW.Fixed, HPTBW.Parity, HPTBW.Model, HPTBW.SpectralFamily, HPTBW.CircleDeriv, HPTBW.Shifted, HPTBW.WeightedConv, HPTBW.Carrier, HPTBW.Waves, HPTBW.Sign, HPTBW.Direct, HPTBW.Indirect, HPTBW.Extend, HPTBW.FullPencil, HPTBW.Projections, HPTBW.Uniqueness, HPTBW.BranchEquiv, HPTBW.Weight, HPTBW.Wiener, HPTBW.Second, HPTBW.Drift, HPTBW.Via, HPTBW.Existence, HPTBW.Raw, HPTBW.PhysicalSteady, HPTBW.Assembly, HPTBW.RealGerm, HPTBW.SmallCircle]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.General.analyticRoot_slice
+Checked HPTBW.Island.reduce
+Checked HPTBW.Island.local_spec
+Checked HPTBW.Island.shape
+Checked HPTBW.Island.Shape.analytic_edges
+Checked HPTBW.Island.Shape.analytic_peak
+Checked HPTBW.Physical.floquet_jet
+Checked HPTBW.Physical.floquet_family
+Checked HPTBW.Physical.blend_bij
+Checked HPTBW.Physical.local_growth
+Checked HPTBW.Physical.a2
+Project kernel replay successful

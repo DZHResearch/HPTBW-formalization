@@ -6,6 +6,8 @@
 
 本分支还包含 [P3 临界根与五阶失稳](docs/P3Signed.md)、[一般阶谱岛增长与六阶例外](docs/P4.md)和[统一核验](research/checkpoints/09-unified.md)。
 
+**A2**　[式 (30) 的解析 Floquet 参数化](docs/A2.md)覆盖整个二阶局部不稳定区间及其端点，另给出唯一最大增长点的解析路径。[Lean 主定理](HPTBW/A2.lean#L26) · [核验记录](research/checkpoints/12-a2.md)
+
 ## 原论文提出了什么问题？
 
 在零振幅处，两个编号相差 $`p=2`$ 的傅里叶模态对应同一个非零纯虚特征值。振幅离开零时，这次碰撞是否对每个正波数都会产生失稳？
