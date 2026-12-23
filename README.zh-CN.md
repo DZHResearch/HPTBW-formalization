@@ -1,8 +1,14 @@
 # P2 · 二阶碰撞附近的闭合谱岛
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10">第 10 页，图 3 下方</a>
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
 
-**论文图 4 中的椭圆如何描述 p = 2 的局部谱岛？**
+## 论文原文
+
+> “For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**第 4.3 节，第 10 页，图 3 后首段，涉及式 (46) 和图 4**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)
+
+## 我们的结论
 
 改变 Floquet 指数 μ，增长支和衰减支在两个端点相接，围成一条闭曲线。按 ε² 缩放后，曲线趋于椭圆。
 
