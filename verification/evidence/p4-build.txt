@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean source SHA256 with LF line endings. Reusing earlier project and library imports.
+OK P4Comparison 2bf716361f35209681d4f365cc71c7413883ecb36433ea5cb06851eaaaa1995a
+OK P4Location c462495a2be4c19d0c67ab5aa4e336c83089c69383cc0974e7dfbfaf5fe3c4b2
+OK P4Formula 5a4f9049fe7ec3af3f62f4c175feaf266ebf8d493023c5b06c5d6263bcbbdec2
+OK P4High 0c4c7983a8288169ebea4fb8d2403ba6e46008240c8da53fe69288a4356440ca
+OK P4Low 41d79cb253952b6dd1fc2e1570c45efc0daad941fac128a5ca4495f3320a2d5c
+OK P4Certificate 857e23c0591850e8318aa1cb1ca179ac8f390aaf36a985649239be1854b79ffc
+OK P4 07fa1166adf9fb69ddc8275f2c1636f7908cf98c10f22a1b2899ba43ec1fbb30
+Compiled 7 modules successfully.
