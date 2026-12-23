@@ -1,16 +1,49 @@
-# HPT–BW 斯托克斯波的二阶高频失稳
+# HPT–BW 斯托克斯波的高频失稳与碰撞波数
 
-[English](README.md) · [主定理](Physical.lean#L38) · [数学证明](docs/Proof.md) · [本地复现](#本地复现) · [核验记录](verification/README.md)
+[English](README.md) · [原论文](https://doi.org/10.3390/fluids6040136) · [P1 证明导读](docs/README.md) · [本地复现](#本地复现)
+
+下表对照 Creedon、Deconinck 与 Trichtchenko（2021）的原文和 Lean 4 定理。**P1 已证明，P3 已证伪，P4 已证明一般阶上界，并找到六阶例外。** P2、P5 分别是微扰结果和形式预期，A1–A3 是作者采用的解析性假设。
+
+p 表示傅里叶模态编号差，ε 是第一余弦系数，α 是无量纲水深。点击原文出处查看论文页码，点击 Lean 状态查看对应的定理或已完成的步骤。P1 保留原文拼写 *wavenumer*。
+
+| 编号 | 性质 | 英文原文与出处 | 简述 | Lean 证明 | GitHub 上传 |
+|---|---|---|---|---|---|
+| **P1** | 猜想 | [第 10 页，式 (49) 后](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).” | 任意正波数下，p = 2 均有二阶高频失稳。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L38) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P2** | 微扰结果 | [第 10 页，图 3 下方](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).” | p = 2 的局部谱岛渐近于椭圆，已严格刻画端点和最大增长率。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P2.lean#L63) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P3** | 猜想 | [第 12 页，式 (53) 后](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).” | 作者猜想临界水深下 p = 3 仍无失稳。已在该精确水深证明五阶失稳。 | [已证伪](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P3Signed.lean#L121) | [已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P4** | 猜想 | [第 18 页，第 6 节第 2 段](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)<br>“We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.” | 固定 p ≥ 4，除有限个水深外，谱岛宽度和最大增长率均为 p 阶。p = 4 有六阶例外。 | [已证上界与例外](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L44) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P5** | 形式预期 | [第 21 页，引理 A3 后第 2 点](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21)<br>“Formal arguments suggest quadratic growth in this limit.” | 固定正水深参数，碰撞波数的绝对值随模态差呈二次增长。已给出三项展开。 | [已证明](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean#L50) | [已上传并验签](https://github.com/DZHResearch/HPTBW-formalization/commit/e58e418cdec483e4c283a7c42de47485666e890d)<br>[p5](https://github.com/DZHResearch/HPTBW-formalization/tree/p5) |
+| **A1** | 解析性假设 | [第 7 页，式 (26) 前](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“As &#124;ε&#124; increases, we assume the spectral data vary analytically \[24\] with ε:” | p = 2 的谱数据随振幅解析变化。已证特定路径上的特征值解析，归一化特征函数待补。 | [部分完成](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L70) | [已上传部分结果](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **A2** | 解析性假设 | [第 7 页，式 (30) 前](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:” | p = 2 的 Floquet 指数随振幅解析变化。已构造一条二次多项式路径。 | [仅特定路径](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L83) | [路径已上传](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **A3** | 解析性假设 | [第 12 页，第 5 节首段](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We assume these data and the Floquet exponent vary analytically with ε.” | p = 3 的谱数据和 Floquet 指数随振幅解析变化。已有临界路径与增长率证明。 | [假设待证](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/FiveMain.lean#L26) | [仅上传相关代码](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+
+## P4 与 P5 的证明范围
+
+**P4**　[逐阶可解性](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcSolvability.lean#L81)把单个入射列的最高谐波投影与原算子的耦合系数对应起来。目标残差在 p 阶前为零。局部最大增长率对所有正水深均为 O(ε<sup>p</sup>)。在一个固定的例外水深，[四阶系数为零，谱岛宽度和最大增长率均为六阶](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L58)。该反例排除了所有水深的 p 阶系数都非零的加强解释。原文未给出完整的一般阶算法。
+
+**P5**　固定 α > 0，当整数模态差的绝对值趋于无穷时，[碰撞波数](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/docs/P5.md)满足下式。
+
+```math
+|k(p;\alpha)|=\frac{\tanh\alpha}{4}p^2+\frac{|p|}{2}+\frac{1}{4\tanh\alpha}+o(1).
+```
+
+## 分支与核验
+
+- [main](https://github.com/DZHResearch/HPTBW-formalization/tree/main) 保存 P1 的发布版和本页索引。下方复现命令针对 P1。
+- [p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) 包含 [P1–P4 联合核验](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/research/checkpoints/09-unified.md)及[可解性与闭合谱弧](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/research/checkpoints/11-arcs.md)。后者核验 58 条声明，重放 216 个模块的 16,609 个常量，零跳过。
+- [p5](https://github.com/DZHResearch/HPTBW-formalization/tree/p5) 从联合核验版本分出。[P5 核验](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/research/checkpoints/10-p5.md)覆盖 17 条声明，重放 13 个模块的 225 个常量，零跳过。
+
+## P1 的证明与复现
 
 对任意正波数和正水深，下述右行小振幅斯托克斯波都存在随时间指数增长的扰动。**增长率的首项与波振幅的平方成正比。** 本仓库用 Lean 4 证明了这一结论。
 
-## 原论文提出了什么问题？
+### P1 的原始问题
 
 在零振幅处，两个编号相差 $`p=2`$ 的傅里叶模态对应同一个非零纯虚特征值。振幅离开零时，这次碰撞是否对每个正波数都会产生失稳？
 
 Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)给出了耦合系数符号的数值证据，并提出了这一猜想。
 
-## 主定理
+### P1 主定理
 
 固定波数 $`\kappa>0`$ 和水深 $`h_0>0`$，令 $`\alpha=\kappa h_0`$。[周期函数空间主定理](Physical.lean#L38)证明，两个积分常数均为零的光滑、实值、偶对称右行波分支存在。对**每一条**满足这些条件的小振幅分支，只要振幅充分小且非零，无论正负，均发生失稳。振幅阈值可以依赖分支和 $`\alpha`$。
 
@@ -26,7 +59,7 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 
 时间采用原论文式（8）的无量纲尺度。定理讨论式（19）至（20）的线性布洛赫谱问题，范围不含完整失稳曲线、实线上的全局谱分解或非线性失稳。
 
-## 证明思路
+### 证明思路
 
 1. **转到傅里叶空间。** 将[行波方程](Physical.lean#L15)和[布洛赫特征值问题](HPTBW/PhysicalPDE.lean)写成等价的系数方程。
 2. **分离两个共振模态。** 在补空间上求逆，[精确消去其他模态](HPTBW/Schur.lean)。所得二维系统保留了全部整数模态的贡献。
@@ -34,7 +67,7 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 
 可依次阅读[数学证明](docs/Proof.md)、[论文与 Lean 逐项对照](docs/Alignment.md)和[证明结构索引](docs/README.md)。
 
-## 机器核验
+### P1 机器核验
 
 | 检查项 | 记录结果 |
 | --- | --- |
@@ -44,7 +77,7 @@ Creedon、Deconinck 和 Trichtchenko 在[原论文第 4 节式（49）之后](ht
 
 回放使用预编译的 Mathlib 等外部依赖。详见[核验方法](verification/README.md)和[六步核验报告](verification/audits/six-steps/PROOF_AUDIT.md)。
 
-## 本地复现
+### 本地复现
 
 安装 [Elan](https://github.com/leanprover/elan)，在仓库根目录运行以下命令。
 

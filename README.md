@@ -1,16 +1,49 @@
-# High-frequency instability of HPT–BW Stokes waves
+# HPT–BW Stokes waves: high-frequency instability and collision wavenumbers
+
+[简体中文](README.zh-CN.md) · [Paper](https://doi.org/10.3390/fluids6040136) · [P1 proof guide](docs/README.md) · [Reproduction](#reproduction)
+
+**P1 is proved. P3 has a counterexample. P4 has an order-p bound and a sixth-order exception.** The table connects the original statements of Creedon, Deconinck and Trichtchenko (2021) to the Lean 4 results. P2 and P5 record a perturbative result and a prediction. A1–A3 track the authors’ analyticity assumptions.
+
+Here p is the Fourier mode gap, ε is the first cosine coefficient and α is the dimensionless depth. Each page link opens the paper. The Lean column links to the theorem or the part proved so far. P1 retains the paper’s spelling *wavenumer*.
+
+| ID | Type | Paper and location | Result | Lean proof | GitHub |
+|---|---|---|---|---|---|
+| **P1** | Conjecture | [p. 10, after (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).” | Every positive wavenumber gives quadratic growth at p = 2. | [Proved](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L38) | [Uploaded](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P2** | Perturbative result | [p. 10, below Fig. 3](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)<br>“For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).” | The p = 2 isola approaches an ellipse. Both endpoints and the maximum growth rate are controlled. | [Proved](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P2.lean#L63) | [Uploaded](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P3** | Conjecture | [p. 12, after (53)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).” | The exact zero of the cubic coupling still admits a growing mode at order five. | [Disproved](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/P3Signed.lean#L121) | [Uploaded](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P4** | Conjecture | [p. 18, §6, ¶2](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)<br>“We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.” | For each fixed p ≥ 4, the width and maximum growth have order p outside finitely many depths. One p = 4 isola opens at order six. | [Bound and exception proved](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L44) | [Verified commit](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **P5** | Prediction | [p. 21, Lemma A3, item 2](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21)<br>“Formal arguments suggest quadratic growth in this limit.” | At fixed positive depth parameter, the absolute collision wavenumber grows quadratically with the mode gap. The proof gives three terms. | [Proved](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean#L50) | [Verified commit](https://github.com/DZHResearch/HPTBW-formalization/commit/e58e418cdec483e4c283a7c42de47485666e890d)<br>[p5](https://github.com/DZHResearch/HPTBW-formalization/tree/p5) |
+| **A1** | Assumption | [p. 7, before (26)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“As &#124;ε&#124; increases, we assume the spectral data vary analytically \[24\] with ε:” | For p = 2, two eigenvalues are analytic along a chosen path. Analytic selection of normalized eigenfunctions remains open here. | [Partial](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L70) | [Partial results](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **A2** | Assumption | [p. 7, before (30)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)<br>“To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:” | For p = 2, the two eigenvalues share a quadratic Floquet path. | [One path](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/Physical.lean#L83) | [Path available](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+| **A3** | Assumption | [p. 12, §5, ¶1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)<br>“We assume these data and the Floquet exponent vary analytically with ε.” | For p = 3, a critical path and growth law are available. Analyticity of all the stated data along a common path remains open here. | [Open](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/FiveMain.lean#L26) | [Related code](https://github.com/DZHResearch/HPTBW-formalization/commit/46165d8e564e2228c76db4ddffabf120197a6834)<br>[p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) |
+
+## Scope of P4 and P5
+
+**P4** The [order-by-order compatibility test](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcSolvability.lean#L81) identifies the highest-harmonic projection for one incoming column with the coupling of the original operator. The target residual vanishes below order p. The maximum local growth is O(ε<sup>p</sup>) at every positive depth. At one fixed depth, [the quartic coupling vanishes and both width and growth start at order six](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/HPTBW/ArcMain.lean#L58). Thus the order-p coefficient can vanish at exceptional depths even when an isola exists. The paper does not specify a complete algorithm for general p.
+
+**P5** For fixed α > 0, the [collision wavenumber](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/docs/P5.md) has the following expansion as the absolute integer gap tends to infinity.
+
+```math
+|k(p;\alpha)|=\frac{\tanh\alpha}{4}p^2+\frac{|p|}{2}+\frac{1}{4\tanh\alpha}+o(1).
+```
+
+## Branches and verification
+
+- [main](https://github.com/DZHResearch/HPTBW-formalization/tree/main) contains the P1 release and this index. The reproduction commands below apply to P1.
+- [p4](https://github.com/DZHResearch/HPTBW-formalization/tree/p4) includes the [joint P1–P4 audit](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/research/checkpoints/09-unified.md) and [closed arcs and compatibility](https://github.com/DZHResearch/HPTBW-formalization/blob/46165d8e564e2228c76db4ddffabf120197a6834/research/checkpoints/11-arcs.md). The latter audit checked 58 declarations and replayed 16,609 constants in 216 modules with zero skips.
+- [p5](https://github.com/DZHResearch/HPTBW-formalization/tree/p5) branches from the joint audit. The [P5 audit](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/research/checkpoints/10-p5.md) checked 17 declarations and replayed 225 constants in 13 modules with zero skips.
+
+## P1 proof and reproduction
 
 [![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml)
 
-[简体中文](README.zh-CN.md) · [Main theorem](Physical.lean#L38) · [Proof guide](docs/README.md) · [Reproduction](#reproduction) · [Verification](verification/README.md)
+For every positive wavenumber and depth, sufficiently small right-traveling HPT–Boussinesq–Whitham Stokes waves in the class below admit an exponentially growing perturbation. **The growth rate is quadratic in wave amplitude.** The P1 release proves this in Lean 4.
 
-For every positive wavenumber and depth, sufficiently small right-traveling HPT–Boussinesq–Whitham Stokes waves in the class below admit an exponentially growing perturbation. **The growth rate is quadratic in wave amplitude.** This repository proves the result in Lean 4.
-
-## The conjecture
+### The P1 conjecture
 
 At zero amplitude, two Fourier modes whose indices differ by $`p=2`$ share a nonzero imaginary eigenvalue. Does the collision produce instability at every wavenumber? Creedon, Deconinck and Trichtchenko conjectured that it does, based on numerical evidence for the sign of the coupling coefficient [in §4 after equation (49)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10).
 
-## Main result
+### P1 theorem
 
 Fix $`\kappa>0`$ and $`h_0>0`$, and set $`\alpha=\kappa h_0`$. The [periodic theorem](Physical.lean#L38) establishes existence of a smooth, real, even, right-traveling branch with both integration constants zero. The instability holds on **every** such branch for all sufficiently small nonzero amplitudes of either sign. The threshold may depend on the branch and on $`\alpha`$.
 
@@ -24,7 +57,7 @@ At the same Bloch parameter $`\mu=\mu_0+\nu\varepsilon^2`$, the [two analytic ei
 
 One mode grows and the other decays. Their common limit is nonzero and purely imaginary. The time scale is that of equation (8) in the paper. The conclusion concerns the linear Bloch problem (19)–(20). The full instability curve, a global spectral decomposition on the real line and nonlinear instability remain outside its scope.
 
-## How the proof works
+### How the proof works
 
 1. [Translate the wave equations](Physical.lean#L15) and [Bloch eigenproblem](HPTBW/PhysicalPDE.lean) into Fourier coefficients.
 2. [Eliminate the nonresonant modes](HPTBW/Schur.lean) by inverting the complementary operator. This gives a two-dimensional system while retaining the contribution of every integer mode.
@@ -32,7 +65,7 @@ One mode grows and the other decays. Their common limit is nonzero and purely im
 
 The [proof guide](docs/README.md) connects each step to its Lean declaration, the [Chinese derivation](docs/Proof.md) and the [paper comparison](docs/Alignment.md).
 
-## Verification
+### P1 verification
 
 | Check | Recorded result |
 | --- | --- |
@@ -42,7 +75,7 @@ The [proof guide](docs/README.md) connects each step to its Lean declaration, th
 
 Replay uses precompiled external dependencies, including Mathlib. See [verification scope and commands](verification/README.md).
 
-## Reproduction
+### Reproduction
 
 Install [Elan](https://github.com/leanprover/elan) and run from the repository root.
 
