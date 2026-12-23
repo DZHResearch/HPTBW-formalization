@@ -1,6 +1,8 @@
 # HPT–BW 研究交接
 
-最新结果见[检查点 09](checkpoints/09-unified.md)。P3 的符号和闭区间唯一性从 [P3Original](../HPTBW/P3Original.lean) 进入。一般阶从 [HighOrder](../HPTBW/HighOrder.lean) 进入，模态差四的全窗六阶反例从 [QuarticLaw](../HPTBW/QuarticLaw.lean) 进入。保留两条谱论路线。SixMain 给出显式中心上的真特征值，AllOp 给出全部局部点谱的双向约化和最大值，两条路线的六阶系数相同。原文第 6 节的大 O 上界与该反例相容。
+P5 见[检查点 10](checkpoints/10-p5.md)和 [P5.p5](../HPTBW/P5.lean)。固定正水深，让整数模态差绝对值趋于无穷。原碰撞波数绝对值的三项展开已在 Lean 中核验。
+
+P1–P4 见[检查点 09](checkpoints/09-unified.md)。P3 的符号和闭区间唯一性从 [P3Original](../HPTBW/P3Original.lean) 进入。一般阶从 [HighOrder](../HPTBW/HighOrder.lean) 进入，模态差四的全窗六阶反例从 [QuarticLaw](../HPTBW/QuarticLaw.lean) 进入。保留两条谱论路线。SixMain 给出显式中心上的真特征值，AllOp 给出全部局部点谱的双向约化和最大值，两条路线的六阶系数相同。原文第 6 节的大 O 上界与该反例相容。
 
 p = 3 固定临界水深下的正实部特征值见 [FiveMain.critical_instability](../HPTBW/FiveMain.lean) 和[检查点 07](checkpoints/07-fixed.md)。[推导](../docs/P3.md)说明二、四阶中心及五阶增长率。显式系数的区间证书保留在 [P3](../HPTBW/P3.lean)。
 

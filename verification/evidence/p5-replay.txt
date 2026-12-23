@@ -1,0 +1,16 @@
+Project modules: 13, constants: 225, external direct imports: 15
+#[HPTBW.P5, HPTBW.P5Expansion, HPTBW.P5Collision, HPTBW.GeneralResonance, HPTBW.Collision, HPTBW.GeneralDeep, HPTBW.Model, HPTBW.Resonance, HPTBW.GeneralSubstitution, HPTBW.GeneralFinite, HPTBW.GeneralFlat, HPTBW.P4Comparison, HPTBW.GeneralDivision]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.P5.satisfies
+Checked HPTBW.P5.collision_iff
+Checked HPTBW.P5.abs_k
+Checked HPTBW.P5.loc_large
+Checked HPTBW.P5.defect_zero
+Checked HPTBW.P5.delta_limit
+Checked HPTBW.P5.balance
+Checked HPTBW.P5.offset
+Checked HPTBW.P5.expansion
+Checked HPTBW.P5.quadratic
+Checked HPTBW.P5.int_abs_large
+Checked HPTBW.P5.p5
+Project kernel replay successful

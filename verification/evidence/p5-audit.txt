@@ -1,0 +1,69 @@
+def HPTBW.Paper.c₀ : ℝ → ℝ :=
+fun α => √(Real.tanh α / α)
+def HPTBW.Paper.ω : ℝ → ℝ → ℝ :=
+fun α q => (if q < 0 then -1 else 1) * √(α * q * Real.tanh (α * q))
+def HPTBW.Paper.Ω : ℝ → ℝ → ℝ → ℝ :=
+fun α σ q => -α * HPTBW.Paper.c₀ α * q + σ * HPTBW.Paper.ω α q
+def HPTBW.wave : ℝ → ℝ → ℝ :=
+fun α q => √(q * Real.tanh (α * q) / Real.tanh α)
+def HPTBW.General.sumWave : ℝ → ℝ → ℝ → ℝ :=
+fun p a x => HPTBW.wave a x + HPTBW.wave a (x + p)
+def HPTBW.General.loc : ℝ → ℝ → ℝ :=
+fun p a => if h : 1 < p ∧ 0 < a then ⋯.choose else 0
+def HPTBW.P5.k : ℝ → ℝ → ℝ :=
+fun a p => if p < 0 then HPTBW.General.loc (-p) a + -p else -(HPTBW.General.loc p a + p)
+def HPTBW.P5.collisionAt : ℝ → ℝ → ℝ → Prop :=
+fun a p q => HPTBW.Paper.Ω a 1 q = HPTBW.Paper.Ω a (-1) (q + p) ∧ HPTBW.Paper.Ω a 1 q ≠ 0
+def HPTBW.P5.defect : ℝ → ℝ → ℝ :=
+fun a q => q * (1 - Real.tanh (a * q))
+def HPTBW.P5.delta : ℝ → ℝ → ℝ :=
+fun a p => HPTBW.wave a (HPTBW.General.loc p a + p) - HPTBW.wave a (HPTBW.General.loc p a)
+@HPTBW.General.loc_spec : ∀ {p a : ℝ},
+  1 < p → 0 < a → 0 < HPTBW.General.loc p a ∧ HPTBW.General.sumWave p a (HPTBW.General.loc p a) = p
+@HPTBW.P5.collision_iff : ∀ {a p : ℝ}, 0 < a → 1 < |p| → ∀ (q : ℝ), HPTBW.P5.collisionAt a p q ↔ q = HPTBW.P5.k a p
+@HPTBW.P5.balance : ∀ {a p : ℝ},
+  0 < a →
+    1 < p →
+      HPTBW.General.loc p a + p - (Real.tanh a * p ^ 2 / 4 + p / 2) =
+        Real.tanh a * HPTBW.P5.delta a p ^ 2 / 4 +
+          (HPTBW.P5.defect a (HPTBW.General.loc p a) + HPTBW.P5.defect a (HPTBW.General.loc p a + p)) / 2
+@HPTBW.P5.offset : ∀ {a : ℝ},
+  0 < a →
+    Filter.Tendsto (fun p => HPTBW.General.loc p a + p - (Real.tanh a * p ^ 2 / 4 + p / 2)) Filter.atTop
+      (nhds (1 / (4 * Real.tanh a)))
+@HPTBW.P5.expansion : ∀ {ι : Type u_1} {l : Filter ι} {p : ι → ℝ} {a : ℝ},
+  0 < a →
+    Filter.Tendsto (fun i => |p i|) l Filter.atTop →
+      Filter.Tendsto (fun i => |HPTBW.P5.k a (p i)| - (Real.tanh a * p i ^ 2 / 4 + |p i| / 2 + 1 / (4 * Real.tanh a))) l
+        (nhds 0)
+@HPTBW.P5.quadratic : ∀ {ι : Type u_1} {l : Filter ι} {p : ι → ℝ} {a : ℝ},
+  0 < a →
+    Filter.Tendsto (fun i => |p i|) l Filter.atTop →
+      Filter.Tendsto (fun i => |HPTBW.P5.k a (p i)| / p i ^ 2) l (nhds (Real.tanh a / 4))
+HPTBW.P5.p5 : ∀ (a : ℝ),
+  0 < a →
+    (∀ (p : ℤ),
+        1 < |p| →
+          ∀ (q : ℝ),
+            HPTBW.Paper.Ω a 1 q = HPTBW.Paper.Ω a (-1) (q + ↑p) ∧ HPTBW.Paper.Ω a 1 q ≠ 0 ↔ q = HPTBW.P5.k a ↑p) ∧
+      0 < Real.tanh a / 4 ∧
+        Filter.Tendsto (fun p => |HPTBW.P5.k a ↑p| / ↑p ^ 2) Filter.cofinite (nhds (Real.tanh a / 4)) ∧
+          Filter.Tendsto (fun p => |HPTBW.P5.k a ↑p| - (Real.tanh a * ↑p ^ 2 / 4 + |↑p| / 2 + 1 / (4 * Real.tanh a)))
+            Filter.cofinite (nhds 0)
+'HPTBW.General.loc_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.strict_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.abs_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.corrected_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.loc_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.delta_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.int_abs_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P5.p5' depends on axioms: [propext, Classical.choice, Quot.sound]

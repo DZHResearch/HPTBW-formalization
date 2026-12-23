@@ -1,0 +1,26 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project sources (SHA-256), fresh object directory
+b12a18ee58dad85a1d9f47a26cfa7e78219a132b1701b66ed90d7ad09073d94b  HPTBW/Collision.lean
+012d251830c02bad06d640e40cf41b93388e03a319548c948706fedbf21bce93  HPTBW/GeneralDeep.lean
+fe8060280c1338cf96281a93e32f89c43b32e9bb1120a315fa86b14449e2e088  HPTBW/GeneralDivision.lean
+87ec14d34c39662a41e938c3e8ee0b739cf4a8ef99f22a05a4ffbe9218459309  HPTBW/GeneralFinite.lean
+a21dbaf9c9ee18ec5de7687a63c05225aedc95cd4b49c2c55f50d3df1f52fefb  HPTBW/GeneralFlat.lean
+e6e94c65491c98279476feb5e2bbb0622f7d1cb2dca1482262bedd73d285e2cc  HPTBW/GeneralResonance.lean
+721e32ae38ae738e41440600a25a5fdabcd89368dce4eb0d25b395cbc22ddf9c  HPTBW/GeneralSubstitution.lean
+4c0b2d32b3332ce6920c04e011a70abee8a2770462cb78c4e6fc1e6e4d8ae963  HPTBW/Model.lean
+2bf716361f35209681d4f365cc71c7413883ecb36433ea5cb06851eaaaa1995a  HPTBW/P4Comparison.lean
+8cdf2bf55ecf150abd62800196626609e23c2b379ca7daca53c161b275d1a880  HPTBW/P5.lean
+63a3e98f7c78538493ac4d4b7c6f0dba60f22284b82cbeeaebf023159708a6ee  HPTBW/P5Collision.lean
+4455ed446e2c941107149a4384a38261fcbc45fbf061f81d028935862b0c2b30  HPTBW/P5Expansion.lean
+0db656b0680874e41197754b1a122bb42962dce0f81768bc4e5413b89ca70a28  HPTBW/Resonance.lean
+HPTBW.resonance {α : ℝ} (hα : 0 < α) :
+  ∃ x,
+    0 < x ∧
+      x < 1 / 2 ∧ wave α x + wave α (x + 2) = 2 ∧ 0 < wave α x ∧ wave α x ^ 2 < x ∧ x < 2 - 4 * wave α x + wave α x ^ 2
+'HPTBW.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.resonance_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.wave_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.mode_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.detuning_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Successfully rebuilt 13 project modules.
