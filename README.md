@@ -1,6 +1,8 @@
 # HPT–BW Stokes waves: high-frequency instability and collision wavenumbers
 
-[简体中文](README.zh-CN.md) · [Paper](https://doi.org/10.3390/fluids6040136) · [P1 proof guide](docs/README.md) · [Reproduction](#reproduction)
+[简体中文](README.zh-CN.md) · [Paper](https://doi.org/10.3390/fluids6040136) · [Annotated paper (PDF)](docs/CDT-2021-annotated.pdf) · [P1 proof guide](docs/README.md) · [Reproduction](#reproduction)
+
+In the downloaded PDF, select A1–A3 or P1–P5 on page 1 to jump to the relevant passage. Select a margin ID to return. The project added the IDs and annotations. The article and annotations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **P1 is proved. P3 has a counterexample. P4 has an order-p bound and a sixth-order exception.** The table connects the original statements of Creedon, Deconinck and Trichtchenko (2021) to the Lean 4 results. P2 and P5 record a perturbative result and a prediction. A1–A3 track the authors’ analyticity assumptions.
 

@@ -1,6 +1,8 @@
 # HPT–BW 斯托克斯波的高频失稳与碰撞波数
 
-[English](README.md) · [原论文](https://doi.org/10.3390/fluids6040136) · [P1 证明导读](docs/README.md) · [本地复现](#本地复现)
+[English](README.md) · [原论文](https://doi.org/10.3390/fluids6040136) · [中文全译标注版 PDF](docs/CDT-2021-annotated.zh-CN.pdf) · [P1 证明导读](docs/README.md) · [本地复现](#本地复现)
+
+下载 PDF 后，点击首页的 A1–A3、P1–P5 跳到对应语句，点击页边编号返回索引。中文译本与英文原文逐页对应。编号和标注由项目添加，原文及译注采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
 
 下表对照 Creedon、Deconinck 与 Trichtchenko（2021）的原文和 Lean 4 定理。**P1 已证明，P3 已证伪，P4 已证明一般阶上界，并找到六阶例外。** P2、P5 分别是微扰结果和形式预期，A1–A3 是作者采用的解析性假设。
 
