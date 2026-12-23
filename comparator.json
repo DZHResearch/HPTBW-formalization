@@ -1,9 +1,13 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Physical",
+  "solution_module": "HPTBW.P3Correspondence",
   "theorem_names": [
-    "HPTBW.Physical.any_wavenumber",
-    "HPTBW.Physical.spectral_pair"
+    "HPTBW.CDT.critical_zero",
+    "HPTBW.CDT.counterexample"
   ],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
