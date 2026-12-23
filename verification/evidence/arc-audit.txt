@@ -1,0 +1,665 @@
+def HPTBW.General.rows : HPTBW.General.Inputs → ℕ → HPTBW.General.Pair → Prop :=
+fun u i q =>
+  -u.L i * q.1 + q.2 + HPTBW.General.N u (HPTBW.General.cols u) i = 0 ∧
+    (u.D i + u.L i ^ 2) * q.1 - u.L i * q.2 + HPTBW.General.rhs u i = 0
+def HPTBW.General.force : HPTBW.General.Inputs → ℕ → ℝ :=
+fun u p => HPTBW.General.F u (HPTBW.General.cols u) p
+def HPTBW.Physical.Stokes : ℝ → HPTBW.Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = HPTBW.Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            HPTBW.Physical.Smooth (S.η e) ∧
+              HPTBW.Physical.RealEven (S.η e) ∧
+                HPTBW.Physical.Smooth (S.u e) ∧
+                  HPTBW.Physical.RealEven (S.u e) ∧
+                    2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧ HPTBW.Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Equation8 : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → Prop :=
+fun α c η u =>
+  (∃ p q,
+      HPTBW.Physical.D η p ∧
+        HPTBW.Physical.D u q ∧
+          (∀ (x : HPTBW.Physical.Circle), ↑c * p x - q x - (p x * u x + η x * q x) = 0) ∧
+            ∀ (x : HPTBW.Physical.Circle), ↑c * q x - (HPTBW.Physical.K α p) x - u x * q x = 0) ∧
+    HPTBW.Physical.cf (HPTBW.Physical.flux₁ c η u) 0 = 0 ∧
+      HPTBW.Physical.cf (HPTBW.Physical.flux₂ c u - HPTBW.Physical.K α η) 0 = 0
+def HPTBW.Physical.Domain : HPTBW.Physical.Fn → Prop :=
+fun h => ∃ g, HPTBW.Physical.WeakD (HPTBW.Physical.emb h) g
+def HPTBW.Physical.Tangent : ℝ →
+  ℝ →
+    HPTBW.Physical.Fn →
+      HPTBW.Physical.Fn → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Physical.Fn → HPTBW.Physical.Fn → Prop :=
+fun α c η u μ h r P Q =>
+  ∀ (x : ℝ),
+    have y := ↑x;
+    have H := fun t => η y + t * HPTBW.Physical.liftWave μ h x;
+    have U := fun t => u y + t * HPTBW.Physical.liftWave μ r x;
+    HasDerivAt (fun t => ↑c * H t - U t - H t * U t) (HPTBW.Physical.liftWave μ P x) 0 ∧
+      HasDerivAt
+        (fun t =>
+          ↑c * U t - 2⁻¹ * (U t * U t) -
+            ((HPTBW.Physical.K α η) y + t * HPTBW.Physical.liftWave μ (HPTBW.Physical.shiftedK α μ h) x))
+        (HPTBW.Physical.liftWave μ Q x) 0
+def HPTBW.Physical.Bloch : ℝ → ℝ → HPTBW.Physical.Fn → ↥HPTBW.Physical.L → Prop :=
+fun α μ F R =>
+  ∃ d, HPTBW.Physical.WeakD (HPTBW.Physical.emb F) d ∧ ↑α • (d + (Complex.I * ↑μ) • HPTBW.Physical.emb F) = R
+def HPTBW.Physical.Eigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    HPTBW.Physical.Domain h ∧
+      HPTBW.Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          HPTBW.Physical.Tangent α c η u μ h r P Q ∧
+            HPTBW.Physical.Bloch α μ P (z • HPTBW.Physical.emb h) ∧
+              HPTBW.Physical.Bloch α μ Q (z • HPTBW.Physical.emb r)
+def HPTBW.Physical.MatrixEigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ dη du h r p q,
+    HPTBW.Physical.D η dη ∧
+      HPTBW.Physical.D u du ∧
+        HPTBW.Physical.WeakD (HPTBW.Physical.emb h) p ∧
+          HPTBW.Physical.WeakD (HPTBW.Physical.emb r) q ∧
+            (h ≠ 0 ∨ r ≠ 0) ∧
+              HPTBW.Physical.action α c μ η u dη du h r p q = (z • HPTBW.Physical.emb h, z • HPTBW.Physical.emb r)
+def HPTBW.AllOp.frequency : ℝ → ℝ → ℝ → ℂ → ℂ :=
+fun a x c z => -Complex.I * ↑(a * c) * (↑(x + HPTBW.wave a x) + z)
+def HPTBW.AllOp.localGrowth : ℝ → ℝ → HPTBW.Physical.Family → ℝ → ℝ → ℝ → Set ℝ :=
+fun a x S δ r e =>
+  {u |
+    ∃ y,
+      |y| < δ ∧
+        ∃ z,
+          ‖z‖ < r ∧
+            HPTBW.Paper.Zone (HPTBW.AllOp.zoneMu (-(x + y))) ∧
+              HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) (HPTBW.AllOp.zoneMu (-(x + y)))
+                  (HPTBW.AllOp.frequency a x (S.c e) z) ∧
+                (HPTBW.AllOp.frequency a x (S.c e) z).re = u}
+def HPTBW.AllOp.GrowthLaw : ℝ → ℝ → HPTBW.Physical.Family → ℕ → ℝ → Prop :=
+fun a x S n C =>
+  ∀ᶠ (δ : ℝ) (r : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    (∀ᶠ (e : ℝ) in nhds 0, IsGreatest (HPTBW.AllOp.localGrowth a x S δ r e) (HPTBW.AllOp.maximumGrowth a x S δ r e)) ∧
+      Filter.Tendsto (fun e => HPTBW.AllOp.maximumGrowth a x S δ r e / |e| ^ n) (nhdsWithin 0 {0}ᶜ) (nhds C) ∧
+        (HPTBW.AllOp.maximumGrowth a x S δ r =O[nhdsWithin 0 {0}ᶜ] fun e => |e| ^ n) ∧
+          (0 < C → ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, 0 < HPTBW.AllOp.maximumGrowth a x S δ r e)
+def HPTBW.AllOp.Resonance : ℕ → ℝ → ℝ → Prop :=
+fun p a x =>
+  have μ := HPTBW.AllOp.zoneMu (-x);
+  have lam₀ := HPTBW.Paper.freq a x;
+  HPTBW.Paper.Zone μ ∧
+    lam₀ ≠ 0 ∧
+      HPTBW.AllOp.frequency a x (HPTBW.Paper.c₀ a) 0 = lam₀ ∧
+        ∃ n m,
+          m - n = ↑p ∧
+            lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω a 1 (↑n + μ)) ∧
+              lam₀ = -Complex.I * ↑(HPTBW.Paper.Ω a (-1) (↑m + μ)) ∧
+                HPTBW.Physical.Mode a μ lam₀ n ∧ HPTBW.Physical.Mode a μ lam₀ m
+def HPTBW.AllOp.exceptional : ℕ → Set ℝ :=
+fun p => {a | 0 < a ∧ HPTBW.General.force (HPTBW.General.Leading.physical p a) p = 0}
+def HPTBW.Arc.Pair : ℝ → ℝ → ℝ → ℂ → ℂ → Prop :=
+fun a c t u v =>
+  0 ≤ u.im ∧
+    v.im = -u.im ∧ (0 < u.im ↔ t ∈ Set.Ioo a c) ∧ (u = v ↔ t = a ∨ t = c) ∧ (t ∈ Set.Icc a c → v = (starRingEnd ℂ) u)
+def HPTBW.Arc.fibre : ℝ → ℝ → HPTBW.Physical.Family → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℂ → Prop :=
+fun a x S A D e t z =>
+  have μ := HPTBW.AllOp.zoneMu (-(x + (t + D e)));
+  have lam' := HPTBW.AllOp.frequency a x (S.c e) (z + ↑(A e));
+  HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) μ lam'
+def HPTBW.Arc.matrix : ℝ → ℝ → HPTBW.Physical.Family → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℂ → Prop :=
+fun a x S A D e t z =>
+  have μ := HPTBW.AllOp.zoneMu (-(x + (t + D e)));
+  have lam' := HPTBW.AllOp.frequency a x (S.c e) (z + ↑(A e));
+  HPTBW.Physical.MatrixEigen a (S.c e) (S.η e) (S.u e) μ lam'
+def HPTBW.Arc.Window : ℝ →
+  ℝ →
+    HPTBW.Physical.Family →
+      (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (HPTBW.Island.Plane → ℂ) → (HPTBW.Island.Plane → ℂ) → ℝ → ℝ → ℝ → Prop :=
+fun a x S A D lo hi u v r δ e =>
+  0 < S.c e ∧
+    -δ < lo e ∧
+      lo e ≤ hi e ∧
+        hi e < δ ∧
+          ContinuousOn (fun t => u (e, t)) (Set.Icc (-δ) δ) ∧
+            ContinuousOn (fun t => v (e, t)) (Set.Icc (-δ) δ) ∧
+              ∀ t ∈ Set.Icc (-δ) δ,
+                HPTBW.Paper.Zone (HPTBW.AllOp.zoneMu (-(x + (t + D e)))) ∧
+                  ‖u (e, t)‖ < r ∧
+                    ‖v (e, t)‖ < r ∧
+                      HPTBW.Arc.Pair (lo e) (hi e) t (u (e, t)) (v (e, t)) ∧
+                        ∀ (z : ℂ),
+                          ‖z‖ < r →
+                            (HPTBW.Arc.fibre a x S A D e t z ↔ z = u (e, t) ∨ z = v (e, t)) ∧
+                              (HPTBW.Arc.matrix a x S A D e t z ↔ z = u (e, t) ∨ z = v (e, t))
+def HPTBW.Arc.graph : ℝ → ℝ → ℝ → ℝ → ℝ → (HPTBW.Island.Plane → ℂ) → ℝ → ℂ :=
+fun a x c A e u t => HPTBW.AllOp.frequency a x c (u (e, t) + ↑A)
+def HPTBW.Arc.Loop : ℝ → ℝ → (ℝ → ℂ) → (ℝ → ℂ) → Prop :=
+fun l h U V =>
+  ContinuousOn U (Set.Icc l h) ∧
+    ContinuousOn V (Set.Icc l h) ∧
+      Set.InjOn U (Set.Icc l h) ∧
+        Set.InjOn V (Set.Icc l h) ∧
+          (∀ t ∈ Set.Icc l h, V t = -(starRingEnd ℂ) (U t) ∧ (0 < (U t).re ↔ t ∈ Set.Ioo l h)) ∧
+            ∀ t ∈ Set.Icc l h, ∀ s ∈ Set.Icc l h, U t = V s ↔ t = s ∧ (t = l ∨ t = h)
+def HPTBW.Arc.Simple : (HPTBW.Island.Plane → ℂ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun u lo hi => ∀ᶠ (e : ℝ) in nhds 0, Set.InjOn (fun t => u (e, t)) (Set.Icc (lo e) (hi e))
+def HPTBW.Arc.Isola : ℝ → ℝ → ℕ → ℝ → Prop :=
+fun a x n B =>
+  ∃ A D lo hi u v W,
+    AnalyticAt ℝ A 0 ∧
+      AnalyticAt ℝ D 0 ∧
+        A 0 = 0 ∧
+          D 0 = 0 ∧
+            Filter.Tendsto u (nhds 0) (nhds 0) ∧
+              Filter.Tendsto v (nhds 0) (nhds 0) ∧
+                HPTBW.Arc.Simple u lo hi ∧
+                  0 ≤ W ∧
+                    (0 < W ↔ B ≠ 0) ∧
+                      Filter.Tendsto (fun e => lo e / |e| ^ n) (nhdsWithin 0 {0}ᶜ) (nhds (-W)) ∧
+                        Filter.Tendsto (fun e => hi e / |e| ^ n) (nhdsWithin 0 {0}ᶜ) (nhds W) ∧
+                          (B ≠ 0 → ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, lo e < hi e) ∧
+                            ∀ (S : HPTBW.Physical.Family),
+                              HPTBW.Physical.Stokes a S →
+                                ∀ᶠ (r : ℝ) (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                                  ∀ᶠ (e : ℝ) in nhds 0,
+                                    HPTBW.Arc.Window a x S A D lo hi u v r δ e ∧
+                                      HPTBW.Arc.Loop (lo e) (hi e) (HPTBW.Arc.graph a x (S.c e) (A e) e u)
+                                        (HPTBW.Arc.graph a x (S.c e) (A e) e v)
+def HPTBW.P4.left : ℝ :=
+0.77617355837558051
+def HPTBW.P4.right : ℝ :=
+0.77617355837558052
+HPTBW.P4.critical_sixth : ∃ a ∈ Set.Ioo HPTBW.P4.left HPTBW.P4.right,
+  0 < a ∧
+    HPTBW.P4.loc a ∈ Set.Ioo 1 (3 / 2) ∧
+      HPTBW.wave a (HPTBW.P4.loc a) + HPTBW.wave a (HPTBW.P4.loc a + 4) = 4 ∧
+        HPTBW.P4.b4 a = 0 ∧ 0.48620062 < HPTBW.P4.b6 a ∧ HPTBW.P4.b6 a < 0.48620067
+'HPTBW.P4.critical_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Six.fixed_depth : HPTBW.Six.starA ∈ Set.Ioo HPTBW.P4.left HPTBW.P4.right ∧
+  0 < HPTBW.Six.starA ∧
+    HPTBW.P4.loc HPTBW.Six.starA ∈ Set.Ioo 1 (3 / 2) ∧
+      HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) +
+            HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA + 4) =
+          4 ∧
+        HPTBW.P4.b4 HPTBW.Six.starA = 0 ∧
+          0.48620062 < HPTBW.P4.b6 HPTBW.Six.starA ∧ HPTBW.P4.b6 HPTBW.Six.starA < 0.48620067
+'HPTBW.Six.fixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.jac_ne : ∀ {a : ℝ}, 0 < a → HPTBW.Six.jac a ≠ 0
+'HPTBW.Six.jac_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.second : ∀ {a : ℝ}, 0 < a → HPTBW.Six.c0L2i0 a = 0 ∧ HPTBW.Six.c4L2i4 a = 0
+'HPTBW.Six.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.fourth : ∀ {a : ℝ},
+  0 < a →
+    HPTBW.Six.c0L4i0 a (HPTBW.Six.x4 a) (HPTBW.Six.w4 a) (HPTBW.Six.curvature a) +
+            HPTBW.Six.driftA a (-1) * HPTBW.Six.w4 a +
+          HPTBW.Six.driftB a (-1) * HPTBW.Six.x4 a =
+        0 ∧
+      HPTBW.Six.c4L4i4 a (HPTBW.Six.x4 a) (HPTBW.Six.w4 a) (HPTBW.Six.curvature a) +
+            HPTBW.Six.driftA a (-5) * HPTBW.Six.w4 a +
+          HPTBW.Six.driftB a (-5) * HPTBW.Six.x4 a =
+        0
+'HPTBW.Six.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.sixth : ∀ {a : ℝ},
+  0 < a →
+    HPTBW.Six.c0L6i0 a (HPTBW.Six.x4 a) (HPTBW.Six.w4 a) (HPTBW.Six.curvature a) +
+            HPTBW.Six.driftA a (-1) * HPTBW.Six.w6 a +
+          HPTBW.Six.driftB a (-1) * HPTBW.Six.x6 a =
+        0 ∧
+      HPTBW.Six.c4L6i4 a (HPTBW.Six.x4 a) (HPTBW.Six.w4 a) (HPTBW.Six.curvature a) +
+            HPTBW.Six.driftA a (-5) * HPTBW.Six.w6 a +
+          HPTBW.Six.driftB a (-5) * HPTBW.Six.x6 a =
+        0
+'HPTBW.Six.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.offdiag : ∀ {a : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    HPTBW.P4.loc a ∈ Set.Ioo 1 (3 / 2) →
+      HPTBW.Paper.Germ a Y →
+        ∀ (l : HPTBW.Six.Col a Y (HPTBW.Six.tuned a) (-1)) (z : ℂ),
+          HPTBW.Five.jet 4 (HPTBW.Six.entry l (-5)) z = ↑(HPTBW.P4.b4 a) ∧
+            HPTBW.Five.jet 6 (HPTBW.Six.entry l (-5)) z = ↑(HPTBW.P4.b6 a)
+'HPTBW.Six.offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Six.centered : HPTBW.Six.Both HPTBW.Six.starA (HPTBW.Six.tuned HPTBW.Six.starA)
+'HPTBW.Six.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Six.eigen_of_det : ∀ {a : ℝ} {Y : HPTBW.Five.YType} {c : HPTBW.Six.Center},
+  0 < a →
+    HPTBW.P4.loc a ∈ Set.Ioo 1 (3 / 2) →
+      HPTBW.Paper.Germ a Y →
+        ∀ (l : HPTBW.Six.Col a Y c (-1)) (r : HPTBW.Six.Col a Y c (-5)) (z₀ : ℂ),
+          ∀ᶠ (p : ℝ × ℂ) in nhds (0, z₀),
+            HPTBW.Six.determinant l r (↑p.1, p.2) = 0 →
+              HPTBW.Paper.Eigen a (HPTBW.Paper.stokes a Y) p.1 (HPTBW.Six.mu a c p.1) (HPTBW.Six.lam a Y c (↑p.1, p.2))
+'HPTBW.Six.eigen_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Six.reduction : (∃ Y, HPTBW.Paper.Germ HPTBW.Six.starA Y) ∧
+  (∀ (Y : ℂ → HPTBW.Data.Jet ↥HPTBW.W),
+      HPTBW.Paper.Germ HPTBW.Six.starA Y → HPTBW.Six.Realizes HPTBW.Six.starA Y HPTBW.Six.cStar) ∧
+    HPTBW.Six.Both HPTBW.Six.starA HPTBW.Six.cStar ∧ HPTBW.Six.Detuned HPTBW.Six.starA HPTBW.Six.cStar
+'HPTBW.Six.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.Six.critical_instability : HPTBW.Six.starA ∈ Set.Ioo HPTBW.P4.left HPTBW.P4.right ∧
+  0 < HPTBW.Six.starA ∧
+    HPTBW.P4.loc HPTBW.Six.starA ∈ Set.Ioo 1 (3 / 2) ∧
+      HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) +
+            HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA + 4) =
+          4 ∧
+        HPTBW.P4.b4 HPTBW.Six.starA = 0 ∧
+          0.48620062 < HPTBW.P4.b6 HPTBW.Six.starA ∧
+            HPTBW.P4.b6 HPTBW.Six.starA < 0.48620067 ∧
+              HPTBW.Six.Detuned HPTBW.Six.starA HPTBW.Six.cStar ∧
+                0 < HPTBW.Six.rate HPTBW.Six.starA ∧
+                  (∃ S, HPTBW.Physical.Stokes HPTBW.Six.starA S) ∧
+                    ∃ Λ,
+                      Filter.Tendsto Λ (nhds 0)
+                          (nhds (HPTBW.Paper.freq HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA))) ∧
+                        Filter.Tendsto (fun e => (Λ e).re / |e| ^ 6) (nhdsWithin 0 {0}ᶜ)
+                            (nhds (HPTBW.Six.rate HPTBW.Six.starA)) ∧
+                          ∀ (S : HPTBW.Physical.Family),
+                            HPTBW.Physical.Stokes HPTBW.Six.starA S →
+                              (∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                  HPTBW.Paper.Zone (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) ∧
+                                    0 < (Λ e).re ∧
+                                      HPTBW.Physical.MatrixEigen HPTBW.Six.starA (S.c e) (S.η e) (S.u e)
+                                          (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) (Λ e) ∧
+                                        HPTBW.Physical.Eigen HPTBW.Six.starA (S.c e) (S.η e) (S.u e)
+                                          (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) (Λ e)) ∧
+                                (fun e =>
+                                    Λ e - HPTBW.Six.centerFreq HPTBW.Six.cStar (S.c e) e -
+                                      ↑(|e| ^ 6) * ↑(HPTBW.Six.rate HPTBW.Six.starA)) =o[nhdsWithin 0 {0}ᶜ]
+                                  fun e => ↑(|e| ^ 6)
+'HPTBW.Six.critical_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.Leading.finite_exceptional_depths : ∀ {p : ℕ},
+  4 ≤ p → {a | 0 < a ∧ HPTBW.General.force (HPTBW.General.Leading.physical p a) p = 0}.Finite
+'HPTBW.General.Leading.finite_exceptional_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.highest_jet : ∀ {a : ℝ} {u : HPTBW.General.Inputs},
+  0 < a →
+    (∀ (n : ℕ), 2 ≤ n → u.K n = HPTBW.Five.stat a ↑n) →
+      ∀ {Y : HPTBW.Five.YType},
+        HPTBW.Paper.Germ a Y →
+          ∀ (n : ℕ) (z : ℂ),
+            HPTBW.unpack (HPTBW.Five.jet n (HPTBW.Five.eta Y) z) ↑n = ↑(HPTBW.General.waves u n).1 ∧
+              HPTBW.unpack (HPTBW.Five.jet n (HPTBW.Five.velN Y) z) ↑n = ↑(HPTBW.General.waves u n).2
+'HPTBW.General.highest_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.Column.first : ∀ {a : ℝ} {p : ℕ} {u : HPTBW.General.Inputs} (v : HPTBW.General.Column u a p),
+  (∀ (i : ℕ), 0 < i → i ≠ p → u.D i ≠ 0) →
+    (∀ (n : ℕ), 2 ≤ n → u.K n = HPTBW.Five.stat a ↑n) → (∀ n < p, v.R n p = 0) ∧ v.R p p = ↑(HPTBW.General.force u p)
+'HPTBW.General.Column.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.reduction : ∀ {a x : ℝ} {p : ℕ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      1 < ↑p →
+        HPTBW.wave a x + HPTBW.wave a (x + ↑p) = ↑p →
+          HPTBW.Paper.Germ a Y →
+            ∃ l r,
+              ∀ᶠ (u : HPTBW.AllOp.RealPt) in nhds 0,
+                HPTBW.AllOp.determinant l r (HPTBW.AllOp.embed u) = 0 ↔
+                  HPTBW.Paper.Eigen a (HPTBW.Paper.stokes a Y) u.1 (-(x + u.2.1))
+                    (HPTBW.AllOp.lam a x Y (HPTBW.AllOp.embed u))
+'HPTBW.AllOp.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.physical_reduction : ∀ {a : ℝ} {p : ℕ},
+  0 < a →
+    1 < ↑p →
+      have x := HPTBW.General.loc (↑p) a;
+      (∃ S, HPTBW.Physical.Stokes a S) ∧
+        ∃ Y,
+          HPTBW.Paper.Germ a Y ∧
+            ∃ l r,
+              ∀ (S : HPTBW.Physical.Family),
+                HPTBW.Physical.Stokes a S →
+                  ∀ᶠ (u : HPTBW.AllOp.RealPt) in nhds 0,
+                    have μ := HPTBW.AllOp.zoneMu (-(x + u.2.1));
+                    have z := HPTBW.AllOp.lam a x Y (HPTBW.AllOp.embed u);
+                    HPTBW.Paper.Zone μ ∧
+                      (HPTBW.AllOp.determinant l r (HPTBW.AllOp.embed u) = 0 ↔
+                          HPTBW.Physical.Eigen a (S.c u.1) (S.η u.1) (S.u u.1) μ z) ∧
+                        (HPTBW.AllOp.determinant l r (HPTBW.AllOp.embed u) = 0 ↔
+                          HPTBW.Physical.MatrixEigen a (S.c u.1) (S.η u.1) (S.u u.1) μ z)
+'HPTBW.AllOp.physical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.symmetry : ∀ {p : ℕ} {k l : ℤ} {a x : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      HPTBW.Paper.Germ a Y →
+        ∀ (A : HPTBW.AllOp.Col p a x Y k) (B : HPTBW.AllOp.Col p a x Y l),
+          k = 0 ∨ k = -↑p →
+            l = 0 ∨ l = -↑p →
+              ∀ᶠ (w : HPTBW.AllOp.RealPt) in nhds 0,
+                HPTBW.AllOp.reduced A l (HPTBW.AllOp.embed w) = HPTBW.AllOp.reduced B k (HPTBW.AllOp.embed w)
+'HPTBW.AllOp.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.scalar_iff : ∀ {p : ℕ} {a x : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      HPTBW.Paper.Germ a Y →
+        ∀ (l : HPTBW.AllOp.Col p a x Y 0) (r : HPTBW.AllOp.Col p a x Y (-↑p)),
+          ∀ᶠ (u : HPTBW.AllOp.RealPt) in nhds 0,
+            HPTBW.AllOp.scalar l r (u.2.2, ↑u.1, ↑u.2.1) = 0 ↔ HPTBW.AllOp.determinant l r (HPTBW.AllOp.embed u) = 0
+'HPTBW.AllOp.scalar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.crossing : ∀ {p : ℕ} {a x : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    0 < x →
+      1 < ↑p →
+        HPTBW.wave a x + HPTBW.wave a (x + ↑p) = ↑p →
+          ∀ (l : HPTBW.AllOp.Col p a x Y 0) (r : HPTBW.AllOp.Col p a x Y (-↑p)),
+            HPTBW.Center.Crossing (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) (HPTBW.AllOp.block l (-↑p))
+              (HPTBW.AllOp.slope a x x) (HPTBW.AllOp.slope a x (x + ↑p)) (HPTBW.AllOp.leftV a x)
+              (HPTBW.AllOp.rightV a (x + ↑p))
+'HPTBW.AllOp.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Center.Crossing.recenter : ∀ {A D C : HPTBW.Center.Entry} {a d v w : ℝ},
+  HPTBW.Center.Crossing A D C a d v w →
+    HPTBW.Center.RealGerm A →
+      HPTBW.Center.RealGerm D →
+        HPTBW.Center.RealGerm C →
+          ∃ z y,
+            HPTBW.Center.Joint A D z y ∧
+              HPTBW.Center.Centered (HPTBW.Center.shift z y A) (HPTBW.Center.shift z y D) (HPTBW.Center.shift z y C) a d
+                v w
+'HPTBW.Center.Crossing.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Center.Crossing.normal : ∀ {A D C : HPTBW.Center.Entry} {a d v w : ℝ},
+  HPTBW.Center.Crossing A D C a d v w → ∃ m H R ψ, HPTBW.Morse.Normal (HPTBW.Center.det A D C) (-(a * d)) m H R ψ
+'HPTBW.Center.Crossing.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Discriminant.Reduction.expansion : ∀ {P R B K : HPTBW.Discriminant.Scalar} {m M : HPTBW.Island.Field2}
+  {b : ℝ → ℝ} {v w : ℝ},
+  HPTBW.Discriminant.Reduction P R B K m M b v w →
+    ∃ U V H,
+      AnalyticAt ℝ U HPTBW.Discriminant.O ∧
+        AnalyticAt ℝ V HPTBW.Discriminant.O ∧
+          AnalyticAt ℝ H HPTBW.Discriminant.O ∧
+            U HPTBW.Discriminant.O = 1 ∧
+              V HPTBW.Discriminant.O = 0 ∧
+                H HPTBW.Discriminant.O =
+                    -(HPTBW.Discriminant.dz P HPTBW.Discriminant.O * HPTBW.Discriminant.dz R HPTBW.Discriminant.O) *
+                        (v - w) ^ 2 /
+                      4 ∧
+                  ∀ᶠ (x : HPTBW.Island.Plane) in nhds HPTBW.Discriminant.O, -M x = HPTBW.Peak.disc b U V H x
+'HPTBW.Discriminant.Reduction.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.beta_limit : ∀ {p : ℕ} {a : ℝ} {Y : HPTBW.Five.YType},
+  0 < a →
+    4 ≤ p →
+      HPTBW.Paper.Germ a Y →
+        ∀ (l : HPTBW.AllOp.Col p a (HPTBW.General.loc (↑p) a) Y 0)
+          (r : HPTBW.AllOp.Col p a (HPTBW.General.loc (↑p) a) Y (-↑p)) {z y : ℂ → ℂ},
+          HPTBW.Center.Joint (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) z y →
+            Filter.Tendsto (fun e => HPTBW.AllOp.betaAt l z y e / e ^ p) (nhdsWithin 0 {0}ᶜ)
+              (nhds (HPTBW.General.force (HPTBW.General.Leading.physical p a) p))
+'HPTBW.AllOp.beta_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.six_beta : ∀ {Y : HPTBW.Five.YType} {a d v w : ℝ} {z y : ℂ → ℂ},
+  HPTBW.Paper.Germ HPTBW.Six.starA Y →
+    ∀ (l : HPTBW.AllOp.Col 4 HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) Y 0)
+      (r : HPTBW.AllOp.Col 4 HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) Y (-4)),
+      HPTBW.Center.Crossing (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-4)) (HPTBW.AllOp.block l (-4)) a d v w →
+        HPTBW.Center.Joint (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-4)) z y →
+          Filter.Tendsto (fun e => HPTBW.Center.beta (HPTBW.Center.shift z y (HPTBW.AllOp.block l (-4))) e / e ^ 6)
+            (nhdsWithin 0 {0}ᶜ) (nhds (HPTBW.P4.b6 HPTBW.Six.starA))
+'HPTBW.AllOp.six_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.physical_peak : ∀ {F : HPTBW.Center.Entry} {g : ℝ → ℝ} {a x : ℝ} {Y : HPTBW.Five.YType}
+  {S : HPTBW.Physical.Family},
+  HPTBW.Center.Attains F g →
+    0 < a →
+      HPTBW.Paper.Germ a Y →
+        HPTBW.Physical.Stokes a S →
+          (∀ᶠ (u : HPTBW.AllOp.RealPt) in nhds 0,
+              HPTBW.Paper.Zone (HPTBW.AllOp.zoneMu (-(x + u.2.1))) ∧
+                (F (u.2.2, ↑u.1, ↑u.2.1) = 0 ↔
+                  HPTBW.Physical.Eigen a (S.c u.1) (S.η u.1) (S.u u.1) (HPTBW.AllOp.zoneMu (-(x + u.2.1)))
+                    (HPTBW.AllOp.lam a x Y (HPTBW.AllOp.embed u)))) →
+            ∀ᶠ (δ : ℝ) (r : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              ∀ᶠ (e : ℝ) in nhds 0, IsGreatest (HPTBW.AllOp.localGrowth a x S δ r e) (a * S.c e * g e)
+'HPTBW.AllOp.physical_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.physical_rate : ∀ {a x δ r B K : ℝ} {S : HPTBW.Physical.Family} {p : ℕ} {b G : ℝ → ℝ},
+  Filter.Tendsto (fun e => b e / e ^ p) (nhdsWithin 0 {0}ᶜ) (nhds B) →
+    Filter.Tendsto G (nhds 0) (nhds K) →
+      HPTBW.Physical.Stokes a S →
+        (∀ᶠ (e : ℝ) in nhds 0, IsGreatest (HPTBW.AllOp.localGrowth a x S δ r e) (a * S.c e * (|b e| * G e))) →
+          (∀ᶠ (e : ℝ) in nhds 0,
+              IsGreatest (HPTBW.AllOp.localGrowth a x S δ r e) (HPTBW.AllOp.maximumGrowth a x S δ r e)) ∧
+            Filter.Tendsto (fun e => HPTBW.AllOp.maximumGrowth a x S δ r e / |e| ^ p) (nhdsWithin 0 {0}ᶜ)
+                (nhds (a * HPTBW.Paper.c₀ a * (|B| * K))) ∧
+              HPTBW.AllOp.maximumGrowth a x S δ r =O[nhdsWithin 0 {0}ᶜ] fun e => |e| ^ p
+'HPTBW.AllOp.physical_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.general_order : ∀ {p : ℕ},
+  4 ≤ p →
+    (HPTBW.AllOp.exceptional p).Finite ∧
+      ∀ (a : ℝ),
+        0 < a →
+          (∃ S, HPTBW.Physical.Stokes a S) ∧
+            0 ≤ HPTBW.AllOp.rate p a ∧
+              (0 < HPTBW.AllOp.rate p a ↔ a ∉ HPTBW.AllOp.exceptional p) ∧
+                ∀ (S : HPTBW.Physical.Family),
+                  HPTBW.Physical.Stokes a S →
+                    HPTBW.AllOp.GrowthLaw a (HPTBW.General.loc (↑p) a) S p (HPTBW.AllOp.rate p a)
+'HPTBW.AllOp.general_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.physical_collision : ∀ {p : ℕ} {a : ℝ},
+  1 < ↑p → 0 < a → HPTBW.AllOp.Resonance p a (HPTBW.General.loc (↑p) a)
+'HPTBW.AllOp.physical_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.AllOp.quartic_counterexample : HPTBW.Six.starA ∈ Set.Ioo HPTBW.P4.left HPTBW.P4.right ∧
+  0 < HPTBW.Six.starA ∧
+    HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) +
+          HPTBW.wave HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA + 4) =
+        4 ∧
+      HPTBW.P4.b4 HPTBW.Six.starA = 0 ∧
+        0.48620062 < HPTBW.P4.b6 HPTBW.Six.starA ∧
+          HPTBW.P4.b6 HPTBW.Six.starA < 0.48620067 ∧
+            HPTBW.Six.starA ∈ HPTBW.AllOp.exceptional 4 ∧
+              HPTBW.AllOp.rate 4 HPTBW.Six.starA = 0 ∧
+                0 < HPTBW.AllOp.sixthRate ∧
+                  (∃ S, HPTBW.Physical.Stokes HPTBW.Six.starA S) ∧
+                    ∀ (S : HPTBW.Physical.Family),
+                      HPTBW.Physical.Stokes HPTBW.Six.starA S →
+                        HPTBW.AllOp.GrowthLaw HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) S 6 HPTBW.AllOp.sixthRate
+'HPTBW.AllOp.quartic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.AllOp.no_positive_quartic : ∀ (S : HPTBW.Physical.Family),
+  HPTBW.Physical.Stokes HPTBW.Six.starA S →
+    ¬∃ C, 0 < C ∧ HPTBW.AllOp.GrowthLaw HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) S 4 C
+'HPTBW.AllOp.no_positive_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.axis : ∀ {P R B K : HPTBW.Discriminant.Scalar} {m M : HPTBW.Island.Field2} {b : ℝ → ℝ} {v w : ℝ},
+  HPTBW.Discriminant.Reduction P R B K m M b v w → ∃ L, Nonempty (HPTBW.Arc.Axis b M L)
+'HPTBW.Arc.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.Axis.levels : ∀ {b : ℝ → ℝ} {M : HPTBW.Island.Field2} {L : ℝ} (s : HPTBW.Arc.Axis b M L),
+  AnalyticAt ℝ b 0 →
+    b 0 = 0 → ∀ (σ : ℝ), ∃ u, Filter.Tendsto u (nhds 0) (nhds 0) ∧ ∀ᶠ (e : ℝ) in nhds 0, s.F (e, u e) = σ * |b e|
+'HPTBW.Arc.Axis.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.Axis.edge_limit : ∀ {b : ℝ → ℝ} {M : HPTBW.Island.Field2} {L : ℝ} (s : HPTBW.Arc.Axis b M L) {u : ℝ → ℝ}
+  {σ B : ℝ} {n : ℕ},
+  Filter.Tendsto u (nhds 0) (nhds 0) →
+    (∀ᶠ (e : ℝ) in nhds 0, s.F (e, u e) = σ * |b e|) →
+      Filter.Tendsto (fun e => b e / e ^ n) (nhdsWithin 0 {0}ᶜ) (nhds B) →
+        Filter.Tendsto (fun e => u e / |e| ^ n) (nhdsWithin 0 {0}ᶜ) (nhds (σ * |B| / L))
+'HPTBW.Arc.Axis.edge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.Axis.band : ∀ {b : ℝ → ℝ} {M : HPTBW.Island.Field2} {L : ℝ} (s : HPTBW.Arc.Axis b M L),
+  AnalyticAt ℝ b 0 → b 0 = 0 → Nonempty (HPTBW.Arc.Band b M L)
+'HPTBW.Arc.Axis.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.Division.local_quotient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [CompleteSpace E] {z : HPTBW.Arc.Division.P} {f : HPTBW.Arc.Division.X → E},
+  AnalyticAt ℂ f (0, z) →
+    ∃ g, AnalyticAt ℂ g (0, z) ∧ ∀ᶠ (x : HPTBW.Arc.Division.X) in nhds (0, z), x.1 • g x = f x - f (0, x.2)
+'HPTBW.Arc.Division.local_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.divided : ∀ {f : HPTBW.Morse.X → ℂ},
+  AnalyticAt ℂ f 0 →
+    ∃ G,
+      AnalyticAt ℂ G 0 ∧
+        (∀ᶠ (w : HPTBW.Arc.Four) in nhds 0, w.1 * G w = f (w.1 + w.2.1, w.2.2) - f w.2) ∧
+          ∀ᶠ (x : HPTBW.Morse.X) in nhds 0, G (0, x) = HPTBW.Morse.dz f x
+'HPTBW.Arc.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.unique : ∀ {G : HPTBW.Arc.Four → ℂ},
+  AnalyticAt ℂ G 0 →
+    (fderiv ℂ G 0) (0, 0, 0, 1) ≠ 0 →
+      ∀ᶠ (w : HPTBW.Arc.Four × HPTBW.Arc.Four) in nhds 0,
+        w.1.1 = w.2.1 → w.1.2.1 = w.2.2.1 → w.1.2.2.1 = w.2.2.2.1 → G w.1 = G w.2 → w.1.2.2.2 = w.2.2.2.2
+'HPTBW.Arc.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.direction : ∀ {G : HPTBW.Arc.Four → ℂ} {f : HPTBW.Morse.X → ℂ},
+  AnalyticAt ℂ G 0 →
+    AnalyticAt ℂ f 0 →
+      (∀ᶠ (x : HPTBW.Morse.X) in nhds 0, G (0, x) = HPTBW.Morse.dz f x) →
+        (fderiv ℂ G 0) (0, 0, 0, 1) = HPTBW.Center.dy (HPTBW.Morse.dz f)
+'HPTBW.Arc.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.mixed : ∀ {A D C : HPTBW.Center.Entry} {a d v w : ℝ},
+  HPTBW.Center.Crossing A D C a d v w → 0 < v + w → HPTBW.Center.dy (HPTBW.Morse.dz (HPTBW.Center.det A D C)) ≠ 0
+'HPTBW.Arc.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.branches : ∀ {f : HPTBW.Morse.X → ℂ} {m : HPTBW.Morse.P → ℂ} {H R ψ : HPTBW.Morse.X → ℂ} {k : ℝ} {b : ℝ → ℝ}
+  {L : ℝ},
+  HPTBW.Morse.Normal f k m H R ψ →
+    AnalyticAt ℂ f 0 →
+      HPTBW.Morse.Reflects f →
+        0 < k →
+          ∀ (I : HPTBW.Arc.Band b (HPTBW.Morse.height f m) L),
+            ∀ᶠ (p : HPTBW.Morse.Y) in nhds 0,
+              ContinuousAt (HPTBW.Morse.upper f m ψ) p ∧
+                ContinuousAt (HPTBW.Morse.lower f m ψ) p ∧
+                  HPTBW.Arc.Pair (I.lo p.1) (I.hi p.1) p.2 (HPTBW.Morse.upper f m ψ p) (HPTBW.Morse.lower f m ψ p)
+'HPTBW.Arc.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.simple : ∀ {f : HPTBW.Morse.X → ℂ} {m : HPTBW.Morse.P → ℂ} {H R ψ : HPTBW.Morse.X → ℂ} {k : ℝ} {b : ℝ → ℝ}
+  {L : ℝ},
+  HPTBW.Morse.Normal f k m H R ψ →
+    AnalyticAt ℂ f 0 →
+      HPTBW.Morse.Reflects f →
+        0 < k →
+          ∀ (I : HPTBW.Arc.Band b (HPTBW.Morse.height f m) L),
+            HPTBW.Center.dy (HPTBW.Morse.dz f) ≠ 0 → HPTBW.Arc.Simple (HPTBW.Morse.upper f m ψ) I.lo I.hi
+'HPTBW.Arc.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.chart : ∀ {A D C : HPTBW.Center.Entry} {a d v w : ℝ},
+  HPTBW.Center.Centered A D C a d v w → 0 < v + w → ∃ L, 0 < L ∧ ∃ j, HPTBW.Arc.Simple j.u j.interval.lo j.interval.hi
+'HPTBW.Arc.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.windows : ∀ {a x L : ℝ} {S : HPTBW.Physical.Family} {A D b : ℝ → ℝ} {f : HPTBW.Morse.X → ℂ}
+  (j : HPTBW.Arc.Chart f b L),
+  0 < a →
+    HPTBW.Physical.Stokes a S →
+      HPTBW.Arc.Matches a x S A D f →
+        ∀ᶠ (r : ℝ) (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ᶠ (e : ℝ) in nhds 0, HPTBW.Arc.Window a x S A D j.interval.lo j.interval.hi j.u j.v r δ e
+'HPTBW.Arc.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.Window.loop : ∀ {a x r δ e : ℝ} {S : HPTBW.Physical.Family} {A D lo hi : ℝ → ℝ}
+  {u v : HPTBW.Island.Plane → ℂ},
+  HPTBW.Arc.Window a x S A D lo hi u v r δ e →
+    0 < a →
+      Set.InjOn (fun t => u (e, t)) (Set.Icc (lo e) (hi e)) →
+        HPTBW.Arc.Loop (lo e) (hi e) (HPTBW.Arc.graph a x (S.c e) (A e) e u) (HPTBW.Arc.graph a x (S.c e) (A e) e v)
+'HPTBW.Arc.Window.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.matching : ∀ {p : ℕ} {a x : ℝ} {Y : HPTBW.Five.YType} {l : HPTBW.AllOp.Col p a x Y 0}
+  {r : HPTBW.AllOp.Col p a x Y (-↑p)} {S : HPTBW.Physical.Family} {z y : ℂ → ℂ},
+  0 < a →
+    0 < x →
+      HPTBW.Paper.Germ a Y →
+        HPTBW.Arc.Full l r →
+          HPTBW.Physical.Stokes a S →
+            HPTBW.Center.Joint (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) z y →
+              HPTBW.Arc.Matches a x S (HPTBW.Arc.realPart z) (HPTBW.Arc.realPart y)
+                (HPTBW.Center.shift z y (HPTBW.AllOp.scalar l r))
+'HPTBW.Arc.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.Arc.of_limit : ∀ {p : ℕ} {a x : ℝ} {Y : HPTBW.Five.YType} {l : HPTBW.AllOp.Col p a x Y 0}
+  {r : HPTBW.AllOp.Col p a x Y (-↑p)} {n : ℕ} {B a₀ d v w : ℝ},
+  0 < a →
+    0 < x →
+      HPTBW.Paper.Germ a Y →
+        HPTBW.Arc.Full l r →
+          HPTBW.Center.Crossing (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) (HPTBW.AllOp.block l (-↑p)) a₀ d v
+              w →
+            0 < v + w →
+              (∀ (z y : ℂ → ℂ),
+                  HPTBW.Center.Joint (HPTBW.AllOp.block l 0) (HPTBW.AllOp.block r (-↑p)) z y →
+                    Filter.Tendsto (fun e => HPTBW.AllOp.betaAt l z y e / e ^ n) (nhdsWithin 0 {0}ᶜ) (nhds B)) →
+                HPTBW.Arc.Isola a x n B
+'HPTBW.Arc.of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.slope_sum : ∀ {a x q : ℝ}, 0 < a → 0 < x → 1 < q → 0 < HPTBW.AllOp.leftV a x + HPTBW.AllOp.rightV a (x + q)
+'HPTBW.AllOp.slope_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.AllOp.arcs : ∀ {p : ℕ} {a : ℝ},
+  4 ≤ p → 0 < a → HPTBW.Arc.Isola a (HPTBW.General.loc (↑p) a) p (HPTBW.AllOp.leading p a)
+'HPTBW.AllOp.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.AllOp.six_arcs : HPTBW.Arc.Isola HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) 6 (HPTBW.P4.b6 HPTBW.Six.starA)
+'HPTBW.AllOp.six_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.AllOp.general_isola : ∀ (p : ℕ),
+  4 ≤ p →
+    (HPTBW.AllOp.exceptional p).Finite ∧
+      ∀ a > 0,
+        HPTBW.AllOp.Resonance p a (HPTBW.General.loc (↑p) a) ∧
+          (∃ S, HPTBW.Physical.Stokes a S) ∧
+            (HPTBW.AllOp.leading p a ≠ 0 ↔ a ∉ HPTBW.AllOp.exceptional p) ∧
+              HPTBW.Arc.Isola a (HPTBW.General.loc (↑p) a) p (HPTBW.AllOp.leading p a) ∧
+                0 ≤ HPTBW.AllOp.rate p a ∧
+                  (0 < HPTBW.AllOp.rate p a ↔ a ∉ HPTBW.AllOp.exceptional p) ∧
+                    ∀ (S : HPTBW.Physical.Family),
+                      HPTBW.Physical.Stokes a S →
+                        HPTBW.AllOp.GrowthLaw a (HPTBW.General.loc (↑p) a) S p (HPTBW.AllOp.rate p a)
+'HPTBW.AllOp.general_isola' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.AllOp.sixth_isola : HPTBW.Six.starA ∈ Set.Ioo HPTBW.P4.left HPTBW.P4.right ∧
+  0 < HPTBW.Six.starA ∧
+    HPTBW.AllOp.Resonance 4 HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) ∧
+      HPTBW.Six.starA ∈ HPTBW.AllOp.exceptional 4 ∧
+        HPTBW.AllOp.rate 4 HPTBW.Six.starA = 0 ∧
+          HPTBW.P4.b4 HPTBW.Six.starA = 0 ∧
+            0.48620062 < HPTBW.P4.b6 HPTBW.Six.starA ∧
+              HPTBW.P4.b6 HPTBW.Six.starA < 0.48620067 ∧
+                HPTBW.Arc.Isola HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) 6 (HPTBW.P4.b6 HPTBW.Six.starA) ∧
+                  0 < HPTBW.AllOp.sixthRate ∧
+                    HPTBW.AllOp.sixthRate = HPTBW.Six.rate HPTBW.Six.starA ∧
+                      (∃ S, HPTBW.Physical.Stokes HPTBW.Six.starA S) ∧
+                        (∀ (S : HPTBW.Physical.Family),
+                            HPTBW.Physical.Stokes HPTBW.Six.starA S →
+                              HPTBW.AllOp.GrowthLaw HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) S 6
+                                  HPTBW.AllOp.sixthRate ∧
+                                ¬∃ C,
+                                    0 < C ∧
+                                      HPTBW.AllOp.GrowthLaw HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA) S 4 C) ∧
+                          ∃ Λ,
+                            Filter.Tendsto Λ (nhds 0)
+                                (nhds (HPTBW.Paper.freq HPTBW.Six.starA (HPTBW.P4.loc HPTBW.Six.starA))) ∧
+                              Filter.Tendsto (fun e => (Λ e).re / |e| ^ 6) (nhdsWithin 0 {0}ᶜ)
+                                  (nhds HPTBW.AllOp.sixthRate) ∧
+                                ∀ (S : HPTBW.Physical.Family),
+                                  HPTBW.Physical.Stokes HPTBW.Six.starA S →
+                                    ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                      HPTBW.Paper.Zone (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) ∧
+                                        0 < (Λ e).re ∧
+                                          HPTBW.Physical.MatrixEigen HPTBW.Six.starA (S.c e) (S.η e) (S.u e)
+                                              (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) (Λ e) ∧
+                                            HPTBW.Physical.Eigen HPTBW.Six.starA (S.c e) (S.η e) (S.u e)
+                                              (HPTBW.Six.mu HPTBW.Six.starA HPTBW.Six.cStar e) (Λ e)
+'HPTBW.AllOp.sixth_isola' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.General.eliminate : ∀ (u : HPTBW.General.Inputs) (i : ℕ) (q : HPTBW.General.Pair),
+  HPTBW.General.rows u i q ↔
+    q.2 = u.L i * q.1 - HPTBW.General.N u (HPTBW.General.cols u) i ∧ u.D i * q.1 + HPTBW.General.force u i = 0
+'HPTBW.General.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.internal : ∀ {p : ℕ} {a : ℝ},
+  4 ≤ p →
+    0 < a →
+      ∀ (i : ℕ),
+        0 < i →
+          i < p →
+            ∀ (q : HPTBW.General.Pair),
+              HPTBW.General.rows (HPTBW.General.Leading.physical p a) i q ↔
+                q = HPTBW.General.cols (HPTBW.General.Leading.physical p a) i
+'HPTBW.General.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.last_gap : ∀ {p : ℕ} {a : ℝ}, 4 ≤ p → 0 < a → (HPTBW.General.Leading.physical p a).D p = 0
+'HPTBW.General.last_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.compatibility : ∀ {p : ℕ} {a : ℝ},
+  4 ≤ p → 0 < a → ((∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical p a) p q) ↔ a ∈ HPTBW.AllOp.exceptional p)
+'HPTBW.General.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.perturbation : ∀ {p : ℕ} {a : ℝ},
+  4 ≤ p →
+    0 < a →
+      ∀ {Y : HPTBW.Five.YType},
+        HPTBW.Paper.Germ a Y →
+          ∀ (c : HPTBW.General.Leading.Path) (v : HPTBW.AllOp.Col p a (HPTBW.General.loc (↑p) a) Y 0),
+            (∀ n < p, HPTBW.Five.jet n (c.residual v p) 0 = 0) ∧
+              HPTBW.Five.jet p (c.residual v p) 0 = ↑(HPTBW.AllOp.leading p a) ∧
+                (HPTBW.Five.jet p (c.residual v p) 0 = 0 ↔
+                    ∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical p a) p q) ∧
+                  (0 < HPTBW.AllOp.rate p a ↔ ¬∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical p a) p q)
+'HPTBW.General.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HPTBW.General.operator_test : ∀ {p : ℕ} {a : ℝ},
+  4 ≤ p →
+    0 < a →
+      ∃ Y,
+        ∃ (_ : HPTBW.Paper.Germ a Y),
+          ∃ l r,
+            HPTBW.Arc.Full l r ∧
+              (∀ (i : ℕ),
+                  0 < i →
+                    i < p →
+                      ∀ (q : HPTBW.General.Pair),
+                        HPTBW.General.rows (HPTBW.General.Leading.physical p a) i q ↔
+                          q = HPTBW.General.cols (HPTBW.General.Leading.physical p a) i) ∧
+                ∀ (c : HPTBW.General.Leading.Path),
+                  (∀ n < p, HPTBW.Five.jet n (c.residual l p) 0 = 0) ∧
+                    HPTBW.Five.jet p (c.residual l p) 0 = ↑(HPTBW.AllOp.leading p a) ∧
+                      (HPTBW.Five.jet p (c.residual l p) 0 = 0 ↔
+                          ∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical p a) p q) ∧
+                        (0 < HPTBW.AllOp.rate p a ↔ ¬∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical p a) p q)
+'HPTBW.General.operator_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+HPTBW.General.fourth_compatible : ∃ q, HPTBW.General.rows (HPTBW.General.Leading.physical 4 HPTBW.Six.starA) 4 q
+'HPTBW.General.fourth_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "project_modules": 216,
+  "rebuilt": 10,
+  "cached": 206,
+  "project_constants": 16609,
+  "external_direct_imports": 50,
+  "skipped": 0,
+  "declarations": 58,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "verification/ArcAudit.lean": "ae2131f1c83c119c42a34e199ab6b0eb599a57dc28c27a2875c25794a9aaa9a2",
+    "verification/ArcReplay.lean": "9d70dd92dc1cf120e48d27efd5692877dd21c700b8b6282fc27fec6f15e6fd75",
+    "verification/arc_verify.py": "6b6e3d0b0dcdb62bb4cacc6b0186036aef3e19e64cea44b5d38ba3eaf2125bfd",
+    "verification/run_arcs.py": "26943f243d59d8a498ee2bc97f4d55923797e5afd393bff63a3e71cff41974cf",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lake-manifest.json": "d7f8f9f8f86383c566057571ebb3715befd7b14991300c3220d90366ec4516e3",
+    "lakefile.toml": "afceaad2270daf1b1c94e181bd4955b4c012315a103dad3066d77b1b2030956a",
+    "verification/evidence/arc-audit.txt": "e1c8420b0b13016178b8944d3c0249f3c96ef4e4fab966d3890c290c319b94eb",
+    "verification/evidence/arc-replay.txt": "8976217ecd3c2ebc5eb2d876dc2e4f13669cef4519c0c8b181393c9bda2c7f76",
+    "verification/evidence/arc-build.txt": "e84e2ca8b7a388a2576cc5f55e1077ed44ef4ab9d3a8bd88bf347f02595c5c65"
+  }
+}
