@@ -6,7 +6,7 @@ The project assigns the identifiers. Quotations preserve the original spelling.
 
 ## [P1 · Quadratic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/main/docs/P1.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10">p. 10, after (49)</a>
+[**§4.3, p. 10, after (49) and before Figure 3**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)
 
 > “We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).”
 
@@ -15,7 +15,7 @@ Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/6
 
 ## [P2 · Shape of the local isola](https://github.com/DZHResearch/HPTBW-formalization/blob/p2/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10">p. 10, below Fig. 3</a>
+[**§4.3, p. 10, first paragraph after Figure 3, referring to (46) and Figure 4**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)
 
 > “For μ₂ ∈ (M<sub>2,−</sub>, M<sub>2,+</sub>), a quick calculation shows that (46) parameterizes an ellipse asymptotic to the numerically observed p = 2 high-frequency isola (Figure 4).”
 
@@ -24,7 +24,7 @@ Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/6
 
 ## [P3 · Quintic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/p3/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">p. 12, after (53)</a>
+[**§5, p. 12, discussion of Figure 6 after (53)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
 
 > “We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).”
 
@@ -33,25 +33,25 @@ Lean 4 · [Counterexample](https://github.com/DZHResearch/HPTBW-formalization/bl
 
 ## [P4 · Higher orders](https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18">p. 18, §6, ¶2</a>
+[**§6, p. 18, paragraph beginning “We restrict”**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=18)
 
-> “We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.”
+> “We restrict to p = 2 and p = 3 in this work, but our method can provide asymptotic expressions for p > 3 isolas. We conjecture that this method yields the first real-component correction of the isola at O(ε<sup>p</sup>), similar to the cases p = 2 and p = 3.”
 
 For fixed p ≥ 4, order p holds outside finitely many depths. One p = 4 case has order six.<br>
 Lean 4 · [General](https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L44) · [Sixth](https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L58)
 
 ## [P5 · Collision wavenumber](https://github.com/DZHResearch/HPTBW-formalization/blob/p5/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21">p. 21, Lemma A3, item 2</a>
+[**Appendix B, p. 21, second consequence of Lemma A3**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21)
 
-> “Formal arguments suggest quadratic growth in this limit.”
+> “In fact, the sequence {k(p; α)} must grow at least linearly as |p| → ∞. Formal arguments suggest quadratic growth in this limit.”
 
 At fixed positive depth the magnitude grows quadratically with the mode gap.<br>
 Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/HPTBW/P5.lean#L50)
 
 ## [A1 · Normalized eigenpairs](https://github.com/DZHResearch/HPTBW-formalization/blob/a1/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">p. 7, before (26)</a>
+[**§4.1, p. 7, immediately before (26)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)
 
 > “As &#124;ε&#124; increases, we assume the spectral data vary analytically [24] with ε:”
 
@@ -60,7 +60,7 @@ Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/7
 
 ## [A2 · Floquet exponent](https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">p. 7, before (30)</a>
+[**§4.1, p. 7, immediately before (30)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)
 
 > “To account for this dependence, we formally assume that the Floquet exponent depends analytically on ε as well:”
 
@@ -69,9 +69,9 @@ Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/d
 
 ## [A3 · Branches for p = 3](https://github.com/DZHResearch/HPTBW-formalization/blob/a3/README.md)
 
-<a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">p. 12, §5, ¶1</a>
+[**§5, p. 12, opening paragraph, referring to (25)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
 
-> “We assume these data and the Floquet exponent vary analytically with ε.”
+> “Then, the spectral data (25) give rise to the p = 3 high-frequency instability. We assume these data and the Floquet exponent vary analytically with ε.”
 
 Both eigenpairs extend analytically along the constructed family of paths at every positive depth.<br>
 Lean 4 · [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/HPTBW/A3.lean#L105)
