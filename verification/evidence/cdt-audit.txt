@@ -1,0 +1,46 @@
+'HPTBW.CDT.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.critical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.CDT.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem HPTBW.CDT.counterexample : HPTBW.Five.starA ∈ Set.Ioo HPTBW.P3.left HPTBW.P3.right ∧
+  HPTBW.P3.Third HPTBW.Five.starA (HPTBW.P3.loc HPTBW.Five.starA) ∧
+    (∀ (S : ℝ), A29 HPTBW.Five.starA S ↔ S = 0) ∧
+      0 < HPTBW.Five.rate HPTBW.Five.starA ∧
+        (∃ S, HPTBW.Physical.Stokes HPTBW.Five.starA S) ∧
+          ∃ Λ,
+            Filter.Tendsto Λ (nhds 0) (nhds (HPTBW.Paper.freq HPTBW.Five.starA (HPTBW.P3.loc HPTBW.Five.starA))) ∧
+              Filter.Tendsto (fun e => (Λ e).re / |e| ^ 5) (nhdsWithin 0 {0}ᶜ)
+                  (nhds (HPTBW.Five.rate HPTBW.Five.starA)) ∧
+                ∀ (S : HPTBW.Physical.Family),
+                  HPTBW.Physical.Stokes HPTBW.Five.starA S →
+                    ∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                      HPTBW.Paper.Zone (HPTBW.Five.mu HPTBW.Five.starA HPTBW.Five.cStar e) ∧
+                        0 < (Λ e).re ∧
+                          HPTBW.Physical.Eigen HPTBW.Five.starA (S.c e) (S.η e) (S.u e)
+                            (HPTBW.Five.mu HPTBW.Five.starA HPTBW.Five.cStar e) (Λ e) :=
+And.casesOn HPTBW.Five.critical_instability fun h right =>
+  And.casesOn right fun left right =>
+    And.casesOn right fun ht right =>
+      And.casesOn right fun left right =>
+        And.casesOn right fun left right =>
+          And.casesOn right fun left right =>
+            And.casesOn right fun left right =>
+              And.casesOn right fun hr right =>
+                And.casesOn right fun hex right =>
+                  Exists.casesOn right fun Λ h_1 =>
+                    And.casesOn h_1 fun hl right =>
+                      And.casesOn right fun hq hS =>
+                        ⟨h,
+                          ⟨ht,
+                            ⟨critical_zero.right.right.right.right,
+                              ⟨hr,
+                                ⟨hex,
+                                  Exists.intro Λ
+                                    ⟨hl,
+                                      ⟨hq, fun S hst =>
+                                        Filter.mp_mem (hS S hst).left
+                                          (Filter.univ_mem'
+                                            (id fun e he => ⟨he.left, ⟨he.right.left, he.right.right.right⟩⟩))⟩⟩⟩⟩⟩⟩⟩
