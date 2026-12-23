@@ -1,8 +1,14 @@
 # A3 · Analytic spectral branches for mode gap three
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">p. 12, §5, ¶1</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**Do both eigenpairs extend analytically even when the cubic coupling vanishes?**
+## Original passage
+
+> “Then, the spectral data (25) give rise to the p = 3 high-frequency instability. We assume these data and the Floquet exponent vary analytically with ε.”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**§5, p. 12, opening paragraph, referring to (25)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
+
+## Our result
 
 At every positive depth, both normalized eigenpairs extend analytically through zero amplitude along the constructed family of p = 3 Floquet paths.
 

@@ -1,8 +1,14 @@
 # A3 · 三阶碰撞附近的解析谱支
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">第 12 页，第 5 节首段</a>
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
 
-**三阶耦合消失时，两支特征对还能否解析延拓？**
+## 论文原文
+
+> “Then, the spectral data (25) give rise to the p = 3 high-frequency instability. We assume these data and the Floquet exponent vary analytically with ε.”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**第 5 节，第 12 页，首段，涉及式 (25)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
+
+## 我们的结论
 
 对每个正水深，沿构造的 p = 3 Floquet 路径族，两支归一化特征对均可在零振幅处解析延拓。
 
