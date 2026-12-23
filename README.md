@@ -1,8 +1,14 @@
 # A1 · When are eigenpairs analytic in amplitude?
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7">p. 7, before (26)</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**Can the eigenvalue and normalized eigenfunction vary analytically together?**
+## Original passage
+
+> “As &#124;ε&#124; increases, we assume the spectral data vary analytically [24] with ε:”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**§4.1, p. 7, immediately before (26)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=7)
+
+## Our result
 
 For p = 2, normalized eigenpairs can be chosen analytically at the fixed collision exponent or along interior analytic paths. Analyticity can fail at an endpoint crossing.
 
