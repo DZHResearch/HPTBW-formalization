@@ -2,7 +2,7 @@
 
 [English](../README.md) · [中文首页](../README.zh-CN.md) · [Build and audit records](evidence/README.md)
 
-Run the [build commands](../README.md#reproduction) first. All paths below are relative to the repository root. The audit requires Python 3 with its standard library.
+Run the [build commands](https://github.com/DZHResearch/HPTBW-formalization/blob/d3d1a7a8d0475ba1ab8ce215e9f13eafabfbadea/README.md#reproduction) first. All paths below are relative to the repository root. The audit requires Python 3 with its standard library.
 
 ```sh
 lake env python verification/check_axioms.py

@@ -15,7 +15,7 @@ The project contains 72 modules under [HPTBW](../../HPTBW/) and two root modules
 | Source and packaging | The two build directories agreed byte for byte on the Lean sources, verification scripts, toolchain, Lake file and manifest. The source scan checked for proof placeholders, additional axioms and native shortcuts. [Checksums](../../SHA256SUMS) cover every other distributed file. |
 | Algebra | [Twelve symbolic checks](sympy.txt) from the earlier distribution. No Lean proof depends on Python output. |
 
-The Windows builds reused the pinned dependencies through Lake's `--packages` option. Machine-specific paths and compiled objects are excluded. The [reproduction commands](../../README.md#reproduction) use the manifest. Downloading the dependencies on a separate machine was not tested.
+The Windows builds reused the pinned dependencies through Lake's `--packages` option. Machine-specific paths and compiled objects are excluded. The [reproduction commands](https://github.com/DZHResearch/HPTBW-formalization/blob/d3d1a7a8d0475ba1ab8ce215e9f13eafabfbadea/README.md#reproduction) use the manifest. Downloading the dependencies on a separate machine was not tested.
 
 ## Scope
 
