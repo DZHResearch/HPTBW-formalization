@@ -1,5 +1,7 @@
 # HPT–BW 研究交接
 
+p = 3 的临界系数从 [HPTBW/P3.lean](../HPTBW/P3.lean) 进入，参见[推导](../docs/P3.md)和[证书与后续接口](checkpoints/06-third.md)。显式系数与算子 Taylor 系数的对应仍为纸笔论证，继续时先读最后一节。
+
 P2 独立入口为 [HPTBW/P2.lean](../HPTBW/P2.lean)，见[定理与证明](../docs/P2.md)及[核验记录](checkpoints/05-isola.md)。P1 仍从 Physical.lean 和 HPTBW/Main.lean 单独导入。下文为 P1 的历史交接。
 
 > 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../README.zh-CN.md)。

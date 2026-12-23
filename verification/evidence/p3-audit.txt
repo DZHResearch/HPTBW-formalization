@@ -1,0 +1,42 @@
+def HPTBW.P3.left : ℝ :=
+1.1862011336998
+def HPTBW.P3.right : ℝ :=
+1.1862011337000
+def HPTBW.P3.b3 : ℝ → ℝ :=
+fun a => b3Core a (loc a) (Real.tanh a) (Real.tanh (a * loc a)) (loc a + HPTBW.wave a (loc a))
+def HPTBW.P3.b5 : ℝ → ℝ :=
+fun a => b5Core a (loc a) (Real.tanh a) (Real.tanh (a * loc a)) (loc a + HPTBW.wave a (loc a))
+def HPTBW.P3.Third : ℝ → ℝ → Prop :=
+fun a x =>
+  HPTBW.Paper.Zone (1 - x) ∧
+    HPTBW.Paper.freq a x ≠ 0 ∧
+      HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a 1 (↑(-4) + (1 - x))) ∧
+        HPTBW.Paper.freq a x = -Complex.I * ↑(HPTBW.Paper.Ω a (-1) (↑(-1) + (1 - x)))
+@radicand : ∀ {a : ℝ},
+  0 < a →
+    ∀ (b : ℝ),
+      (HPTBW.Paper.scale a * b) ^ 2 / -product a =
+        normalized a b ^ 2 / (4 * HPTBW.Paper.ω a (-loc a) * HPTBW.Paper.ω a (-(loc a + 3)))
+'HPTBW.P3.radicand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.normalized_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+critical_collision : ∃ a ∈ Set.Ioo left right, Third a (loc a) ∧ b3 a = 0 ∧ b5 a ≠ 0
+critical_fifth : ∃ a ∈ Set.Ioo left right,
+  0 < a ∧
+    loc a ∈ Set.Ioo 0 1 ∧
+      HPTBW.wave a (loc a) + HPTBW.wave a (loc a + 3) = 3 ∧ b3 a = 0 ∧ 534433e-7 < b5 a ∧ b5 a < 534442e-7
+'HPTBW.P3.critical_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+critical_split : ∃ a ∈ Set.Ioo left right,
+  b3 a = 0 ∧
+    0 < amplitude a (b5 a) ∧
+      ∀ (f : ℂ × ℂ → ℂ),
+        AnalyticAt ℂ f (0, Complex.I * ↑(amplitude a (b5 a))) →
+          (∀ (z : ℂ), f (0, z) = ↑(product a) * z ^ 2 - ↑(b5 a) ^ 2) →
+            ∃ r,
+              ContinuousAt r 0 ∧
+                r 0 = Complex.I * ↑(amplitude a (b5 a)) ∧ ∀ᶠ (e : ℂ) in nhds 0, f (e, r e) = 0 ∧ 0 < (r e).im
+'HPTBW.P3.resonance3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.loc_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.cubic_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.quintic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.critical_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.P3.critical_split' depends on axioms: [propext, Classical.choice, Quot.sound]

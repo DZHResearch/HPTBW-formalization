@@ -1,0 +1,9 @@
+Project modules: 15, constants: 5631, external direct imports: 17
+#[HPTBW.P3, HPTBW.P3Low, HPTBW.P3High, HPTBW.P3Certificate, HPTBW.P3Split, HPTBW.P3Scale, HPTBW.P3Formula, HPTBW.P3Location, HPTBW.Implicit, HPTBW.P3Modes, HPTBW.P3Exp, HPTBW.Collision, HPTBW.P3Bounds, HPTBW.Model, HPTBW.Resonance]
+Unsafe or partial constants skipped by Lean.Replay: 0
+Checked HPTBW.P3.critical_fifth
+Checked HPTBW.P3.critical_collision
+Checked HPTBW.P3.critical_split
+Checked HPTBW.P3.radicand
+Checked HPTBW.P3.quintic_bound
+Project kernel replay successful
