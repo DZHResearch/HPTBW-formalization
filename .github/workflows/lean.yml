@@ -51,9 +51,16 @@ jobs:
       - name: Audit the permitted axioms
         run: lake env python3 verification/check_axioms.py
 
-      - name: Compare the two periodic theorems with v0.2.0
+      - name: Replay the P2 proof in the Lean kernel
         run: |
           set -euo pipefail
-          git show f46a7deb9791dc8356cdfa702db4cd327e941a0d:Physical.lean > Challenge.lean
+          lake env lean -j2 -s65536 --run verification/P2Replay.lean | tee kernel-replay.log
+          grep -Fx 'Unsafe or partial constants skipped by Lean.Replay: 0' kernel-replay.log
+          grep -Fx 'Project kernel replay successful' kernel-replay.log
+
+      - name: Compare the P2 theorem statements with Comparator
+        run: |
+          set -euo pipefail
+          git show 6756b8ad2c0e39d466d60f09c27aed47d925ccb3:HPTBW/P2.lean > Challenge.lean
           printf '\n[[lean_lib]]\nname = "Challenge"\n' >> lakefile.toml
           lake comparator --config=comparator.json
