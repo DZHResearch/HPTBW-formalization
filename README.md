@@ -1,8 +1,14 @@
 # P3 · Quintic instability at the critical depth
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">p. 12, after (53)</a>
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
 
-**Does instability disappear when the cubic coupling vanishes at p = 3?**
+## Original passage
+
+> “We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**§5, p. 12, discussion of Figure 6 after (53)**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
+
+## Our result
 
 At the depth where the cubic coupling vanishes for p = 3, growth persists at fifth order. This gives a counterexample to the stability conjecture in Section 5.
 

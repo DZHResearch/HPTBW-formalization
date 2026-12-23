@@ -1,8 +1,14 @@
 # P3 · 临界水深下的五阶失稳
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · <a href="https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12">第 12 页，式 (53) 后</a>
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
 
-**当 p = 3 的三阶耦合消失时，失稳是否也随之消失？**
+## 论文原文
+
+> “We conjecture that HPT–BW Stokes waves with α = 1.1862... do not have a p = 3 instability, even beyond O(ε³).”
+
+[Creedon, Deconinck & Trichtchenko (2021)](https://doi.org/10.3390/fluids6040136) · [**第 5 节，第 12 页，式 (53) 后讨论图 6 的段落**](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12)
+
+## 我们的结论
 
 在 p = 3 的三阶耦合恰好消失的水深，仍有五阶增长。这给出了原论文第 5 节无失稳猜想的反例。
 
