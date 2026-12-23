@@ -1,0 +1,477 @@
+def HPTBW.Five.starA : ℝ :=
+P3.critical_fifth.choose
+def HPTBW.P3.left : ℝ :=
+1.1862011336998
+def HPTBW.P3.right : ℝ :=
+1.1862011337000
+def HPTBW.P3.Third : ℝ → ℝ → Prop :=
+fun a x =>
+  Paper.Zone (1 - x) ∧
+    Paper.freq a x ≠ 0 ∧
+      Paper.freq a x = -Complex.I * ↑(Paper.Ω a 1 (↑(-4) + (1 - x))) ∧
+        Paper.freq a x = -Complex.I * ↑(Paper.Ω a (-1) (↑(-1) + (1 - x)))
+def HPTBW.P3.product : ℝ → ℝ :=
+fun a =>
+  have x := P3.loc a;
+  have s := x + wave a x;
+  P3.slope x s * P3.slope (x + 3) s
+def HPTBW.P3.amplitude : ℝ → ℝ → ℝ :=
+fun a b => b / √(-P3.product a)
+def HPTBW.Five.center : ℝ → ℝ → ℝ → Center :=
+fun a D F => { d := Raw.v425 a, D := D, f := Raw.v420 a, F := F }
+def HPTBW.Five.tuned : ℝ → Center :=
+fun a => center a (solveX a (left4 a) (right4 a)) (solveW a (left4 a) (right4 a))
+def HPTBW.Five.cStar : Center :=
+tuned starA
+def HPTBW.Five.dx : Center → ℝ → ℝ :=
+fun c e => c.d * e ^ 2 + c.D * e ^ 4
+def HPTBW.Five.dw : Center → ℝ → ℝ :=
+fun c e => c.f * e ^ 2 + c.F * e ^ 4
+def HPTBW.Five.mu : ℝ → Center → ℝ → ℝ :=
+fun a c e => 1 - P3.loc a - dx c e
+def HPTBW.Five.centerFreq : Center → ℝ → ℝ → ℂ :=
+fun c speed e => -Complex.I * ↑(starA * speed * (s0 starA + dw c e))
+def HPTBW.Five.rate : ℝ → ℝ :=
+fun a => Paper.scale a * P3.amplitude a (P3.b5 a)
+def HPTBW.Five.Both : ℝ → Center → Prop :=
+fun a c => ∀ (Y : YType), Paper.Germ a Y → ∀ (l : Col a Y c (-1)) (r : Col a Y c (-4)), Match5 l ∧ Match5 r
+def HPTBW.Five.Match5 : {a : ℝ} → {Y : YType} → {c : Center} → {k : ℤ} → Col a Y c k → Prop :=
+fun {a} {Y} {c} {k} v =>
+  ∀ (z : ℂ) (j : ℤ),
+    j = -1 ∨ j = -4 →
+      ∀ n ≤ 5, jet n (entry v j) z = if n = 5 then if j = k then ↑(driftA a j) * z else ↑(P3.b5 a) else 0
+def HPTBW.Five.Detuned : ℝ → Center → Prop :=
+fun a c =>
+  ∀ (Y : YType),
+    Paper.Germ a Y →
+      ∀ (l : Col a Y c (-1)) (r : Col a Y c (-4)),
+        ((fun e => entry l (-1) (↑e, 0)) =O[nhds 0] fun e => |e| ^ 6) ∧
+          ((fun e => entry r (-4) (↑e, 0)) =O[nhds 0] fun e => |e| ^ 6) ∧
+            ((fun e => entry l (-4) (↑e, 0) - ↑e ^ 5 * ↑(P3.b5 a)) =O[nhds 0] fun e => |e| ^ 6) ∧
+              (fun e => entry r (-1) (↑e, 0) - ↑e ^ 5 * ↑(P3.b5 a)) =O[nhds 0] fun e => |e| ^ 6
+structure HPTBW.Five.Col (a : ℝ) (Y : YType) (c : Center) (k : ℤ) : Type
+number of parameters: 4
+fields:
+  HPTBW.Five.Col.h : Two → ↥W
+  HPTBW.Five.Col.r : Two → ↥W
+  HPTBW.Five.Col.R : Two → ↥W
+  HPTBW.Five.Col.ah : ∀ (z : ℂ), AnalyticAt ℂ self.h (0, z)
+  HPTBW.Five.Col.ar : ∀ (z : ℂ), AnalyticAt ℂ self.r (0, z)
+  HPTBW.Five.Col.aR : ∀ (z : ℂ), AnalyticAt ℂ self.R (0, z)
+  HPTBW.Five.Col.eqn : ∀ (z₀ : ℂ),
+      ∀ᶠ (p : ℝ × ℂ) in nhds (0, z₀),
+        ∀ (j : ℤ),
+          let u := (↑p.1, p.2);
+          let q := q0 a j + dx c p.1;
+          let b := 1 - freqN a c u / ↑q;
+          unpack (self.r u) j + unpack ((wc (eta Y u)) (self.r u)) j =
+              b * unpack (self.h u) j - unpack ((wc (velN Y u)) (self.h u)) j ∧
+            unpack (self.R u) j =
+                tau Y u * ↑(scaledK a q) * unpack (self.h u) j - b * unpack (self.r u) j +
+                  unpack ((wc (velN Y u)) (self.r u)) j ∧
+              if j = -1 ∨ j = -4 then unpack (self.h u) j = if j = k then 1 else 0 else unpack (self.R u) j = 0
+constructor:
+  HPTBW.Five.Col.mk {a : ℝ} {Y : YType} {c : Center} {k : ℤ} (h r R : Two → ↥W) (ah : ∀ (z : ℂ), AnalyticAt ℂ h (0, z))
+    (ar : ∀ (z : ℂ), AnalyticAt ℂ r (0, z)) (aR : ∀ (z : ℂ), AnalyticAt ℂ R (0, z))
+    (eqn :
+      ∀ (z₀ : ℂ),
+        ∀ᶠ (p : ℝ × ℂ) in nhds (0, z₀),
+          ∀ (j : ℤ),
+            let u := (↑p.1, p.2);
+            let q := q0 a j + dx c p.1;
+            let b := 1 - freqN a c u / ↑q;
+            unpack (r u) j + unpack ((wc (eta Y u)) (r u)) j = b * unpack (h u) j - unpack ((wc (velN Y u)) (h u)) j ∧
+              unpack (R u) j =
+                  tau Y u * ↑(scaledK a q) * unpack (h u) j - b * unpack (r u) j + unpack ((wc (velN Y u)) (r u)) j ∧
+                if j = -1 ∨ j = -4 then unpack (h u) j = if j = k then 1 else 0 else unpack (R u) j = 0) :
+    Col a Y c k
+def HPTBW.Five.determinant : {a : ℝ} → {Y : YType} → {c : Center} → Col a Y c (-1) → Col a Y c (-4) → Two → ℂ :=
+fun {a} {Y} {c} l r p => entry l (-1) p * entry r (-4) p - entry l (-4) p * entry r (-1) p
+def HPTBW.Five.Realizes : ℝ → YType → Center → Prop :=
+fun a Y c =>
+  ∃ l r,
+    ∀ (z₀ : ℂ),
+      ∀ᶠ (p : ℝ × ℂ) in nhds (0, z₀),
+        determinant l r (↑p.1, p.2) = 0 → Paper.Eigen a (Paper.stokes a Y) p.1 (mu a c p.1) (lam a Y c (↑p.1, p.2))
+def HPTBW.Physical.Stokes : ℝ → Physical.Family → Prop :=
+fun α S =>
+  S.c 0 = Paper.c₀ α ∧
+    ContinuousAt S.c 0 ∧
+      Filter.Tendsto S.η (nhds 0) (nhds 0) ∧
+        Filter.Tendsto S.u (nhds 0) (nhds 0) ∧
+          ∀ᶠ (e : ℝ) in nhds 0,
+            Physical.Smooth (S.η e) ∧
+              Physical.RealEven (S.η e) ∧
+                Physical.Smooth (S.u e) ∧
+                  Physical.RealEven (S.u e) ∧
+                    2 * Physical.cf (S.η e) 1 = ↑e ∧ Physical.Equation8 α (S.c e) (S.η e) (S.u e)
+def HPTBW.Physical.Equation8 : ℝ → ℝ → Physical.Fn → Physical.Fn → Prop :=
+fun α c η u =>
+  (∃ p q,
+      Physical.D η p ∧
+        Physical.D u q ∧
+          (∀ (x : Physical.Circle), ↑c * p x - q x - (p x * u x + η x * q x) = 0) ∧
+            ∀ (x : Physical.Circle), ↑c * q x - (Physical.K α p) x - u x * q x = 0) ∧
+    Physical.cf (Physical.flux₁ c η u) 0 = 0 ∧ Physical.cf (Physical.flux₂ c u - Physical.K α η) 0 = 0
+def HPTBW.Physical.action : ℝ →
+  ℝ →
+    ℝ →
+      Physical.Fn →
+        Physical.Fn →
+          Physical.Fn →
+            Physical.Fn → Physical.Fn → Physical.Fn → ↥Physical.L → ↥Physical.L → ↥Physical.L × ↥Physical.L :=
+fun α c μ η u dη du h r p q =>
+  (↑α •
+      (↑c • p - q - (Physical.emb (du * h) + Physical.timesL u p) - (Physical.emb (dη * r) + Physical.timesL η q) +
+        (Complex.I * ↑μ) • Physical.emb (Physical.var₁ c η u h r)),
+    ↑α •
+        (↑c • q - (Physical.emb (du * r) + Physical.timesL u q) +
+          (Complex.I * ↑μ) • Physical.emb (Physical.var₂ c u r)) -
+      Complex.I • Physical.disp α μ (Physical.emb h))
+def HPTBW.Physical.MatrixEigen : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ dη du h r p q,
+    Physical.D η dη ∧
+      Physical.D u du ∧
+        Physical.WeakD (Physical.emb h) p ∧
+          Physical.WeakD (Physical.emb r) q ∧
+            (h ≠ 0 ∨ r ≠ 0) ∧ Physical.action α c μ η u dη du h r p q = (z • Physical.emb h, z • Physical.emb r)
+def HPTBW.Physical.Eigen : ℝ → ℝ → Physical.Fn → Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    Physical.Domain h ∧
+      Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          Physical.Tangent α c η u μ h r P Q ∧
+            Physical.Bloch α μ P (z • Physical.emb h) ∧ Physical.Bloch α μ Q (z • Physical.emb r)
+def HPTBW.Physical.Domain : Physical.Fn → Prop :=
+fun h => ∃ g, Physical.WeakD (Physical.emb h) g
+def HPTBW.Physical.Tangent : ℝ →
+  ℝ → Physical.Fn → Physical.Fn → ℝ → Physical.Fn → Physical.Fn → Physical.Fn → Physical.Fn → Prop :=
+fun α c η u μ h r P Q =>
+  ∀ (x : ℝ),
+    have y := ↑x;
+    have H := fun t => η y + t * Physical.liftWave μ h x;
+    have U := fun t => u y + t * Physical.liftWave μ r x;
+    HasDerivAt (fun t => ↑c * H t - U t - H t * U t) (Physical.liftWave μ P x) 0 ∧
+      HasDerivAt
+        (fun t =>
+          ↑c * U t - 2⁻¹ * (U t * U t) - ((Physical.K α η) y + t * Physical.liftWave μ (Physical.shiftedK α μ h) x))
+        (Physical.liftWave μ Q x) 0
+def HPTBW.Physical.Bloch : ℝ → ℝ → Physical.Fn → ↥Physical.L → Prop :=
+fun α μ F R => ∃ d, Physical.WeakD (Physical.emb F) d ∧ ↑α • (d + (Complex.I * ↑μ) • Physical.emb F) = R
+@offdiag : ∀ {a : ℝ} {Y : YType},
+  0 < a →
+    1 / 2 < P3.loc a →
+      Paper.Germ a Y →
+        ∀ (l : Col a Y (tuned a) (-1)) (z : ℂ),
+          jet 3 (entry l (-4)) z = ↑(P3.b3 a) ∧ jet 5 (entry l (-4)) z = ↑(P3.b5 a)
+@second : ∀ {a : ℝ}, 0 < a → c0L2i0 a = 0 ∧ c3L2i3 a = 0
+@fourth : ∀ {a : ℝ},
+  0 < a →
+    left4 a + driftA a (-1) * (tuned a).F + driftB a (-1) * (tuned a).D = 0 ∧
+      right4 a + driftA a (-4) * (tuned a).F + driftB a (-4) * (tuned a).D = 0
+reduction : (∃ Y, Paper.Germ starA Y) ∧
+  (∀ (Y : ℂ → Data.Jet ↥W), Paper.Germ starA Y → Realizes starA Y cStar) ∧ Both starA cStar ∧ Detuned starA cStar
+critical_instability : starA ∈ Set.Ioo P3.left P3.right ∧
+  0 < starA ∧
+    P3.Third starA (P3.loc starA) ∧
+      P3.b3 starA = 0 ∧
+        534433e-7 < P3.b5 starA ∧
+          P3.b5 starA < 534442e-7 ∧
+            Detuned starA cStar ∧
+              0 < rate starA ∧
+                (∃ S, Physical.Stokes starA S) ∧
+                  ∃ Λ,
+                    Filter.Tendsto Λ (nhds 0) (nhds (Paper.freq starA (P3.loc starA))) ∧
+                      Filter.Tendsto (fun e => (Λ e).re / |e| ^ 5) (nhdsWithin 0 {0}ᶜ) (nhds (rate starA)) ∧
+                        ∀ (S : Physical.Family),
+                          Physical.Stokes starA S →
+                            (∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ,
+                                Paper.Zone (mu starA cStar e) ∧
+                                  0 < (Λ e).re ∧
+                                    Physical.MatrixEigen starA (S.c e) (S.η e) (S.u e) (mu starA cStar e) (Λ e) ∧
+                                      Physical.Eigen starA (S.c e) (S.η e) (S.u e) (mu starA cStar e) (Λ e)) ∧
+                              (fun e =>
+                                  Λ e - centerFreq cStar (S.c e) e - ↑(|e| ^ 5) * ↑(rate starA)) =o[nhdsWithin 0 {0}ᶜ]
+                                fun e => ↑(|e| ^ 5)
+'HPTBW.P3.critical_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Physical.branch_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.toU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eta11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eta31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0L2i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc3L2i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h1im1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h1i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h2i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0L3i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h0i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r0i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L0i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h1im1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r1im1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h1i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r1i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h2im2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r2im2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h2i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r2i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L2i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h2i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r2i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h3im1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r3im1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h3i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r3i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h3i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r3i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L3i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h4i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r4i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0h4i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0r4i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L4i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L5i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc0L5i0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h0i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r0i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3L0i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h1i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r1i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h1i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r1i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h2i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r2i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h2i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r2i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3L2i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h2i5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r2i5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h3i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r3i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3h3i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3r3i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3L4i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eqc3L5i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.kp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.match_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.match_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.detuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Detuned.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvetaC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.cvvelC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlU5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.dlM5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.m4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rows_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.fixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.star_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.star_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.star_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.star_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.qL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.qR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jac_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.res_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_clm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_bilin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_congr_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tail_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.uSym_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.shiftedK_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.kSym_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.deltaC_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.freqN_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.uSym_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.shiftedK_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.kSym_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_fst_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_deltaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_freqN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_kSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_uSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.critical_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.gapZero3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.qNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.off_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.off_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.q_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.picks_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.bordered_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eigen_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h3i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h4i2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0h4i4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.idc0L5i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Raw.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Raw.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tanhPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawKm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawPm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawUm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawGm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawAm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawBm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawK0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawP0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawU0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawG0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawA0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawB0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQ1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawK1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawP1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawU1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawG1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawK2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawG2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQ3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawK3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawP3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawU3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawG3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawA3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawQ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawP4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawU4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawG4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawA4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawJac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.rawW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Rows.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Rows.at_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Rows.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.Rows.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.stat_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_vel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eta_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tau_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.eta_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tau_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.wave_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.wave_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profileT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.profile53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.unpack_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.unpack_sum_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.unpack_range_wc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.unpack_jet_wc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.wave_wc_an' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_scale'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_wave_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.jet_wave_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.wave_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.wave_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tauC_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tauC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.etaC_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.velC_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.tauC_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.vel53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPTBW.Five.source53' depends on axioms: [propext, Classical.choice, Quot.sound]

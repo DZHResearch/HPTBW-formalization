@@ -1,6 +1,6 @@
 # HPT–BW 研究交接
 
-p = 3 的临界系数从 [HPTBW/P3.lean](../HPTBW/P3.lean) 进入，参见[推导](../docs/P3.md)和[证书与后续接口](checkpoints/06-third.md)。显式系数与算子 Taylor 系数的对应仍为纸笔论证，继续时先读最后一节。
+p = 3 固定临界水深下的正实部特征值见 [FiveMain.critical_instability](../HPTBW/FiveMain.lean) 和[检查点 07](checkpoints/07-fixed.md)。[推导](../docs/P3.md)说明二、四阶中心及五阶增长率。显式系数的区间证书保留在 [P3](../HPTBW/P3.lean)。
 
 P2 独立入口为 [HPTBW/P2.lean](../HPTBW/P2.lean)，见[定理与证明](../docs/P2.md)及[核验记录](checkpoints/05-isola.md)。P1 仍从 Physical.lean 和 HPTBW/Main.lean 单独导入。下文为 P1 的历史交接。
 
