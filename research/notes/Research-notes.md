@@ -36,7 +36,7 @@
 
 ## 迁移前的复核记录
 
-以下命令记录迁移前的本机环境。独立仓库的命令见[复现说明](../../README.md#reproduction)。原工作区从根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Sign.lean`。
+以下命令记录迁移前的本机环境。独立仓库的命令见[复现说明](https://github.com/DZHResearch/HPTBW-formalization/blob/8c8b77bb84e4d496db2e39db2b42057c4ba34c3b/README.md#reproduction)。原工作区从根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Sign.lean`。
 
 ```powershell
 lake --packages=.lake/package-overrides.json env lean HPTBW/Sign.lean
