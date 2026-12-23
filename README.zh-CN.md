@@ -1,5 +1,7 @@
 # HPT–BW 斯托克斯波的二阶高频失稳
 
+[![Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5)
+
 [English](README.md) · [主定理](Physical.lean#L38) · [数学证明](docs/Proof.md) · [本地复现](#本地复现) · [核验记录](verification/README.md)
 
 对任意正波数和正水深，下述右行小振幅斯托克斯波都存在随时间指数增长的扰动。**增长率的首项与波振幅的平方成正比。** 本仓库用 Lean 4 证明了这一结论。
