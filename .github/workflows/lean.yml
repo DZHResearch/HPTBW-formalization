@@ -2,7 +2,7 @@ name: Lean verification
 
 on:
   push:
-    branches: [main, p3, p4, p5, a1, a2, a3]
+    branches: [main, p2, p3, p4, p5, a1, a2, a3]
   workflow_dispatch:
 
 permissions:
