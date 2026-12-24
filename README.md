@@ -46,6 +46,6 @@ lake exe cache get
 lake build
 ```
 
-[Axiom audit](verification/check_axioms.py) · [Kernel replay](verification/P2Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
+[Theorem axiom audit](verification/TheoremAudit.lean) · [Kernel replay](verification/P2Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
 
 Related  ·  [P1 Quadratic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/main/docs/P1.md) · [A2 Floquet exponent](https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.md)

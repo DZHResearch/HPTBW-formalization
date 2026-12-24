@@ -46,6 +46,6 @@ lake exe cache get
 lake build
 ```
 
-[公理审计](verification/check_axioms.py) · [内核重放](verification/P2Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
+[定理级公理审计](verification/TheoremAudit.lean) · [内核重放](verification/P2Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
 
 相关命题　[P1 任意正波数下的二阶失稳](https://github.com/DZHResearch/HPTBW-formalization/blob/main/docs/P1.zh-CN.md) · [A2 Floquet 指数](https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.zh-CN.md)
