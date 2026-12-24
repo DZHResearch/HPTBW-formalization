@@ -1,4 +1,4 @@
-import Physical
+import HPTBW.Physical
 
 /-! Statement of the local p = 2 isola in Bloch variables.
 t = (μ+x)/ε².  The two arcs use time units of equation (8). -/

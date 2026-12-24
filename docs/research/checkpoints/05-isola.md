@@ -1,6 +1,6 @@
 # 05 · 独立定理 P2
 
-[主声明](../../HPTBW/P2.lean) · [定义](../../HPTBW/P2Statement.lean) · [证明导读](../../docs/P2.md)
+[主声明](../../../HPTBW/P2.lean) · [定义](../../../HPTBW/P2Statement.lean) · [证明导读](../../P2.md)
 
 以 70e9b51 为基线，保留 P1 的所有 Lean 源码。此次新增的 19 个 P2 模块包含入口 HPTBW.P2，P1 无需导入这些模块。原入口 Physical.lean 仍可独立构建。
 
@@ -16,9 +16,9 @@
 
 ## 核验
 
-- [Lake 构建节选](../../verification/evidence/p2-build.txt)包含三个连续构建的新增模块行及结束状态。最终默认目标构建成功，沿用锁定外部依赖与已编译的 P1 模块。部分直接导入 Mathlib 的模块触发模块系统迁移提示。
-- [独立导入报告](../../verification/evidence/p2-audit.txt)打印定义、实际类型与八项传递公理。逐项核对均仅使用 propext、Classical.choice、Quot.sound。旧版 87 项公理检查另行通过。P2 源码扫描没有占位证明、新增公理或 native_decide。
-- [内核回放](../../verification/evidence/p2-replay.txt)使用 Lean 4.36.0 的 Kernel.Environment.replay。P2 入口递归导入 91 个项目模块，另加入 Complement 和 Fourier 两个历史模块。共重放 93 个模块、1,722 个常量，跳过 0 项。回放后重新查到 P1、两个 any_wavenumber 和三个 P2 声明。外部依赖使用预编译对象。
+- [Lake 构建节选](../../../verification/evidence/p2-build.txt)包含三个连续构建的新增模块行及结束状态。最终默认目标构建成功，沿用锁定外部依赖与已编译的 P1 模块。部分直接导入 Mathlib 的模块触发模块系统迁移提示。
+- [独立导入报告](../../../verification/evidence/p2-audit.txt)打印定义、实际类型与八项传递公理。逐项核对均仅使用 propext、Classical.choice、Quot.sound。旧版 87 项公理检查另行通过。P2 源码扫描没有占位证明、新增公理或 native_decide。
+- [内核回放](../../../verification/evidence/p2-replay.txt)使用 Lean 4.36.0 的 Kernel.Environment.replay。P2 入口递归导入 91 个项目模块，另加入 Complement 和 Fourier 两个历史模块。共重放 93 个模块、1,722 个常量，跳过 0 项。回放后重新查到 P1、两个 any_wavenumber 和三个 P2 声明。外部依赖使用预编译对象。
 - 三次同模型系列源码审查分别核对命题、双向谱约化、顶层组装及显式椭圆推论。审查者未独立编译。审查意见促成了判别式符号、最大增长点措辞与适用窗口的澄清。跨模型系列复核尚未进行。
 
 ## 复现
