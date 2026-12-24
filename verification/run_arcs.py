@@ -21,7 +21,6 @@ lean = ['lean', '-j2', '-s65536']
 cached = '--cached-base' in sys.argv
 base = Path('.lake/build/lib/lean')
 files = {p.stem:p for p in Path('HPTBW').glob('*.lean')}
-files.update({n:Path(n+'.lean') for n in ['Conjecture','Physical']})
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -44,6 +43,9 @@ def visit(n):
     for d in deps[n]:
         visit(d)
 visit('ArcSolvability')
+visit('MovingZero')
+visit('ExceptionalIsland')
+visit('P3Original')
 order = TopologicalSorter(deps)
 order.prepare()
 def build(n):
