@@ -9,18 +9,92 @@ This Lean 4 formalization addresses five mathematical questions and three analyt
 
 ## Statements and conjectures
 
-| Topic | Result | Lean 4 proof |
-| --- | --- | --- |
-| [P1 · Quadratic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/main/docs/P1.md) | The conjecture holds for every positive wavenumber at p = 2. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/68aa8284361d2cfbbe456004fbcbbb76548a99f8/Physical.lean#L38)<br>[![P1 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Amain) |
-| [P2 · Shape of the local isola](https://github.com/DZHResearch/HPTBW-formalization/blob/p2/README.md) | At p = 2 the branches form a closed curve that approaches an ellipse after rescaling. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63)<br>[![P2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap2) |
-| [P3 · Quintic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/p3/README.md) | Counterexample. Growth persists at fifth order when the cubic coupling vanishes for p = 3. | [Counterexample](https://github.com/DZHResearch/HPTBW-formalization/blob/0656f903e8fa8d4c4fc4e40b146f3a748cf0ea9e/HPTBW/P3Correspondence.lean#L106)<br>[![P3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3) |
-| [P4 · Higher orders](https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.md) | For fixed p ≥ 4, order p holds outside finitely many depths. One p = 4 case has order six. | [General](https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L44) · [Sixth](https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L58)<br>[![P4 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p4)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4) |
-| [P5 · Collision wavenumber](https://github.com/DZHResearch/HPTBW-formalization/blob/p5/README.md) | At fixed positive depth the magnitude grows quadratically with the mode gap. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/HPTBW/P5.lean#L50)<br>[![P5 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5) |
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Result</th>
+      <th width="200">Lean 4 proof</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/main/docs/P1.md">P1 · Quadratic instability</a></td>
+      <td>The conjecture holds for every positive wavenumber at p = 2.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/68aa8284361d2cfbbe456004fbcbbb76548a99f8/Physical.lean#L38">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Amain"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=main" alt="P1 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/p2/README.md">P2 · Shape of the local isola</a></td>
+      <td>At p = 2 the branches form a closed curve that approaches an ellipse after rescaling.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap2"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p2" alt="P2 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/p3/README.md">P3 · Quintic instability</a></td>
+      <td>Counterexample. Growth persists at fifth order when the cubic coupling vanishes for p = 3.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/0656f903e8fa8d4c4fc4e40b146f3a748cf0ea9e/HPTBW/P3Correspondence.lean#L106">Counterexample</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p3" alt="P3 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.md">P4 · Higher orders</a></td>
+      <td>For fixed p ≥ 4, order p holds outside finitely many depths. One p = 4 case has order six.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L44">General</a> · <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/HPTBW/ArcMain.lean#L58">Sixth</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p4" alt="P4 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/p5/README.md">P5 · Collision wavenumber</a></td>
+      <td>At fixed positive depth the magnitude grows quadratically with the mode gap.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/HPTBW/P5.lean#L50">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5" alt="P5 Lean verification"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Analyticity assumptions
 
-| Topic | Result | Lean 4 proof |
-| --- | --- | --- |
-| [A1 · Normalized eigenpairs](https://github.com/DZHResearch/HPTBW-formalization/blob/a1/README.md) | At p = 2 analytic selection along interior analytic paths can fail when extended across an endpoint. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/7baf22b59ba0b5ed845b7cee3c7b38695fc309ae/HPTBW/A1.lean#L110)<br>[![A1 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1) |
-| [A2 · Floquet exponent](https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.md) | Analytic paths cover the local p = 2 unstable interval and track both endpoints and peak growth. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26)<br>[![A2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa2) |
-| [A3 · Branches for p = 3](https://github.com/DZHResearch/HPTBW-formalization/blob/a3/README.md) | Both eigenpairs extend analytically along the constructed family of paths at every positive depth. | [View proof](https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/HPTBW/A3.lean#L105)<br>[![A3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa3) |
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Result</th>
+      <th width="200">Lean 4 proof</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/a1/README.md">A1 · Normalized eigenpairs</a></td>
+      <td>At p = 2 analytic selection along interior analytic paths can fail when extended across an endpoint.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/7baf22b59ba0b5ed845b7cee3c7b38695fc309ae/HPTBW/A1.lean#L110">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1" alt="A1 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.md">A2 · Floquet exponent</a></td>
+      <td>Analytic paths cover the local p = 2 unstable interval and track both endpoints and peak growth.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa2"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a2" alt="A2 Lean verification"></a>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/DZHResearch/HPTBW-formalization/blob/a3/README.md">A3 · Branches for p = 3</a></td>
+      <td>Both eigenpairs extend analytically along the constructed family of paths at every positive depth.</td>
+      <td>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/HPTBW/A3.lean#L105">View proof</a><br>
+        <a href="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa3"><img src="https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a3" alt="A3 Lean verification"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
