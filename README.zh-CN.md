@@ -48,6 +48,6 @@ lake exe cache get
 lake build
 ```
 
-[公理审计](verification/check_axioms.py) · [内核重放](verification/CorrespondenceReplay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
+[定理级公理审计](verification/TheoremAudit.lean) · [内核重放](verification/CorrespondenceReplay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
 
 相关命题　[A3 三阶碰撞的谱支](https://github.com/DZHResearch/HPTBW-formalization/blob/a3/README.zh-CN.md) · [P4 一般阶与六阶例外](https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.zh-CN.md)

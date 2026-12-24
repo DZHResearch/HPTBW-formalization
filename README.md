@@ -48,6 +48,6 @@ lake exe cache get
 lake build
 ```
 
-[Axiom audit](verification/check_axioms.py) · [Kernel replay](verification/CorrespondenceReplay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
+[Theorem axiom audit](verification/TheoremAudit.lean) · [Kernel replay](verification/CorrespondenceReplay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
 
 Related  ·  [A3 Branches for p = 3](https://github.com/DZHResearch/HPTBW-formalization/blob/a3/README.md) · [P4 Higher orders](https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.md)
