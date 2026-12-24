@@ -1,6 +1,6 @@
 # A3 · Analytic spectral branches for mode gap three
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![A3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa3)
 
@@ -20,9 +20,9 @@ For each admissible interior parameter the two branches extend to both signs of 
 
 | Argument | Lean source |
 | --- | --- |
-| Rescaling | [`A3Scale.lean`](HPTBW/A3Scale.lean) |
-| Analytic roots | [`A3Roots.lean`](HPTBW/A3Roots.lean) |
-| Branch construction | [`A3Branch.lean`](HPTBW/A3Branch.lean) |
+| Rescaling | [`A3Scale.lean`](HPTBW/Analyticity/ThirdCollision/A3Scale.lean) |
+| Analytic roots | [`A3Roots.lean`](HPTBW/Analyticity/ThirdCollision/A3Roots.lean) |
+| Branch construction | [`A3Branch.lean`](HPTBW/Analyticity/ThirdCollision/A3Branch.lean) |
 | Analyticity along the path family | [`A3.lean`](HPTBW/A3.lean) |
 
 ## Lean 4 formal proof

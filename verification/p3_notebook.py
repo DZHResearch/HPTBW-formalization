@@ -4,6 +4,7 @@ Pass the pinned zip or .nb used by p3_cdt.py. SymPy parses the boxes and
 orders arithmetic. No substitution of the collision, normalization of
 physical quantities, or polynomial identity is delegated to SymPy.
 """
+from generated_source import write_generated
 from p3_cdt import notebook,sp,Path,sys
 import textwrap
 def emit(e):
@@ -61,6 +62,6 @@ theorem num_identity (a c x w h l d e N B U V : ℝ)
 
 end HPTBW.CDT
 """
-    (Path(__file__).resolve().parents[1]/'HPTBW/P3Notebook.lean').write_text(src,encoding='utf8',newline='\n')
+    write_generated(Path(__file__).resolve().parents[1]/'HPTBW/Certificates/Cubic/P3Notebook.lean', src)
 if __name__=='__main__':
     generate(sys.argv[1])

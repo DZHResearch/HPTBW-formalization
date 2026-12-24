@@ -1,6 +1,6 @@
 # HPT–BW 二阶共振研究记录
 
-[离线阅读](../archive/proof/Proof.html) · [证明源稿](../archive/proof/Proof.md) · [约化符号定理](../../../HPTBW/Sign.lean) · [Lean 输出](../logs/original/Lean.log) · [精确代数检查](../../../verification/verify.py)
+[离线阅读](../archive/proof/Proof.html) · [证明源稿](../archive/proof/Proof.md) · [约化符号定理](../../../HPTBW/Instability/Quadratic/Sign.lean) · [Lean 输出](../logs/original/Lean.log) · [精确代数检查](../../../verification/verify.py)
 
 ## 研究范围与证据
 
@@ -36,10 +36,10 @@
 
 ## 迁移前的复核记录
 
-以下命令记录迁移前的本机环境。独立仓库的命令见[复现说明](https://github.com/DZHResearch/HPTBW-formalization/blob/b4609d53a4a18d1dd52b52b26102545d2ea5ce5b/README.md#reproduction)。原工作区从根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Sign.lean`。
+以下命令记录迁移前的本机环境。独立仓库的命令见[复现说明](https://github.com/DZHResearch/HPTBW-formalization/blob/b4609d53a4a18d1dd52b52b26102545d2ea5ce5b/README.md#reproduction)。原工作区从根目录运行，Lean 与 Mathlib 均为 v4.36.0，工具链和依赖锁定文件沿用根目录。第一条命令使用本机缓存覆盖文件。标准 Lake 工作区装好锁定依赖后可直接运行 `lake env lean HPTBW/Instability/Quadratic/Sign.lean`。
 
 ```powershell
-lake --packages=.lake/package-overrides.json env lean HPTBW/Sign.lean
+lake --packages=.lake/package-overrides.json env lean HPTBW/Instability/Quadratic/Sign.lean
 $env:PYTHONPATH = 'tmp/hptsym'
 python HPTBW/verify.py
 ```

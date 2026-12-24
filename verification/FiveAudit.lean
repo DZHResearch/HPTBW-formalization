@@ -1,4 +1,4 @@
-import HPTBW.FiveMain
+import HPTBW.Instability.Quintic.FiveMain
 open HPTBW HPTBW.Five
 #print starA
 #print P3.left

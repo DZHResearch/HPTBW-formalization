@@ -2,18 +2,18 @@
 
 [English](../README.md) · [中文首页](../README.zh-CN.md) · [Verification](../verification/README.md)
 
-Start with [Physical.any_wavenumber](../HPTBW/Physical.lean#L38) for the periodic problem. [Physical.spectral_pair](../HPTBW/Physical.lean#L70) gives the stronger two-branch expansion. The [paper comparison](Alignment.md) relates the hypotheses to the original equation numbers.
+Start with [Physical.any_wavenumber](../HPTBW/Physical.lean#L46) for the periodic problem. [Physical.spectral_pair](../HPTBW/Physical.lean#L78) gives the stronger two-branch expansion. The [paper comparison](Alignment.md) relates the hypotheses to the original equation numbers.
 
 ## From the wave to the growing mode
 
 | Question | Mathematical argument | Lean source |
 | --- | --- | --- |
-| Which modes collide? | [§1 · 结论及记号](Proof.md#1-结论及记号) | [Resonance](../HPTBW/Resonance.lean) · [Collision](../HPTBW/Collision.lean) |
-| Why does the result cover every small branch? | [§2 · 局部行波与谐波系数](Proof.md#2-局部行波与谐波系数) | [Existence](../HPTBW/Existence.lean) · [Uniqueness](../HPTBW/Uniqueness.lean) |
-| How are all other modes eliminated? | [§3 · 无限维约化与真实谱](Proof.md#3-无限维约化与真实谱) | [Full pencil](../HPTBW/FullPencil.lean) · [Schur reduction](../HPTBW/Schur.lean) |
-| What determines the coupling? | [§4 · 两个非对角元的共同因子](Proof.md#4-两个非对角元的共同因子) | [Harmonics](../HPTBW/Harmonic.lean) |
-| Why is growth strictly positive? | [§5 · 全参数正性证书](Proof.md#5-全参数正性证书) | [Sign](../HPTBW/Sign.lean) · [Growth](../HPTBW/Growth.lean) |
-| How do we recover a periodic perturbation? | [§6 · 回到原问题](Proof.md#6-回到原问题) | [Fourier result](../HPTBW/Conjecture.lean) · [Periodic eigenproblem](../HPTBW/PhysicalPDE.lean) · [Evolution](../HPTBW/Evolution.lean) |
+| Which modes collide? | [§1 · 结论及记号](Proof.md#1-结论及记号) | [Resonance](../HPTBW/Foundations/Resonance.lean) · [Collision](../HPTBW/Foundations/Collision.lean) |
+| Why does the result cover every small branch? | [§2 · 局部行波与谐波系数](Proof.md#2-局部行波与谐波系数) | [Existence](../HPTBW/Stokes/Existence.lean) · [Uniqueness](../HPTBW/Stokes/Uniqueness.lean) |
+| How are all other modes eliminated? | [§3 · 无限维约化与真实谱](Proof.md#3-无限维约化与真实谱) | [Full pencil](../HPTBW/Reduction/FullPencil.lean) · [Schur reduction](../HPTBW/Reduction/Schur.lean) |
+| What determines the coupling? | [§4 · 两个非对角元的共同因子](Proof.md#4-两个非对角元的共同因子) | [Harmonics](../HPTBW/Stokes/Harmonic.lean) |
+| Why is growth strictly positive? | [§5 · 全参数正性证书](Proof.md#5-全参数正性证书) | [Sign](../HPTBW/Instability/Quadratic/Sign.lean) · [Growth](../HPTBW/Instability/Quadratic/Growth.lean) |
+| How do we recover a periodic perturbation? | [§6 · 回到原问题](Proof.md#6-回到原问题) | [Fourier result](../HPTBW/Instability/Quadratic/Conjecture.lean) · [Periodic eigenproblem](../HPTBW/PhysicalSpace/PhysicalPDE.lean) · [Evolution](../HPTBW/PhysicalSpace/Evolution.lean) |
 
 ## Which proof should I read?
 

@@ -1,6 +1,6 @@
 # 反向审计报告　HPT–BW 的二阶高频失稳
 
-[完整数学证明](Proof.md) · [冻结的主定理](../../../HPTBW/Physical.lean#L38) · [逐声明依赖索引](evidence/Index.md) · [构建结果](evidence/build.txt)
+[完整数学证明](Proof.md) · [冻结的主定理](../../../HPTBW/Physical.lean#L46) · [逐声明依赖索引](evidence/Index.md) · [构建结果](evidence/build.txt)
 
 **审稿判定。** 按 Creedon、Deconinck、Trichtchenko 在第 2 节 Remark 1 选定的零积分常数分支、附录 B 采用的右行约定与第 3 节的存在性判据，`HPTBW.Physical.any_wavenumber` **严格蕴含**第 4 节式 (49) 后的 $`p=2`$ 二阶高频谱失稳猜想。未找到会推翻这一蕴含的实质性反例。建议公开陈述时带上这些限定。审计没有修改项目源码。
 
@@ -26,7 +26,7 @@
 
 ## 2　从最终结论倒推量词
 
-将 [Physical.lean 第 38–68 行](../../../HPTBW/Physical.lean#L38) 中的结合次序写开。对每个正 $`\kappa,h_0`$，置 $`\alpha=\kappa h_0`$。
+将 [Physical.lean 第 38–68 行](../../../HPTBW/Physical.lean#L46) 中的结合次序写开。对每个正 $`\kappa,h_0`$，置 $`\alpha=\kappa h_0`$。
 
 1. 存在至少一个 $`S`$ 满足 $`\mathrm{Stokes}_\alpha(S)`$。这个存在量词独立于后面的全称命题。
 2. 存在实数 $`\mu_0,\nu,C`$、复数 $`\lambda_0`$ 和函数 $`\Lambda:\mathbb R\to\mathbb C`$。它们可依赖前面的参数，在挑选任意行波族之前已经固定。
@@ -43,23 +43,23 @@
 
 **严格蕴含只需要哪几步。** 固定论文允许的一条右行小波。第 3 节逐项说明它满足 `Stokes`。取上述 $`\mu`$ 和 `MatrixEigen` 中的向量，第 4 节将方程还原为论文 (19)–(20)。因为 $`\lambda_0`$ 是指定的非零碰撞且 $`\Lambda\to\lambda_0`$，所得增长远离原点。再由实部极限，缩小 $`r_S`$ 可同时取得上界 $`3C\varepsilon^2/2`$。于是对所有足够小的非零振幅均有二阶高频失稳。此推理不需预设谱支解析，不需证明全实线 Floquet 分解。
 
-**不能从顶层两条极限单独读出什么。** 形式函数 $`\lambda_0+i|\varepsilon|+C\varepsilon^2`$ 满足这两条标量极限，却无有限的复二阶商。它只是对错误推理的反例，不是特征值反例。实际 [Growth.lean](../../../HPTBW/Growth.lean#L43) 还证明完整复二阶商收敛。[Conjecture.lean](../../../HPTBW/Conjecture.lean) 用它导出较简洁的极限。另一个[双谱支定理](../../../HPTBW/Physical.lean#L70) 给出实解析、局部偶及四阶误差，这些性质不应从主声明单独转述。
+**不能从顶层两条极限单独读出什么。** 形式函数 $`\lambda_0+i|\varepsilon|+C\varepsilon^2`$ 满足这两条标量极限，却无有限的复二阶商。它只是对错误推理的反例，不是特征值反例。实际 [Growth.lean](../../../HPTBW/Instability/Quadratic/Growth.lean#L43) 还证明完整复二阶商收敛。[Conjecture.lean](../../../HPTBW/Instability/Quadratic/Conjecture.lean) 用它导出较简洁的极限。另一个[双谱支定理](../../../HPTBW/Physical.lean#L78) 给出实解析、局部偶及四阶误差，这些性质不应从主声明单独转述。
 
 ## 3　反查输入是否偷偷缩小波族
 
-[EquationEight](../../../HPTBW/EquationEight.lean) 的 `Stokes` 使用 [Family](../../../HPTBW/PhysicalSteady.lean)，即两条振幅到周期连续复函数的映射及一条实波速函数。圆周为 $`\mathbb R/(2\pi\mathbb Z)`$。经典导数在拉回实轴之后逐点定义，`Smooth` 要求全部连续导数，`RealEven` 同时约束反射和复共轭。虽然底层用复数，背景仍为实值。$`S.c(0)=c_0`$ 且波速在零点连续，两个剖面在一致范数中趋零。定常条件和振幅条件仅在零点的某个邻域中要求。局部分支可在域外任意延拓成全函数。
+[EquationEight](../../../HPTBW/PhysicalSpace/EquationEight.lean) 的 `Stokes` 使用 [Family](../../../HPTBW/PhysicalSpace/PhysicalSteady.lean)，即两条振幅到周期连续复函数的映射及一条实波速函数。圆周为 $`\mathbb R/(2\pi\mathbb Z)`$。经典导数在拉回实轴之后逐点定义，`Smooth` 要求全部连续导数，`RealEven` 同时约束反射和复共轭。虽然底层用复数，背景仍为实值。$`S.c(0)=c_0`$ 且波速在零点连续，两个剖面在一致范数中趋零。定常条件和振幅条件仅在零点的某个邻域中要求。局部分支可在域外任意延拓成全函数。
 
 - **积分常数。** `Equation8` 直接要求两条定常微分等式，并设两个通量的零阶系数为零。导数为零只说明常数，额外的平均值条件把它们定为零。`K_deriv` 和 `equation8_iff` 双向还原 $`c\eta=u+\eta u`$、$`cu=K_\alpha\eta+u^2/2`$。这不会强制 $`\widehat\eta_0`$ 或 $`\widehat u_0`$ 为零。
 - **振幅。** `cf` 用归一化 Haar 积分，故 $`2\widehat\eta_1=\pi^{-1}\int_{-\pi}^{\pi}\eta e^{-i\theta}d\theta`$。实偶性给出 $`\widehat\eta_{\pm1}=\varepsilon/2`$。`Carrier.lean`中的 `phi` 在 $`\pm1`$ 存 1，解包须除以 $`2^{|j|}`$，不能把内部坐标当作物理系数。负振幅也被保留。
-- **小性。** 一致小通常不推出 Fourier 绝对和小。这里由两通量求导及 $`|jk(j)|\le1/\alpha`$，先得 $`\|u'\|_2\le 2\|\eta\|_2/(\alpha c_0)`$，再得 $`\|\eta'\|_2\le4\|u'\|_2/c_0`$。[small_cf](../../../HPTBW/SmallCircle.lean) 用加权 Cauchy–Schwarz 完成转换。反向由绝对和支配一致范数。没有预设统一的导数界。
+- **小性。** 一致小通常不推出 Fourier 绝对和小。这里由两通量求导及 $`|jk(j)|\le1/\alpha`$，先得 $`\|u'\|_2\le 2\|\eta\|_2/(\alpha c_0)`$，再得 $`\|\eta'\|_2\le4\|u'\|_2/c_0`$。[small_cf](../../../HPTBW/Fourier/SmallCircle.lean) 用加权 Cauchy–Schwarz 完成转换。反向由绝对和支配一致范数。没有预设统一的导数界。
 - **实部截取和无穷和。** `encode` 取系数实部。`coeff_eq` 先用实偶性确认虚部为零，`Match` 又逐模态核对两个复系数及波速。光滑对应任意多项式权下的绝对可和，扰动有 $`H^1`$ 控制。只在这些收敛条件成立的邻域使用 `tsum`，排除了发散级数被默认赋值零的漏洞。
-- **非空与唯一。** [固定点](../../../HPTBW/Fixed.lean) 对 $`(e,y)\mapsto(e,y-eG(e,y))`$ 用局部逆，零点导数为可逆三角算子。`symmetric_germ`、`steady_germ`、`Germ.branch` 给出已归一化的实偶行波。`p1` 给存在性，`from_fourier` 和 `stokes_iff` 将它送回微分方程。对非零 $`e`$，基频条件排除平凡波。[local_unique](../../../HPTBW/Uniqueness.lean#L194) 在无指数权的绝对和空间吸收差值估计，只在 $`e\ne0`$ 时消去非零量。故解析代表覆盖所有题设分支，而非仅举一条特殊波作例子。
+- **非空与唯一。** [固定点](../../../HPTBW/Analysis/Fixed.lean) 对 $`(e,y)\mapsto(e,y-eG(e,y))`$ 用局部逆，零点导数为可逆三角算子。`symmetric_germ`、`steady_germ`、`Germ.branch` 给出已归一化的实偶行波。`p1` 给存在性，`from_fourier` 和 `stokes_iff` 将它送回微分方程。对非零 $`e`$，基频条件排除平凡波。[local_unique](../../../HPTBW/Stokes/Uniqueness.lean#L194) 在无指数权的绝对和空间吸收差值估计，只在 $`e\ne0`$ 时消去非零量。故解析代表覆盖所有题设分支，而非仅举一条特殊波作例子。
 
-[branch_equivalence](../../../HPTBW/Physical.lean#L15) 的结论是局部匹配某条 `Paper.Branch` 当且仅当 `Stokes` 成立。没有要求两条任意延拓的全函数在远离零处一致。
+[branch_equivalence](../../../HPTBW/Physical.lean#L23) 的结论是局部匹配某条 `Paper.Branch` 当且仅当 `Stokes` 成立。没有要求两条任意延拓的全函数在远离零处一致。
 
 ## 4　从输出恢复论文算子
 
-设 $`\eta,u`$ 是背景，$`h,r`$ 是扰动包络，$`D_\mu=\partial_\theta+i\mu`$。从 `MatrixEigen` 的定义直接展开，[action](../../../HPTBW/Operator.lean) 要求非零向量在 $`L^2\times L^2`$ 中满足
+设 $`\eta,u`$ 是背景，$`h,r`$ 是扰动包络，$`D_\mu=\partial_\theta+i\mu`$。从 `MatrixEigen` 的定义直接展开，[action](../../../HPTBW/PhysicalSpace/Operator.lean) 要求非零向量在 $`L^2\times L^2`$ 中满足
 
 ```math
  \begin{aligned}
@@ -68,21 +68,21 @@
  \end{aligned}
 ```
 
-[WeakD](../../../HPTBW/Weak.lean) 先用所有周期 $`C^1`$ 测试函数定义分部积分，`weak_iff` 才推出乘子 $`ij`$。`sobolev_L_iff`、`pair_H1`、`pair_surj` 与 `pair_ne` 处理定义域、满射与非零性。弱导数存在等价于加权平方和有限，故包络在论文要求的 $`H^1`$。取连续代表在一维合法。
+[WeakD](../../../HPTBW/Fourier/Weak.lean) 先用所有周期 $`C^1`$ 测试函数定义分部积分，`weak_iff` 才推出乘子 $`ij`$。`sobolev_L_iff`、`pair_H1`、`pair_surj` 与 `pair_ne` 处理定义域、满射与非零性。弱导数存在等价于加权平方和有限，故包络在论文要求的 $`H^1`$。取连续代表在一维合法。
 
 | 试图制造的算子差异 | 核对结果 |
 | --- | --- |
-| 将卷积的输入指标误作求导指标 | [product_rule](../../../HPTBW/ProductRule.lean) 给出完整弱乘积法则。第 $`j`$ 行是 $`i\alpha(j+\mu)`$ 乘整段通量，背景导数没有丢失。 |
-| 丢失 $`\alpha`$、移频方向或零频率 | [Shifted](../../../HPTBW/Shifted.lean) 取 $`q=j+\mu`$，$`k(0)=1`$，$`\alpha qk(q)=\tanh(\alpha q)`$。故第二行非局部项正好是 $`-i\tanh(\alpha q)\widehat h_j`$。 |
+| 将卷积的输入指标误作求导指标 | [product_rule](../../../HPTBW/Fourier/ProductRule.lean) 给出完整弱乘积法则。第 $`j`$ 行是 $`i\alpha(j+\mu)`$ 乘整段通量，背景导数没有丢失。 |
+| 丢失 $`\alpha`$、移频方向或零频率 | [Shifted](../../../HPTBW/PhysicalSpace/Shifted.lean) 取 $`q=j+\mu`$，$`k(0)=1`$，$`\alpha qk(q)=\tanh(\alpha q)`$。故第二行非局部项正好是 $`-i\tanh(\alpha q)\widehat h_j`$。 |
 | 在特征向量上反向定义算子 | `action_iff` 在任意允许的输入和任意 $`L^2`$ 输出上成立，`output_injective` 保证逐系数相同能还原输出相同。`matrix_iff` 才代入特征值方程。 |
-| 变分只是假定公式 | [Tangent](../../../HPTBW/PhysicalPDE.lean) 对扰动方向做逐点复参数求导，线性项按移频乘子作用。`spectrum_iff` 从通量问题连接到系数问题。它不宣称一般非线性演化在全实线上满足 Fréchet 可微性。 |
-| 只有复数谱点，没有增长解 | [Growing](../../../HPTBW/Evolution.lean) 要求非零包络，时间导数在 $`L^2`$，且两分量一致范数之和恰乘 $`e^{t\mathrm{Re}\,\Lambda}`$。乘回 Bloch 相位不改模长。实线光滑性和实值扰动见数学证明第 8 节的纸笔推论。 |
+| 变分只是假定公式 | [Tangent](../../../HPTBW/PhysicalSpace/PhysicalPDE.lean) 对扰动方向做逐点复参数求导，线性项按移频乘子作用。`spectrum_iff` 从通量问题连接到系数问题。它不宣称一般非线性演化在全实线上满足 Fréchet 可微性。 |
+| 只有复数谱点，没有增长解 | [Growing](../../../HPTBW/PhysicalSpace/Evolution.lean) 要求非零包络，时间导数在 $`L^2`$，且两分量一致范数之和恰乘 $`e^{t\mathrm{Re}\,\Lambda}`$。乘回 Bloch 相位不改模长。实线光滑性和实值扰动见数学证明第 8 节的纸笔推论。 |
 
 **边界。** `bloch_symbol`、`continuous_rep` 和两条 `roundtrip` 是另行证明的辅助结论，未出现在主证明项的传递闭包中。主声明本身直接指向论文 (19)–(20) 的周期问题。在实线上解释 (18) 还要用相位提升和符号约定。主声明没有声称复原全实线算子的全部连续谱。
 
 ## 5　反查碰撞、消元和符号
 
-**标签与非零性。** [Model](../../../HPTBW/Model.lean) 定义 $`\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}`$。取 $`w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}`$，$`q\ge0`$。唯一正根 $`w(x)+w(x+2)=2`$ 满足 $`0\lt x\lt 1/2`$。$`\mu_0=-x`$、$`n=-2,m=0`$ 给出 $`\lambda_0=-i\alpha c_0(x+w(x))\ne0`$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../../HPTBW/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
+**标签与非零性。** [Model](../../../HPTBW/Foundations/Model.lean) 定义 $`\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}`$。取 $`w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}`$，$`q\ge0`$。唯一正根 $`w(x)+w(x+2)=2`$ 满足 $`0\lt x\lt 1/2`$。$`\mu_0=-x`$、$`n=-2,m=0`$ 给出 $`\lambda_0=-i\alpha c_0(x+w(x))\ne0`$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../../HPTBW/PhysicalSpace/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
 
 **没有以目标作假设。** 反向调用链如下。每一行左端的输入均由右端提供。
 
@@ -91,20 +91,20 @@
 | `Physical.any_wavenumber` | `Paper.any_wavenumber` 给出统一的谱点函数。物理分支和两套特征方程由第 3、4 节的双向结果转换。 |
 | `Paper.any_wavenumber` | `p1` 提供分支非空，`explicit_growth` 给出复二阶极限、正增长系数、任意分支的特征对。模长下界来自非零极限。 |
 | `p1`、`explicit_growth` | 前者由 `of_germ_blocks germ_blocks` 得出。后者另行组装 `symmetric_germ`、`germ_blocks`、`complex_split`、`local_unique`。原先带假设的 `sufficient` 不在此依赖闭包内。 |
-| [germ_blocks](../../../HPTBW/Main.lean) | `realized_columns`、`analytic_pencil`、`FullPencil.chart` 与 `PencilData.regular` 实际构造块、列和算子正则性，未将它们作为外部公理。 |
-| [补块逆](../../../HPTBW/BaseInverse.lean) | `uniform_gap`、`blockInv_bound`、`stabil_bijective`、`stabil_summable` 和 `stabil_isUnit` 从逐模态逆到有界可逆。两个共振块取对偶投影的补方向，其余全部整数模态保留。 |
-| [消元](../../../HPTBW/Schur.lean) | `row_lift` 和 `local_lift` 以可逆补块的逆回代。`implicitRoot_slice` 从非零偏导得到真实根。`Chart.recover` 排除重建为零，`emit_H1` 保证定义域，[residual](../../../HPTBW/Residual.lean) 乘回原方程。 |
+| [germ_blocks](../../../HPTBW/Instability/Quadratic/Main.lean) | `realized_columns`、`analytic_pencil`、`FullPencil.chart` 与 `PencilData.regular` 实际构造块、列和算子正则性，未将它们作为外部公理。 |
+| [补块逆](../../../HPTBW/Reduction/BaseInverse.lean) | `uniform_gap`、`blockInv_bound`、`stabil_bijective`、`stabil_summable` 和 `stabil_isUnit` 从逐模态逆到有界可逆。两个共振块取对偶投影的补方向，其余全部整数模态保留。 |
+| [消元](../../../HPTBW/Reduction/Schur.lean) | `row_lift` 和 `local_lift` 以可逆补块的逆回代。`implicitRoot_slice` 从非零偏导得到真实根。`Chart.recover` 排除重建为零，`emit_H1` 保证定义域，[residual](../../../HPTBW/Reduction/Residual.lean) 乘回原方程。 |
 
-**两次除法的风险。** [FullPencil](../../../HPTBW/FullPencil.lean) 中 $`q=x-j-\nu\varepsilon^2`$ 的符号与上节相反。`pencil_near_zero` 同时保证所有整数行 $`q\ne0`$。除以 $`\varepsilon^2`$ 的问题则由 `Blocks.row` 的两行结构消除。对共振向量 $`v`$，取 $`w=-\varepsilon D^{-1}Cv`$，残差恰为 $`(\varepsilon^2(A-BD^{-1}C)v,0)`$。这里 $`A,B,C,D`$ 是局部块名。由约化核推出原核无需在零点除以振幅。只需这一方向，无需假设任一 $`H^1`$ 向量都具有指数权。
+**两次除法的风险。** [FullPencil](../../../HPTBW/Reduction/FullPencil.lean) 中 $`q=x-j-\nu\varepsilon^2`$ 的符号与上节相反。`pencil_near_zero` 同时保证所有整数行 $`q\ne0`$。除以 $`\varepsilon^2`$ 的问题则由 `Blocks.row` 的两行结构消除。对共振向量 $`v`$，取 $`w=-\varepsilon D^{-1}Cv`$，残差恰为 $`(\varepsilon^2(A-BD^{-1}C)v,0)`$。这里 $`A,B,C,D`$ 是局部块名。由约化核推出原核无需在零点除以振幅。只需这一方向，无需假设任一 $`H^1`$ 向量都具有指数权。
 
-**独立符号核验。** [Direct](../../../HPTBW/Direct.lean)、[Via](../../../HPTBW/Via.lean)、[Indirect](../../../HPTBW/Indirect.lean) 分别涉及直接作用和补空间回代。隔二模态之间的两次相邻换模必须经过 $`-1`$。本次按算子矩阵重新求逆，不读取旧的验证脚本或其多项式输出，先求两投影，后从所得分子提取判别式。[八项精确恒等式](evidence/algebra.txt) 均通过。令 $`u=w(x)`$，则
+**独立符号核验。** [Direct](../../../HPTBW/Instability/Quadratic/Direct.lean)、[Via](../../../HPTBW/Instability/Quadratic/Via.lean)、[Indirect](../../../HPTBW/Instability/Quadratic/Indirect.lean) 分别涉及直接作用和补空间回代。隔二模态之间的两次相邻换模必须经过 $`-1`$。本次按算子矩阵重新求逆，不读取旧的验证脚本或其多项式输出，先求两投影，后从所得分子提取判别式。[八项精确恒等式](evidence/algebra.txt) 均通过。令 $`u=w(x)`$，则
 
 ```math
  B_{nm} B_{mn}=-\frac{x^2(x+2)^2 F^2}{4u(2-u)}\lt 0,\qquad
  C=\alpha c_0\sqrt{-B_{nm}B_{mn}} .
 ```
 
-严格性依赖 $`u^2\lt x\lt 2-4u+u^2`$ 和[正性恒等式](../../../HPTBW/Sign.lean)，完整消元见证明第 6–7 节。两对角漂移可调平，因为 $`w'(x)+w'(x+2)>0`$。此时行列式为 $`(\delta-\zeta)^2-B_{nm}B_{mn}`$，两根简单且非实。恢复 $`\lambda=-i\alpha c_0(s+\varepsilon^2\zeta)`$，取正虚部根即得正实部。水深趋零或无穷时没有统一严格下界的承诺。
+严格性依赖 $`u^2\lt x\lt 2-4u+u^2`$ 和[正性恒等式](../../../HPTBW/Instability/Quadratic/Sign.lean)，完整消元见证明第 6–7 节。两对角漂移可调平，因为 $`w'(x)+w'(x+2)>0`$。此时行列式为 $`(\delta-\zeta)^2-B_{nm}B_{mn}`$，两根简单且非实。恢复 $`\lambda=-i\alpha c_0(s+\varepsilon^2\zeta)`$，取正虚部根即得正实部。水深趋零或无穷时没有统一严格下界的承诺。
 
 
 ## 6　反例和强读法

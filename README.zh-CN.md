@@ -1,6 +1,6 @@
 # A3 · 三阶碰撞附近的解析谱支
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![A3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa3)
 
@@ -20,9 +20,9 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 尺度变换 | [`A3Scale.lean`](HPTBW/A3Scale.lean) |
-| 解析根 | [`A3Roots.lean`](HPTBW/A3Roots.lean) |
-| 谱支构造 | [`A3Branch.lean`](HPTBW/A3Branch.lean) |
+| 尺度变换 | [`A3Scale.lean`](HPTBW/Analyticity/ThirdCollision/A3Scale.lean) |
+| 解析根 | [`A3Roots.lean`](HPTBW/Analyticity/ThirdCollision/A3Roots.lean) |
+| 谱支构造 | [`A3Branch.lean`](HPTBW/Analyticity/ThirdCollision/A3Branch.lean) |
 | 路径族上的解析性 | [`A3.lean`](HPTBW/A3.lean) |
 
 ## Lean 4 形式化证明

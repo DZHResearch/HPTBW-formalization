@@ -1,4 +1,11 @@
-import HPTBW.A3Branch
+import HPTBW.Analyticity.ThirdCollision.A3Branch
+
+/-!
+# A3 · Analytic branches for the third collision
+
+The two normalized eigenpairs are followed along the family of paths
+specified in `Statement`. The path choice is part of the conclusion.
+-/
 
 /-! Creedon–Deconinck–Trichtchenko, §5, p.12. Analytic continuations
 of (25), (28), (29) with p=3, in a fixed Floquet chart. -/
