@@ -13,14 +13,15 @@ out.mkdir(exist_ok=True, parents=True)
 lean = ["lean", "-j2", "-s65536"]
 audit = Path("verification/P5Audit.lean")
 replay = Path("verification/P5Replay.lean")
+files = {p.stem: p for p in Path("HPTBW").rglob("*.lean")}
 deps = {}
 
 
 def visit(name):
     if name in deps:
         return
-    src = Path("HPTBW", name + ".lean").read_text(encoding="utf8")
-    deps[name] = re.findall(r"^import HPTBW\.(\w+)\s*$", src, re.M)
+    src = files[name].read_text(encoding="utf8")
+    deps[name] = re.findall(r"^import HPTBW\.(?:\w+\.)*(\w+)\s*$", src, re.M)
     for dep in deps[name]:
         visit(dep)
 
@@ -39,7 +40,8 @@ def digest(src):
 
 
 def build(name):
-    src = Path("HPTBW", name + ".lean")
+    src = files[name]
+    (lib/src).parent.mkdir(parents=True, exist_ok=True)
     before = digest(src)
     msg = run(["-o", str((lib/src).with_suffix(".olean")), str(src)])
     if digest(src) != before:

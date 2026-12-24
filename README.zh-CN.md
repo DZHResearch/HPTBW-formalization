@@ -1,6 +1,6 @@
 # P5 · 碰撞波数的三项渐近展开
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![P5 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5)
 
@@ -22,8 +22,8 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 带符号的碰撞方程 | [`P5Collision.lean`](HPTBW/P5Collision.lean) |
-| 余项估计 | [`P5Expansion.lean`](HPTBW/P5Expansion.lean) |
+| 带符号的碰撞方程 | [`P5Collision.lean`](HPTBW/Asymptotics/P5Collision.lean) |
+| 余项估计 | [`P5Expansion.lean`](HPTBW/Asymptotics/P5Expansion.lean) |
 | 双侧整数极限 | [`P5.lean`](HPTBW/P5.lean) |
 
 ## Lean 4 形式化证明

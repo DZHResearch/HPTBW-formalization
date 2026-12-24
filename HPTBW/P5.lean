@@ -1,4 +1,12 @@
-import HPTBW.P5Expansion
+import HPTBW.Asymptotics.P5Expansion
+
+/-!
+# P5 · Collision wavenumbers at fixed depth
+
+Keep α positive and fixed and let q = |p| tend to infinity. Subtracting
+(tanh α) q²/4 + q/2 + 1/(4 tanh α) from the absolute collision wavenumber
+leaves a remainder tending to zero. The signed gaps include both integer tails.
+-/
 
 /-! Fixed positive depth and unbounded signed Fourier gap. The two
 conclusions are the absolute remainder limit and the quadratic law.

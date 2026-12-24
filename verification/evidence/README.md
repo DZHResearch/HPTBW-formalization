@@ -4,7 +4,7 @@
 
 ## What was checked
 
-The project contains 72 modules under [HPTBW](../../HPTBW/) and two root modules. The previous distribution provided the 54 modules from `36a5396b9ebd0d60fe98db12138b27fefa15cc71` and [Conjecture](../../HPTBW/Conjecture.lean). This edition adds 18 modules and [Physical](../../HPTBW/Physical.lean). The build uses Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+The project contains 72 modules under [HPTBW](../../HPTBW/) and two root modules. The previous distribution provided the 54 modules from `36a5396b9ebd0d60fe98db12138b27fefa15cc71` and [Conjecture](../../HPTBW/Instability/Quadratic/Conjecture.lean). This edition adds 18 modules and [Physical](../../HPTBW/Physical.lean). The build uses Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 | Check | Evidence |
 | --- | --- |

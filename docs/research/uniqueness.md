@@ -15,4 +15,4 @@
 
 ## 核验状态
 
-迁移后在 HPTBW-formalization 根目录设置项目和 Mathlib 缓存的 LEAN_PATH，执行 `lean -o .lake/build/lib/lean/HPTBW/Uniqueness.olean HPTBW/Uniqueness.lean`，分步与终稿编译均返回 0。另以 `lean --stdin` 导入 `HPTBW.Uniqueness`，查看 `Branch` 定义、主定理类型与传递公理，返回 0。主定理只依赖 propext、Classical.choice、Quot.sound。该定理证明局部唯一性，分支的存在性与线性化谱分支仍需由各自定理给出。
+迁移后在 HPTBW-formalization 根目录设置项目和 Mathlib 缓存的 LEAN_PATH，执行 `lean -o .lake/build/lib/lean/HPTBW/Uniqueness.olean HPTBW/Stokes/Uniqueness.lean`，分步与终稿编译均返回 0。另以 `lean --stdin` 导入 `HPTBW.Uniqueness`，查看 `Branch` 定义、主定理类型与传递公理，返回 0。主定理只依赖 propext、Classical.choice、Quot.sound。该定理证明局部唯一性，分支的存在性与线性化谱分支仍需由各自定理给出。

@@ -1,6 +1,6 @@
 # P5 · A three-term expansion for the collision wavenumber
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![P5 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p5)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5)
 
@@ -22,8 +22,8 @@ Let q be the absolute value of the integer mode gap p. As q → ∞ the collisio
 
 | Argument | Lean source |
 | --- | --- |
-| Signed collision equation | [`P5Collision.lean`](HPTBW/P5Collision.lean) |
-| Remainder estimates | [`P5Expansion.lean`](HPTBW/P5Expansion.lean) |
+| Signed collision equation | [`P5Collision.lean`](HPTBW/Asymptotics/P5Collision.lean) |
+| Remainder estimates | [`P5Expansion.lean`](HPTBW/Asymptotics/P5Expansion.lean) |
 | Two-sided limit for integer gaps | [`P5.lean`](HPTBW/P5.lean) |
 
 ## Lean 4 formal proof

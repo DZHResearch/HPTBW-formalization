@@ -52,4 +52,10 @@ Optional [symbolic checks](evidence/README.md#optional-algebra-check) use SymPy.
 
 [Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5) builds the Lean targets on GitHub's Ubuntu runner, checks the baseline axiom report, and replays the P5 proof in the Lean kernel.
 
-The job builds a challenge module from [the pinned P5 source](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean). CI updates only the first import to `HPTBW.Conjecture` for the current module layout. The sandboxed `lake comparator` checks the statements listed in [comparator.json](comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.
+The job builds a challenge module from [the pinned P5 source](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean). CI changes only the import paths of the reference file to match the current module layout. The sandboxed `lake comparator` checks the statements listed in [comparator.json](comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.
+
+## Module paths · 模块路径
+
+[Source guide](../HPTBW/README.md) · Existing build transcripts refer to the snapshots that produced them. Use the current workflow for a fresh check. Historical file hashes are specific to their original revisions.
+
+旧日志对应生成时的版本。复核当前源码请使用本分支工作流。核对历史校验值请检出相应旧提交。

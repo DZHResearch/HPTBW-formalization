@@ -1,5 +1,5 @@
 param(
-  [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_]+$')][string]$Module,
+  [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$')][string]$Module,
   [Parameter(Mandatory)][string[]]$Theorems
 )
 $ErrorActionPreference = 'Stop'
