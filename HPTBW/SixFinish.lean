@@ -1,5 +1,5 @@
 import HPTBW.SixOpRoot
-import Physical
+import HPTBW.Physical
 
 /-! Passage from the simple implicit root to a single unstable
 eigenvalue curve for real amplitudes, uniform in the choice of Stokes germ. -/

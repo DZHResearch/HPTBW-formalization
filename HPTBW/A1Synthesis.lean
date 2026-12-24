@@ -1,4 +1,4 @@
-import Physical
+import HPTBW.Physical
 
 /-! Continuous Fourier synthesis in the sup norm and extraction of the
 surface coefficient used for normalization. -/

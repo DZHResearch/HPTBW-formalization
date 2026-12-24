@@ -1,6 +1,6 @@
 # 反向审计报告　HPT–BW 的二阶高频失稳
 
-[完整数学证明](Proof.md) · [冻结的主定理](../../../Physical.lean#L38) · [逐声明依赖索引](evidence/Index.md) · [构建结果](evidence/build.txt)
+[完整数学证明](Proof.md) · [冻结的主定理](../../../HPTBW/Physical.lean#L38) · [逐声明依赖索引](evidence/Index.md) · [构建结果](evidence/build.txt)
 
 **审稿判定。** 按 Creedon、Deconinck、Trichtchenko 在第 2 节 Remark 1 选定的零积分常数分支、附录 B 采用的右行约定与第 3 节的存在性判据，`HPTBW.Physical.any_wavenumber` **严格蕴含**第 4 节式 (49) 后的 $`p=2`$ 二阶高频谱失稳猜想。未找到会推翻这一蕴含的实质性反例。建议公开陈述时带上这些限定。审计没有修改项目源码。
 
@@ -26,7 +26,7 @@
 
 ## 2　从最终结论倒推量词
 
-将 [Physical.lean 第 38–68 行](../../../Physical.lean#L38) 中的结合次序写开。对每个正 $`\kappa,h_0`$，置 $`\alpha=\kappa h_0`$。
+将 [Physical.lean 第 38–68 行](../../../HPTBW/Physical.lean#L38) 中的结合次序写开。对每个正 $`\kappa,h_0`$，置 $`\alpha=\kappa h_0`$。
 
 1. 存在至少一个 $`S`$ 满足 $`\mathrm{Stokes}_\alpha(S)`$。这个存在量词独立于后面的全称命题。
 2. 存在实数 $`\mu_0,\nu,C`$、复数 $`\lambda_0`$ 和函数 $`\Lambda:\mathbb R\to\mathbb C`$。它们可依赖前面的参数，在挑选任意行波族之前已经固定。
@@ -43,7 +43,7 @@
 
 **严格蕴含只需要哪几步。** 固定论文允许的一条右行小波。第 3 节逐项说明它满足 `Stokes`。取上述 $`\mu`$ 和 `MatrixEigen` 中的向量，第 4 节将方程还原为论文 (19)–(20)。因为 $`\lambda_0`$ 是指定的非零碰撞且 $`\Lambda\to\lambda_0`$，所得增长远离原点。再由实部极限，缩小 $`r_S`$ 可同时取得上界 $`3C\varepsilon^2/2`$。于是对所有足够小的非零振幅均有二阶高频失稳。此推理不需预设谱支解析，不需证明全实线 Floquet 分解。
 
-**不能从顶层两条极限单独读出什么。** 形式函数 $`\lambda_0+i|\varepsilon|+C\varepsilon^2`$ 满足这两条标量极限，却无有限的复二阶商。它只是对错误推理的反例，不是特征值反例。实际 [Growth.lean](../../../HPTBW/Growth.lean#L43) 还证明完整复二阶商收敛。[Conjecture.lean](../../../Conjecture.lean) 用它导出较简洁的极限。另一个[双谱支定理](../../../Physical.lean#L70) 给出实解析、局部偶及四阶误差，这些性质不应从主声明单独转述。
+**不能从顶层两条极限单独读出什么。** 形式函数 $`\lambda_0+i|\varepsilon|+C\varepsilon^2`$ 满足这两条标量极限，却无有限的复二阶商。它只是对错误推理的反例，不是特征值反例。实际 [Growth.lean](../../../HPTBW/Growth.lean#L43) 还证明完整复二阶商收敛。[Conjecture.lean](../../../HPTBW/Conjecture.lean) 用它导出较简洁的极限。另一个[双谱支定理](../../../HPTBW/Physical.lean#L70) 给出实解析、局部偶及四阶误差，这些性质不应从主声明单独转述。
 
 ## 3　反查输入是否偷偷缩小波族
 
@@ -55,7 +55,7 @@
 - **实部截取和无穷和。** `encode` 取系数实部。`coeff_eq` 先用实偶性确认虚部为零，`Match` 又逐模态核对两个复系数及波速。光滑对应任意多项式权下的绝对可和，扰动有 $`H^1`$ 控制。只在这些收敛条件成立的邻域使用 `tsum`，排除了发散级数被默认赋值零的漏洞。
 - **非空与唯一。** [固定点](../../../HPTBW/Fixed.lean) 对 $`(e,y)\mapsto(e,y-eG(e,y))`$ 用局部逆，零点导数为可逆三角算子。`symmetric_germ`、`steady_germ`、`Germ.branch` 给出已归一化的实偶行波。`p1` 给存在性，`from_fourier` 和 `stokes_iff` 将它送回微分方程。对非零 $`e`$，基频条件排除平凡波。[local_unique](../../../HPTBW/Uniqueness.lean#L194) 在无指数权的绝对和空间吸收差值估计，只在 $`e\ne0`$ 时消去非零量。故解析代表覆盖所有题设分支，而非仅举一条特殊波作例子。
 
-[branch_equivalence](../../../Physical.lean#L15) 的结论是局部匹配某条 `Paper.Branch` 当且仅当 `Stokes` 成立。没有要求两条任意延拓的全函数在远离零处一致。
+[branch_equivalence](../../../HPTBW/Physical.lean#L15) 的结论是局部匹配某条 `Paper.Branch` 当且仅当 `Stokes` 成立。没有要求两条任意延拓的全函数在远离零处一致。
 
 ## 4　从输出恢复论文算子
 

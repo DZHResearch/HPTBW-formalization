@@ -1,6 +1,6 @@
 # 论文原文与 Lean 逐项核查
 
-[中文首页](../README.zh-CN.md) · [主声明](../Physical.lean) · [Lean 展开输出](../verification/evidence/audit.txt) · [证明稿](Proof.md)
+[中文首页](../README.zh-CN.md) · [主声明](../HPTBW/Physical.lean) · [Lean 展开输出](../verification/evidence/audit.txt) · [证明稿](Proof.md)
 
 **第 4 节的存在性猜想已在原文采用的右行、两个积分常数为零的小振幅分支上证明。** Lean 主定理从周期微分方程出发，给出周期函数空间上的非零增长特征对及时间演化。
 
@@ -12,7 +12,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 
 保留原文拼写。这里的任意波数指背景行波的正波数 $`\kappa`$。论文第 3 节采用存在性判据，只要某个 Floquet 参数产生正实部特征值，即有谱不稳定性。高频要求源自远离原点的非零碰撞，$`p`$ 是碰撞的整数模态指标之差。二阶取严格正的实部首项，比单独的渐近上界更明确。
 
-[`Physical.any_wavenumber`](../Physical.lean#L38) 先量化 $`\kappa,h_0>0`$，设 $`\alpha=\kappa h_0`$，给出分支存在性，再选定 $`\mu_0,\nu,C,\lambda_0,\Lambda`$。对每条 `Physical.Stokes` 和一切充分小的正负非零实振幅，存在非零 $`H^1`$ 向量，满足式 (19)，同时
+[`Physical.any_wavenumber`](../HPTBW/Physical.lean#L38) 先量化 $`\kappa,h_0>0`$，设 $`\alpha=\kappa h_0`$，给出分支存在性，再选定 $`\mu_0,\nu,C,\lambda_0,\Lambda`$。对每条 `Physical.Stokes` 和一切充分小的正负非零实振幅，存在非零 $`H^1`$ 向量，满足式 (19)，同时
 
 ```math
 \mu=\mu_0+\nu\varepsilon^2,\qquad
@@ -61,7 +61,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 
 物理分支的输入是 $`\eta,u`$ 均一致趋零，$`c\to c_0>0`$。在足够小的邻域有 $`c-\|u\|_\infty\ge c_0/2`$。由 $`(cu-u^2/2)'=(c-u)u'`$ 和乘子估计先控制 $`\|u'\|_2`$，再用 $`(c-u)\eta'=(1+\eta)u'`$ 控制 $`\|\eta'\|_2`$。[small_cf](../HPTBW/SmallCircle.lean) 由此推出两列 Fourier 系数的绝对和都趋零。反向由级数绝对和控制一致范数。
 
-[branch_equivalence](../Physical.lean#L15) 证明每条物理分支等价于存在一条在零附近逐模态匹配的系数分支。[roundtrip 和 roundtrip_coeff](../HPTBW/BranchEquiv.lean) 证明两个方向局部往返一致。局部表述保留了原题对小振幅的限制。
+[branch_equivalence](../HPTBW/Physical.lean#L15) 证明每条物理分支等价于存在一条在零附近逐模态匹配的系数分支。[roundtrip 和 roundtrip_coeff](../HPTBW/BranchEquiv.lean) 证明两个方向局部往返一致。局部表述保留了原题对小振幅的限制。
 
 ### 3.3 谱算子与增长
 
