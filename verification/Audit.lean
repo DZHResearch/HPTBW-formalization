@@ -1,4 +1,4 @@
-import Physical
+import HPTBW.Physical
 
 open HPTBW HPTBW.Paper
 

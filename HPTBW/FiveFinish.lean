@@ -1,5 +1,5 @@
 import HPTBW.FiveOpRoot
-import Physical
+import HPTBW.Physical
 
 /-! Passage from the two signed implicit branches to a single unstable
 eigenvalue curve for real amplitudes, uniform in the choice of Stokes germ. -/
