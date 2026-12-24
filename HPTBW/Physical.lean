@@ -1,4 +1,4 @@
-import Conjecture
+import HPTBW.Conjecture
 import HPTBW.Operator
 import HPTBW.PhysicalCollision
 

@@ -8,7 +8,7 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
-      - 'comparator.json'
+      - 'verification/comparator.json'
       - '.github/workflows/lean.yml'
       - 'verification/**/*.py'
       - 'verification/**/*.sh'
@@ -74,4 +74,4 @@ jobs:
           set -euo pipefail
           git show 46165d8e564e2228c76db4ddffabf120197a6834:HPTBW/ArcMain.lean > Challenge.lean
           printf '\n[[lean_lib]]\nname = "Challenge"\n' >> lakefile.toml
-          lake comparator --config=comparator.json
+          lake comparator --config=verification/comparator.json

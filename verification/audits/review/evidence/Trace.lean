@@ -1,11 +1,11 @@
-import Physical
+import HPTBW.Physical
 open Lean
 
 -- Read-only query for the elaborated types and proof terms.
 #eval show CoreM Unit from do
   let env ← getEnv
   let modName := fun n => (env.getModuleIdxFor? n).map (fun i => env.header.moduleNames[i.toNat]!) |>.getD Name.anonymous
-  let localDecl := fun n => let m := modName n; Name.isPrefixOf `HPTBW m || m == `Physical || m == `Conjecture
+  let localDecl := fun n => let m := modName n; Name.isPrefixOf `HPTBW m
   let mut todo := #[`HPTBW.Physical.any_wavenumber]
   let mut seen : NameSet := {}
   while !todo.isEmpty do
