@@ -8,10 +8,10 @@ import hashlib
 import re
 import sys
 
-output = Path('.lake/build/lib/lean/HPTBW')
+output = Path('.lake/build/lib/lean/HPTBW/Certificates/Quartic')
 output.mkdir(exist_ok=True, parents=True)
-sources = {p.stem:p for p in Path('HPTBW').glob('P4*.lean')}
-deps = {n:set(re.findall(r'^import HPTBW\.(P4\w*)',p.read_text(encoding='utf8'),re.M))
+sources = {p.stem:p for p in Path('HPTBW/Certificates/Quartic').glob('P4*.lean')}
+deps = {n:set(re.findall(r'^import HPTBW\.Certificates\.Quartic\.(P4\w*)',p.read_text(encoding='utf8'),re.M))
         for n,p in sources.items()}
 def digest(p):
     return hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()

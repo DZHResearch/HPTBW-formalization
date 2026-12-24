@@ -6,7 +6,7 @@ def project (m : Name) := Name.isPrefixOf `HPTBW m
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut mods := #[`HPTBW.FiveMain]
+  let mut mods := #[`HPTBW.Instability.Quintic.FiveMain]
   let mut imports : Array Import := #[]
   let mut cs : Std.HashMap Name ConstantInfo := {}
   let mut i := 0

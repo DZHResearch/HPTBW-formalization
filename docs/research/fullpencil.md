@@ -1,6 +1,6 @@
 # 完整加权空间的谱算子
 
-`HPTBW/FullPencil.lean` 依赖 `Residual`、`Existence`、`BaseInverse` 和 `SpectralFamily`。目标为在所有整数模态上构造 T + e(N + eM)，并将其和原算子的残差逐项对应。
+`HPTBW/Reduction/FullPencil.lean` 依赖 `Residual`、`Existence`、`BaseInverse` 和 `SpectralFamily`。目标为在所有整数模态上构造 T + e(N + eM)，并将其和原算子的残差逐项对应。
 
 ## 接口
 

@@ -51,7 +51,7 @@ jobs:
       - name: Fetch the locked Mathlib dependencies
         run: |
           set -euo pipefail
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' HPTBW/*.lean | tr -d '\r' | sort -u)
+          mapfile -t modules < <(find HPTBW -type f -name '*.lean' -exec awk '/^import Mathlib\./ {print $2}' {} + | tr -d '\r' | sort -u)
           test "${#modules[@]}" -gt 0
           lake exe cache get "${modules[@]}"
           git diff --exit-code -- lake-manifest.json lean-toolchain
@@ -75,6 +75,6 @@ jobs:
       - name: Compare the A2 theorem statements with Comparator
         run: |
           set -euo pipefail
-          git show d33e6a4bc82a0eeb18b834689628ccc367ae4352:HPTBW/A2.lean > Challenge.lean
+          git show d33e6a4bc82a0eeb18b834689628ccc367ae4352:HPTBW/A2.lean | sed 's/^import HPTBW\.A2Geometry$/import HPTBW.Analyticity.Floquet.A2Geometry/; s/^import HPTBW\.A2Paths$/import HPTBW.Analyticity.Floquet.A2Paths/' > Challenge.lean
           printf '\n[[lean_lib]]\nname = "Challenge"\n' >> lakefile.toml
           lake comparator --config=verification/comparator.json

@@ -1,6 +1,6 @@
 # P3 核对结果 · 临界零点与五阶反例
 
-本页保存最初的核对过程。临界根局部唯一性与笔记符号的 Lean 证明见[补充说明](P3Signed.md)及[原频率代入](../HPTBW/P3Original.lean)。
+本页保存最初的核对过程。临界根局部唯一性与笔记符号的 Lean 证明见[补充说明](P3Signed.md)及[原频率代入](../HPTBW/Certificates/Cubic/P3Original.lean)。
 
 **结论。** 在 Creedon、Deconinck 与 Trichtchenko（2021）采用的双零积分常数、正波速实偶 Stokes 波上，论文图 6 所指的三阶零点就是五阶定理固定的水深。此处存在实部为正的 $p=3$ Bloch 特征值，反驳第 5 节式 (53) 后关于更高阶仍无失稳的猜想。三阶耦合消失、四阶无实部修正与五阶增长相容。
 
@@ -8,16 +8,16 @@
 
 ## 1. 两种记号对应同一次碰撞
 
-取 $a=\alpha>0$，$c_0^2=\tanh(a)/a$，$g=ac_0$，$w(q)=\sqrt{q\tanh(aq)/\tanh(a)}$。取 $x\in(0,1)$ 满足 $w(x)+w(x+3)=3$，$s=x+w(x)$，$q_i=x+i$。对正 $q$，$w(q)$ 严格递增，故 $x$ 唯一，见 [loc_spec 与 rising](../HPTBW/P3Location.lean)。在下文核对的水深区间内，$0.81375<x<0.81381$。
+取 $a=\alpha>0$，$c_0^2=\tanh(a)/a$，$g=ac_0$，$w(q)=\sqrt{q\tanh(aq)/\tanh(a)}$。取 $x\in(0,1)$ 满足 $w(x)+w(x+3)=3$，$s=x+w(x)$，$q_i=x+i$。对正 $q$，$w(q)$ 严格递增，故 $x$ 唯一，见 [loc_spec 与 rising](../HPTBW/Certificates/Cubic/P3Location.lean)。在下文核对的水深区间内，$0.81375<x<0.81381$。
 
 | 对应项 | 原文 | 项目 |
 |---|---|---|
 | 行波与振幅 | (11)–(13)，Remark 1 | $I_1=I_2=0$，$\varepsilon=2\widehat\eta(1)$ |
 | 碰撞 | (21)–(24)，$m-n=3$ | $n=-4,m=-1,\mu_0=1-x$，$n+\mu_0=-q_3,m+\mu_0=-q_0$ |
 | 有符号频率 | $\omega_j=\omega_a(j+\mu_0)$ | $\omega_n=-g w(q_3),\ \omega_m=-g w(q_0)$，$\lambda_0=-igs\ne0$ |
-| 谱问题 | (19)–(20)，第 5 页的判据 | [Physical.Eigen](../HPTBW/PhysicalPDE.lean)，周期 $H^1$ 非零向量，同一时间单位 |
+| 谱问题 | (19)–(20)，第 5 页的判据 | [Physical.Eigen](../HPTBW/PhysicalSpace/PhysicalPDE.lean)，周期 $H^1$ 非零向量，同一时间单位 |
 
-[Third](../HPTBW/P3Modes.lean) 核查两支色散关系和第一布里渊区。水深先固定，Bloch 指数随振幅调整。
+[Third](../HPTBW/Certificates/Cubic/P3Modes.lean) 核查两支色散关系和第一布里渊区。水深先固定，Bloch 指数随振幅调整。
 
 ## 2. 从两条可解性条件直接推导
 
@@ -39,7 +39,7 @@ F_j=\sum_{d=0}^{j-1}(V_{j-d}h_d+H_{j-d}v_d),\quad
 P_j=\sum_{d=0}^{j-1}V_{j-d}v_d,\qquad R_j=r_{i_j}F_j+P_j .
 $$
 
-由 (20)，在输出波数 $-q_i$ 上，将速度行除以 $c_0$，再把 $\lambda-L$ 除以 $igq_i$，两行变成 $r_i h_j-v_j-F_j$ 与 $-K_i h_j+r_i v_j-P_j$。中间两步取 $h_j=-R_j/D_{i_j}$，$v_j=r_{i_j}h_j-F_j$。两方向的 $R_3$ 相等且为 $b_3$，见 [reciprocity、rows](../HPTBW/P3Correspondence.lean) 与 [offdiag](../HPTBW/FiveMatch.lean)。
+由 (20)，在输出波数 $-q_i$ 上，将速度行除以 $c_0$，再把 $\lambda-L$ 除以 $igq_i$，两行变成 $r_i h_j-v_j-F_j$ 与 $-K_i h_j+r_i v_j-P_j$。中间两步取 $h_j=-R_j/D_{i_j}$，$v_j=r_{i_j}h_j-F_j$。两方向的 $R_3$ 相等且为 $b_3$，见 [reciprocity、rows](../HPTBW/P3Correspondence.lean) 与 [offdiag](../HPTBW/Instability/Quintic/FiveMatch.lean)。
 
 终点左向量由 (35) 得 $(1,1/r_i)$，与右向量配对为 2。将 $-igq_i(F_3+P_3/r_i)$ 中的 $i$ 提出，按 (A28a,b) 读取系数，得到
 
@@ -67,7 +67,7 @@ $$
 \mathcal S_3=g^2x(x+3)b_3 .
 $$
 
-再代入附录 A，按双曲正切加法公式核对 [b3Core](../HPTBW/P3Formula.lean) 中参与结果的运算。分母除常数外只涉及正尺度、正波数、非零端点频率、两个中间色散间隙、正的双曲正切加法分母及 $1-k_j>0$。后者来自 $\tanh z/z$ 在正轴严格递减。笔记中的成对线性频率分母之积为 $-g^2 q_i^2 D_i$。原式和通分步骤在临界点均有效。未依赖 PowerExpand 选根的合法性，也未运行整本 Mathematica。
+再代入附录 A，按双曲正切加法公式核对 [b3Core](../HPTBW/Certificates/Cubic/P3Formula.lean) 中参与结果的运算。分母除常数外只涉及正尺度、正波数、非零端点频率、两个中间色散间隙、正的双曲正切加法分母及 $1-k_j>0$。后者来自 $\tanh z/z$ 在正轴严格递减。笔记中的成对线性频率分母之积为 $-g^2 q_i^2 D_i$。原式和通分步骤在临界点均有效。未依赖 PowerExpand 选根的合法性，也未运行整本 Mathematica。
 
 ### 原文与注释中的差异
 
@@ -87,7 +87,7 @@ $$
 
 所以这里有且仅有一个单零点。Lean 的 starA 是较宽区间 $(1.1862011336998,1.1862011337000)$ 内的精确零点，故必为此根。直接取十进制 $1.1862$ 时 $\mathcal S_3\approx-3.33110\times10^{-7}$。局部唯一性由上述区间程序给出，未断言全正轴唯一。
 
-[反例定理](../HPTBW/P3Correspondence.lean) 固定该水深，在 $\mu=1-x-d\varepsilon^2-D\varepsilon^4$ 上应用 [critical_instability](../HPTBW/FiveMain.lean)。至少有一族符合条件的波。对每族及其所有充分小的非零实振幅，都有趋于上述非零碰撞频率的特征值，满足
+[反例定理](../HPTBW/P3Correspondence.lean) 固定该水深，在 $\mu=1-x-d\varepsilon^2-D\varepsilon^4$ 上应用 [critical_instability](../HPTBW/Instability/Quintic/FiveMain.lean)。至少有一族符合条件的波。对每族及其所有充分小的非零实振幅，都有趋于上述非零碰撞频率的特征值，满足
 
 $$
 \Re\lambda_+(\varepsilon)=C|\varepsilon|^5+o(|\varepsilon|^5),\qquad

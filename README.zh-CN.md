@@ -1,6 +1,6 @@
 # A2 · 沿解析路径追踪整个失稳区间
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![A2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa2)
 
@@ -20,9 +20,9 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 命题定义 | [`A2Statement.lean`](HPTBW/A2Statement.lean) |
-| 区间几何 | [`A2Geometry.lean`](HPTBW/A2Geometry.lean) |
-| 解析路径 | [`A2Paths.lean`](HPTBW/A2Paths.lean) |
+| 命题定义 | [`A2Statement.lean`](HPTBW/Analyticity/Floquet/A2Statement.lean) |
+| 区间几何 | [`A2Geometry.lean`](HPTBW/Analyticity/Floquet/A2Geometry.lean) |
+| 解析路径 | [`A2Paths.lean`](HPTBW/Analyticity/Floquet/A2Paths.lean) |
 | 覆盖定理 | [`A2.lean`](HPTBW/A2.lean) |
 
 ## Lean 4 形式化证明

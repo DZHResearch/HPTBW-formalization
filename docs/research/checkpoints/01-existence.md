@@ -1,6 +1,6 @@
 # 01 · 行波存在性已核验
 
-起点 90833cf。源码 HPTBW/Existence.lean，依赖与论证见 ../Progress.md。保持 HPTBW/Model.lean 未变。本阶段 Lake 目标构建成功，独立导入 3 条定理，均仅依赖 propext、Classical.choice、Quot.sound，类型见 ../logs/01-existence.txt。
+起点 90833cf。源码 HPTBW/Stokes/Existence.lean，依赖与论证见 ../Progress.md。保持 HPTBW/Foundations/Model.lean 未变。本阶段 Lake 目标构建成功，独立导入 3 条定理，均仅依赖 propext、Classical.choice、Quot.sound，类型见 ../logs/01-existence.txt。
 
 重跑命令（仓库根目录 PowerShell）
 

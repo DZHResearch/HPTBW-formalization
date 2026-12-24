@@ -1,6 +1,6 @@
 # A2 · Analytic paths across the unstable interval
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![A2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa2)
 
@@ -20,9 +20,9 @@ On the scale μ = μ₀ + ε²t, the two endpoints and the maximizer are analyti
 
 | Argument | Lean source |
 | --- | --- |
-| Statement | [`A2Statement.lean`](HPTBW/A2Statement.lean) |
-| Interval geometry | [`A2Geometry.lean`](HPTBW/A2Geometry.lean) |
-| Analytic paths | [`A2Paths.lean`](HPTBW/A2Paths.lean) |
+| Statement | [`A2Statement.lean`](HPTBW/Analyticity/Floquet/A2Statement.lean) |
+| Interval geometry | [`A2Geometry.lean`](HPTBW/Analyticity/Floquet/A2Geometry.lean) |
+| Analytic paths | [`A2Paths.lean`](HPTBW/Analyticity/Floquet/A2Paths.lean) |
 | Coverage theorem | [`A2.lean`](HPTBW/A2.lean) |
 
 ## Lean 4 formal proof

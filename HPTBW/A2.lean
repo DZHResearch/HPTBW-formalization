@@ -1,5 +1,13 @@
-import HPTBW.A2Geometry
-import HPTBW.A2Paths
+import HPTBW.Analyticity.Floquet.A2Geometry
+import HPTBW.Analyticity.Floquet.A2Paths
+
+/-!
+# A2 · Analytic Floquet paths for the second collision
+
+Track the two endpoints and the point of peak growth separately.
+The path family then covers the intervening unstable interval.
+Analytic selection of normalized eigenpairs is a separate question (A1).
+-/
 
 /-! Analytic Floquet parametrization for the physical p = 2 isola.
 Use the same local uniqueness argument as P2 to transfer the spectrum
