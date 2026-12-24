@@ -59,7 +59,10 @@ jobs:
       - name: Build all Lean targets
         run: lake build
 
-      - name: Audit the permitted axioms
+      - name: Test the axiom checker
+        run: python3 verification/test_axioms.py
+
+      - name: Audit baseline and core theorem axioms
         run: lake env python3 verification/check_axioms.py
 
       - name: Replay the P5 proof in the Lean kernel

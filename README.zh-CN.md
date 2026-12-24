@@ -45,6 +45,6 @@ lake exe cache get
 lake build
 ```
 
-[公理审计](verification/check_axioms.py) · [内核重放](verification/P5Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
+[定理级公理审计](verification/TheoremAudit.lean) · [内核重放](verification/P5Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
 
 相关命题　[P4 一般阶与六阶例外](https://github.com/DZHResearch/HPTBW-formalization/blob/p4/README.zh-CN.md)
