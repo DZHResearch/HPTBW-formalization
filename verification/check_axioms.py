@@ -1,27 +1,91 @@
-"""Run from the repository root with lake env python verification/check_axioms.py."""
+"""Run from the repository root with lake env python3 verification/check_axioms.py."""
+import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
-audit = Path("verification/Audit.lean")
-expected = re.findall(r"^#print axioms (\S+)$", audit.read_text(encoding="utf-8"), re.M)
-required = {"HPTBW.Paper." + name for name in
+ROOT = Path(__file__).resolve().parent.parent
+VERIFY = ROOT / "verification"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+BRANCH = 'a2'
+CORE = (
+    "HPTBW.Physical.a2",
+)
+BASELINE = {"HPTBW.Paper." + n for n in
             ("p1", "explicit_growth", "spectral_pair", "any_wavenumber")}
-required.update({"HPTBW.Physical.any_wavenumber", "HPTBW.Physical.spectral_pair", "HPTBW.Physical.branch_equivalence", "HPTBW.Physical.spectrum_iff"})
-if not required.issubset(expected):
-    raise SystemExit("Missing a principal theorem in Audit.lean")
-result = subprocess.run(["lean", str(audit)], stdout=subprocess.PIPE,
-                        stderr=subprocess.STDOUT, encoding="utf-8")
-print(result.stdout, end="")
-result.check_returncode()
-rows = re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", result.stdout, re.M)
-if sorted(name for name, _ in rows) != sorted(expected):
-    raise SystemExit("Incomplete or unexpected axiom report")
-allowed = {"propext", "Classical.choice", "Quot.sound"}
-for name, names in rows:
-    extra = {s.strip() for s in names.split(",")} - allowed
-    if extra:
-        raise SystemExit(f"{name} uses unexpected axioms {extra}")
-print(f"Checked {len(rows)} declarations against the standard axiom list.")
+BASELINE.update("HPTBW.Physical." + n for n in
+                ("any_wavenumber", "spectral_pair", "branch_equivalence", "spectrum_iff"))
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def targets(config, source):
+    require(sorted(config["theorem_names"]) == sorted(CORE),
+            "Comparator targets differ from the branch theorem list")
+    require(sorted(config["permitted_axioms"]) == sorted(ALLOWED),
+            "Comparator axiom policy differs from the standard allowlist")
+    commands = ["import HPTBW"] + ["#print axioms " + name for name in CORE]
+    require(source.split() == "\n".join(commands).split(),
+            "TheoremAudit.lean must check every core theorem exactly once")
+
+
+def parse(output, expected):
+    rows = {}
+    for match in re.finditer(
+        r"^'([^'\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$",
+        output, re.M
+    ):
+        name, raw = match.groups()
+        require(name not in rows, f"Duplicate axiom report for {name}")
+        axioms = {a.strip() for a in raw.split(",")} if raw else set()
+        extra = axioms - ALLOWED
+        require(not extra, f"{name} uses unexpected axioms {sorted(extra)}")
+        rows[name] = sorted(axioms)
+    missing, extra = set(expected) - rows.keys(), rows.keys() - set(expected)
+    require(not missing and not extra and len(rows) == len(expected),
+            f"Incomplete axiom audit: missing {sorted(missing)}, unexpected {sorted(extra)}")
+    return rows
+
+
+def run(file, expected):
+    result = subprocess.run(["lean", "-s65536", str(file)], cwd=ROOT, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, encoding="utf-8")
+    print(result.stdout, end="")
+    result.check_returncode()
+    return parse(result.stdout, expected)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    baseline = VERIFY / "Audit.lean"
+    core = VERIFY / "TheoremAudit.lean"
+    cfg = json.loads((VERIFY / "comparator.json").read_text(encoding="utf-8"))
+    targets(cfg, core.read_text(encoding="utf-8"))
+    if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_EVENT_NAME") == "push":
+        require(os.environ["GITHUB_REF_NAME"] == BRANCH, "Incorrect audit for this branch")
+    names = re.findall(r"^#print axioms (\S+)$", baseline.read_text(encoding="utf-8"), re.M)
+    require(len(set(names)) == len(names) == 87 and BASELINE.issubset(names),
+            "Expected the 87 distinct baseline declarations including all principal P1 results")
+    base = run(baseline, names)
+    rows = run(core, CORE)
+    lines = [f"### Theorem axiom audit · {BRANCH}", "",
+             f"Baseline: {len(base)} declarations. Core: {len(rows)} theorems. "
+             f"Distinct declarations: {len(base.keys() | rows.keys())}.", "",
+             "| Theorem | Transitive axioms | Result |", "| --- | --- | --- |"]
+    for name, axioms in rows.items():
+        deps = ", ".join(f"`{a}`" for a in axioms) or "None"
+        lines.append(f"| `{name}` | {deps} | Pass |")
+    report = "\n".join(lines) + "\n"
+    print(report)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write(report)
+
+
+if __name__ == "__main__":
+    main()

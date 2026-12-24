@@ -44,6 +44,6 @@ lake exe cache get
 lake build
 ```
 
-[公理审计](verification/check_axioms.py) · [内核重放](verification/A2Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
+[定理级公理审计](verification/TheoremAudit.lean) · [内核重放](verification/A2Replay.lean) · [Comparator 配置](verification/comparator.json) · [核验工作流](.github/workflows/lean.yml)
 
 相关命题　[P2 局部谱岛的形状](https://github.com/DZHResearch/HPTBW-formalization/blob/p2/README.zh-CN.md) · [A1 归一化特征对](https://github.com/DZHResearch/HPTBW-formalization/blob/a1/README.zh-CN.md)

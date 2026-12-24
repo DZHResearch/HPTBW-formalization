@@ -44,6 +44,6 @@ lake exe cache get
 lake build
 ```
 
-[Axiom audit](verification/check_axioms.py) · [Kernel replay](verification/A2Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
+[Theorem axiom audit](verification/TheoremAudit.lean) · [Kernel replay](verification/A2Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
 
 Related  ·  [P2 Shape of the local isola](https://github.com/DZHResearch/HPTBW-formalization/blob/p2/README.md) · [A1 Normalized eigenpairs](https://github.com/DZHResearch/HPTBW-formalization/blob/a1/README.md)
