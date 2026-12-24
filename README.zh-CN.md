@@ -1,6 +1,6 @@
 # A1 · 特征对何时随振幅解析变化？
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![A1 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1)
 
@@ -20,9 +20,9 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 局部图表示 | [`A1Graph.lean`](HPTBW/A1Graph.lean) |
-| 解析性判据 | [`A1Criterion.lean`](HPTBW/A1Criterion.lean) |
-| 端点路径 | [`A1Paths.lean`](HPTBW/A1Paths.lean) |
+| 局部图表示 | [`A1Graph.lean`](HPTBW/Analyticity/Eigenpairs/A1Graph.lean) |
+| 解析性判据 | [`A1Criterion.lean`](HPTBW/Analyticity/Eigenpairs/A1Criterion.lean) |
+| 端点路径 | [`A1Paths.lean`](HPTBW/Analyticity/Eigenpairs/A1Paths.lean) |
 | 特征对的选取 | [`A1.lean`](HPTBW/A1.lean) |
 
 ## Lean 4 形式化证明

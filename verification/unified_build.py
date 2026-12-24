@@ -6,16 +6,15 @@ from graphlib import TopologicalSorter
 base=Path('.lake/build/lib/lean')
 root=Path('.lake/unified-build')
 root.mkdir(parents=True,exist_ok=True)
-files={f.stem:f for f in Path('HPTBW').glob('*.lean')}
-files.update({n:Path(n+'.lean') for n in ['Conjecture','Physical']})
-deps={n:set(re.findall(r'^import (?:HPTBW\.)?(\w+)\s*$',f.read_text(encoding='utf8'),re.M)) & files.keys() for n,f in files.items()}
+files={f.stem:f for f in Path('HPTBW').rglob('*.lean')}
+deps={n:set(re.findall(r'^import HPTBW\.(?:\w+\.)*(\w+)\s*$',f.read_text(encoding='utf8'),re.M)) & files.keys() for n,f in files.items()}
 def closure(initial):
  s=set(initial)
  while True:
   old=len(s)
   for n in list(s):s.update(deps[n])
   if old==len(s):return s
-selected=closure(re.findall(r'^import HPTBW\.(\w+)',Path('verification/UnifiedAudit.lean').read_text(encoding='utf8'),re.M))
+selected=closure(re.findall(r'^import HPTBW\.(?:\w+\.)*(\w+)',Path('verification/UnifiedAudit.lean').read_text(encoding='utf8'),re.M))
 if '--all' not in sys.argv:
  selected={n for n in selected if n.startswith(('General','Slice','Six','Leading','AllOp','Morse','Center','Peak','Discriminant','SchurS','ResonanceB','ResonanceI','ResonanceD','P3Secant','P3Isolation','P3Notebook','P3Correspondence','P3Signed','P3Original','PhysicalPeak','PhysicalRate','IslandLaw','HighOrder','QuarticLaw'))}
 

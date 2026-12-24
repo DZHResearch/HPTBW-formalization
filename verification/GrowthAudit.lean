@@ -1,4 +1,4 @@
-import HPTBW.Growth
+import HPTBW.Instability.Quadratic.Growth
 
 #print HPTBW.F
 #print HPTBW.wave

@@ -6,9 +6,8 @@ base=Path('.lake/a1-clean/lib').resolve()
 os.environ['LEAN_PATH']=os.pathsep.join([str(base)]+[p for p in os.environ['LEAN_PATH'].split(os.pathsep) if p and not (Path(p)/'HPTBW').exists()])
 root=Path('.lake/a1-clean/log')
 root.mkdir(parents=True,exist_ok=True)
-files={f.stem:f for f in Path('HPTBW').glob('*.lean')}
-files.update({n:Path(n+'.lean') for n in ['Conjecture','Physical']})
-deps={n:set(re.findall(r'^import (?:HPTBW\.)?(\w+)\s*$',f.read_text(encoding='utf8'),re.M)) & files.keys() for n,f in files.items()}
+files={f.stem:f for f in Path('HPTBW').rglob('*.lean')}
+deps={n:set(re.findall(r'^import HPTBW\.(?:\w+\.)*(\w+)\s*$',f.read_text(encoding='utf8'),re.M)) & files.keys() for n,f in files.items()}
 def closure(initial):
  s=set(initial)
  while True:

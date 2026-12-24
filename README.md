@@ -1,6 +1,6 @@
 # A1 · When are eigenpairs analytic in amplitude?
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![A1 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=a1)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Aa1)
 
@@ -20,9 +20,9 @@ Consider μ = μ₀ + ε²t(ε) with t real analytic at zero. Normalized eigenpa
 
 | Argument | Lean source |
 | --- | --- |
-| Local graph | [`A1Graph.lean`](HPTBW/A1Graph.lean) |
-| Analyticity criterion | [`A1Criterion.lean`](HPTBW/A1Criterion.lean) |
-| Endpoint paths | [`A1Paths.lean`](HPTBW/A1Paths.lean) |
+| Local graph | [`A1Graph.lean`](HPTBW/Analyticity/Eigenpairs/A1Graph.lean) |
+| Analyticity criterion | [`A1Criterion.lean`](HPTBW/Analyticity/Eigenpairs/A1Criterion.lean) |
+| Endpoint paths | [`A1Paths.lean`](HPTBW/Analyticity/Eigenpairs/A1Paths.lean) |
 | Eigenpair selection | [`A1.lean`](HPTBW/A1.lean) |
 
 ## Lean 4 formal proof

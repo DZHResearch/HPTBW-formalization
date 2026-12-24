@@ -1,4 +1,12 @@
-import HPTBW.A1Paths
+import HPTBW.Analyticity.Eigenpairs.A1Paths
+
+/-!
+# A1 · Analytic selection along a detuning path
+
+The parameter of the eigenpair is the amplitude. Compare interior paths
+with paths through an endpoint: existence of spectral points alone does
+not give an analytic choice of normalized eigenvectors.
+-/
 
 /-! CDT §4.1 (25)–(29). A1 is the project label for the analyticity
 assumption. The detuning is allowed to move analytically at second order. -/

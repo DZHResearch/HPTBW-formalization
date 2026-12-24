@@ -1,6 +1,6 @@
 # 07 · 固定临界水深下的五阶失稳
 
-[主定理与精确量词](../../../HPTBW/FiveMain.lean) · [推导](../../P3.md) · [构建记录](../../../verification/evidence/five-build.txt) · [独立导入和公理审计](../../../verification/evidence/five-audit.txt) · [内核重放](../../../verification/evidence/five-replay.txt)
+[主定理与精确量词](../../../HPTBW/Instability/Quintic/FiveMain.lean) · [推导](../../P3.md) · [构建记录](../../../verification/evidence/five-build.txt) · [独立导入和公理审计](../../../verification/evidence/five-audit.txt) · [内核重放](../../../verification/evidence/five-replay.txt)
 
 ## 结论与范围
 
@@ -16,13 +16,13 @@ Lean 4.36.0 重编 40 个新增模块，无错误或警告。独立导入核对�
 
 | 核查问题 | 反查结果和源码 |
 |---|---|
-| 特征向量是否可能为零或只满足有限维方程 | [主定理](../../../HPTBW/FiveMain.lean)同时要求 [MatrixEigen](../../../HPTBW/Operator.lean) 与 [Eigen](../../../HPTBW/PhysicalPDE.lean)。两者都要求至少一个分量非零，周期扰动具有平方可积的弱导数。前者直接给出两行算子等式，后者检验两条通量的一阶变分与 Bloch 导数。 |
-| 是否假定了某条解析行波才得到物理结论 | [finish](../../../HPTBW/FiveFinish.lean) 给出一个物理行波族的存在性，利用 [branch_equivalence](../../../HPTBW/Physical.lean) 和局部唯一性转移至全部合格行波族。主定理无输入假设。 |
-| 正负振幅是否都覆盖 | [two_roots](../../../HPTBW/FiveOpRoot.lean) 对两个符号分别应用隐函数定理。用相反的根处理负振幅，得到以绝对值五次幂度量的双侧极限。[remainder](../../../HPTBW/FiveFinish.lean) 处理整个复特征值的余项。 |
-| 约化行列式是否属于真实算子 | [reduction](../../../HPTBW/FiveMain.lean) 给出行波芽与两列的存在性。以 [实际双分量方程](../../../HPTBW/FiveBase.lean) 为准，在所有整数模态上保留第一行，仅在 −1、−4 处用表面振幅替换第二行。[谱隙](../../../HPTBW/FiveOpGap.lean)、[有界逆](../../../HPTBW/FiveOpInv.lean) 和[解析列](../../../HPTBW/FiveOpBorder.lean)作用于指数加权空间。[提升](../../../HPTBW/FiveOpLift.lean) 用两列的非平凡线性组合消去两个残差，证明零点足以给出原问题的特征值。 |
-| 失谐是否小于五阶 | [jac_ne](../../../HPTBW/FiveJac.lean) 由两条色散支的导数证明同一线性系统可逆。[second、fourth](../../../HPTBW/FiveMatch.lean) 消去两条对角项的二阶和四阶。[Detuned.diagonal](../../../HPTBW/FiveDetune.lean) 从六阶余项得到两条对角残差均为五阶小 o。 |
-| 五阶公式是否真的来自原算子 | [行波系数](../../../HPTBW/FiveWave.lean) 与 [rows_of](../../../HPTBW/FiveExtract.lean) 提取实际方程的 Taylor 系数。[vanish](../../../HPTBW/FiveRows.lean) 证明所删贡献的消失。[offdiag](../../../HPTBW/FiveMatch.lean) 核验三阶和五阶的带符号系数，另一个方向由[转置对称](../../../HPTBW/FiveOpSym.lean)给出。五阶系数的严格界来自[检查点 06](06-third.md)。 |
-| 是否把水深随振幅调走 | [starA](../../../HPTBW/FiveFix.lean) 由存在定理选择，定义无振幅参数。只有 Bloch 指数和谱中心含二、四阶振幅修正。实际频率中的波速保留为该行波族的真实值。 |
+| 特征向量是否可能为零或只满足有限维方程 | [主定理](../../../HPTBW/Instability/Quintic/FiveMain.lean)同时要求 [MatrixEigen](../../../HPTBW/PhysicalSpace/Operator.lean) 与 [Eigen](../../../HPTBW/PhysicalSpace/PhysicalPDE.lean)。两者都要求至少一个分量非零，周期扰动具有平方可积的弱导数。前者直接给出两行算子等式，后者检验两条通量的一阶变分与 Bloch 导数。 |
+| 是否假定了某条解析行波才得到物理结论 | [finish](../../../HPTBW/Instability/Quintic/FiveFinish.lean) 给出一个物理行波族的存在性，利用 [branch_equivalence](../../../HPTBW/Physical.lean) 和局部唯一性转移至全部合格行波族。主定理无输入假设。 |
+| 正负振幅是否都覆盖 | [two_roots](../../../HPTBW/Instability/Quintic/FiveOpRoot.lean) 对两个符号分别应用隐函数定理。用相反的根处理负振幅，得到以绝对值五次幂度量的双侧极限。[remainder](../../../HPTBW/Instability/Quintic/FiveFinish.lean) 处理整个复特征值的余项。 |
+| 约化行列式是否属于真实算子 | [reduction](../../../HPTBW/Instability/Quintic/FiveMain.lean) 给出行波芽与两列的存在性。以 [实际双分量方程](../../../HPTBW/Instability/Quintic/FiveBase.lean) 为准，在所有整数模态上保留第一行，仅在 −1、−4 处用表面振幅替换第二行。[谱隙](../../../HPTBW/Instability/Quintic/FiveOpGap.lean)、[有界逆](../../../HPTBW/Instability/Quintic/FiveOpInv.lean) 和[解析列](../../../HPTBW/Instability/Quintic/FiveOpBorder.lean)作用于指数加权空间。[提升](../../../HPTBW/Instability/Quintic/FiveOpLift.lean) 用两列的非平凡线性组合消去两个残差，证明零点足以给出原问题的特征值。 |
+| 失谐是否小于五阶 | [jac_ne](../../../HPTBW/Instability/Quintic/FiveJac.lean) 由两条色散支的导数证明同一线性系统可逆。[second、fourth](../../../HPTBW/Instability/Quintic/FiveMatch.lean) 消去两条对角项的二阶和四阶。[Detuned.diagonal](../../../HPTBW/Instability/Quintic/FiveDetune.lean) 从六阶余项得到两条对角残差均为五阶小 o。 |
+| 五阶公式是否真的来自原算子 | [行波系数](../../../HPTBW/Instability/Quintic/FiveWave.lean) 与 [rows_of](../../../HPTBW/Instability/Quintic/FiveExtract.lean) 提取实际方程的 Taylor 系数。[vanish](../../../HPTBW/Instability/Quintic/FiveRows.lean) 证明所删贡献的消失。[offdiag](../../../HPTBW/Instability/Quintic/FiveMatch.lean) 核验三阶和五阶的带符号系数，另一个方向由[转置对称](../../../HPTBW/Instability/Quintic/FiveOpSym.lean)给出。五阶系数的严格界来自[检查点 06](06-third.md)。 |
+| 是否把水深随振幅调走 | [starA](../../../HPTBW/Instability/Quintic/FiveFix.lean) 由存在定理选择，定义无振幅参数。只有 Bloch 指数和谱中心含二、四阶振幅修正。实际频率中的波速保留为该行波族的真实值。 |
 
 另由同系列复核者阅读了原文第 4–6、12 页与上述源码，复查了新增的矩阵表述及量词。依据复核意见在推导中明确了速度扰动的两种归一化和四阶中心的范围。该复核属于同系列源码检查，未作跨模型独立评审。
 

@@ -1,11 +1,12 @@
 """Generate elementary finite jet identities, each checked in Lean."""
+from generated_source import write_generated
 from pathlib import Path
 import re
-base=Path('HPTBW')
+base=Path('HPTBW/Instability/Quintic')
 def write(name,s):
-    (base/('Five'+name+'.lean')).write_text(s+'\nend HPTBW.Five\n',encoding='utf8',newline='\n')
+    write_generated(base/('Five'+name+'.lean'), s+'\nend HPTBW.Five\n')
 def header(*deps):
-    return ''.join('import HPTBW.Five'+d+'\n' for d in deps)+"""
+    return ''.join('import HPTBW.Instability.Quintic.Five'+d+'\n' for d in deps)+"""
 noncomputable section
 open Finset
 namespace HPTBW.Five

@@ -1,4 +1,4 @@
-import HPTBW.Main
+import HPTBW.Instability.Quadratic.Main
 
 open HPTBW HPTBW.Paper
 

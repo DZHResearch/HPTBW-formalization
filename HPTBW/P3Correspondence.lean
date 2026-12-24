@@ -1,4 +1,12 @@
-import HPTBW.FiveMain
+import HPTBW.Instability.Quintic.FiveMain
+
+/-!
+# P3 · Instability at the zero of the cubic coupling
+
+Use `critical_zero` to identify the vanishing coefficient in (A29). In
+`counterexample`, the depth stays fixed at the exact root while the amplitude
+tends to zero. The real part divided by |ε|⁵ has a strictly positive limit.
+-/
 
 /-! Cubic Fredholm projections for the p=3 collision, CDT (20), (35),
 (A28) and (A29). The association to the saved Mathematica expressions

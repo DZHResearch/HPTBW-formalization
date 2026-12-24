@@ -1,4 +1,4 @@
-import HPTBW.P3
+import HPTBW.Certificates.Cubic.P3
 open HPTBW.P3
 #print left
 #print right
