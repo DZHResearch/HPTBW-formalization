@@ -1,6 +1,14 @@
-import HPTBW.Conjecture
-import HPTBW.Operator
-import HPTBW.PhysicalCollision
+import HPTBW.Instability.Quadratic.Conjecture
+import HPTBW.PhysicalSpace.Operator
+import HPTBW.PhysicalSpace.PhysicalCollision
+
+/-!
+# P1 · Quadratic growth in the periodic problem
+
+Fix the wavenumber and depth before taking the small-amplitude limit.
+At the chosen Floquet detuning, `any_wavenumber` gives positive quadratic growth.
+The two-branch expansion is `spectral_pair`. The full local curve is treated in P2.
+-/
 
 /-!
 The periodic-function formulation of the conjecture following equation (49).

@@ -1,6 +1,6 @@
 # HPT–BW Stokes 波的高频不稳定性
 
-[English](README.md) · [原文对照](docs/PaperAlignment.zh-CN.md) · [中文标注版 PDF](docs/CDT-2021-annotated.zh-CN.pdf) · [P1 证明导读](docs/README.md) · [机器核验](verification/README.md)
+[English](README.md) · [原文对照](docs/PaperAlignment.zh-CN.md) · [中文标注版 PDF](docs/CDT-2021-annotated.zh-CN.pdf) · [P1 证明导读](docs/README.md) · [机器核验](verification/README.md) · [源码导读](HPTBW/README.md)
 
 本项目用 Lean 4 研究 HPT–BW 小振幅周期 Stokes 波的高频谱不稳定性，给出以下论文中五个数学问题的证明或反例，并考察三项解析性假设。
 
@@ -112,7 +112,7 @@ lake build
 
 [定理级公理审计](verification/TheoremAudit.lean) · 每项核心定理的公理依赖见对应分支的工作流运行摘要。
 
-每行徽章显示对应分支的自动核验状态。点击徽章可查看运行记录。在 `main` 中使用 `import HPTBW`，从[周期波主定理](HPTBW/Physical.lean#L38)开始阅读。
+每行徽章显示对应分支的自动核验状态。点击徽章可查看运行记录。在 `main` 中使用 `import HPTBW`，从[周期波主定理](HPTBW/Physical.lean#L46)开始阅读。
 
 ## 引用
 

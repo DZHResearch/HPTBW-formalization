@@ -30,13 +30,13 @@
 - Uniqueness.local_unique 在无权 ℓ¹ 比较两条题设分支。Extend.extend 取唯一性和谱结论半径的较小者，of_germ_blocks 因而只需要构造解析分支的谱块。见 [局部唯一性](uniqueness.md)。
 - [FullPencil](fullpencil.md) 由 spectral_family、解析行波和 residual 构造精确算子族。Realize.data 用 [共振投影](projections.md) 与 stabil_isUnit 实例化 Factory。chart 逐模态乘回随振幅移动的输出频率，correction 从稳定化逆恢复 T u = N V v。模型与原 P1 未改。
 - Second 与 [Drift](drift.md) 给出直接项的常数、二次谐波和群速导数，Direct.direct 还原两行。Via.via_modes 从所有模态的逆方程提取 −3、−1、1。Indirect.indirect_rows 给出与 ν 和 z 无关的实对角修正。共同中间模态 −1 同时贡献两个非对角元。
-- [Main.germ_blocks](../../HPTBW/Main.lean) 先确定实对角元再选 ν，coupling_sum 核对直接与间接项之和。代入 e₁、e₂ 得到精确的 physicalM 和 physicalN。由 physical_signs、transfer 和 of_germ_blocks 得到 **HPTBW.Paper.p1 : P1**。本表此前各节保留当时的条件和未决项。
+- [Main.germ_blocks](../../HPTBW/Instability/Quadratic/Main.lean) 先确定实对角元再选 ν，coupling_sum 核对直接与间接项之和。代入 e₁、e₂ 得到精确的 physicalM 和 physicalN。由 physical_signs、transfer 和 of_germ_blocks 得到 **HPTBW.Paper.p1 : P1**。本表此前各节保留当时的条件和未决项。
 - 45 个模块由空项目编译目录构建，独立导入 [P1Audit](../../verification/P1Audit.lean) 后检查展开类型及 12 条声明的传递公理，均通过。详见 [检查点 02](checkpoints/02-p1.md)。
 
 ## 03 · 显式增长系数
 
-[Growth.lean](../../HPTBW/Growth.lean) 的 explicit_growth 给出原时间单位的二阶实部极限和半系数下界，所有题设分支共用同一谱曲线。见[审计与边界](checkpoints/03-growth.md)。
+[Growth.lean](../../HPTBW/Instability/Quadratic/Growth.lean) 的 explicit_growth 给出原时间单位的二阶实部极限和半系数下界，所有题设分支共用同一谱曲线。见[审计与边界](checkpoints/03-growth.md)。
 
 ## 04 · 两条谱支与共同四阶余项
 
-[HPTBW.Paper.spectral_pair](../../HPTBW/SpectralPair.lean) 已证明式 (2) 的两条实解析谱支和共同的四阶复模误差界。解析隐函数的唯一性、半周期平移和特征方程到行列式的逆向推导给出偶性。负共轭对称性在同一 Bloch 参数下产生第二条谱支。[推导与核验](checkpoints/04-pair.md) 取代检查点 03 中有关第二支和余项的未决状态。
+[HPTBW.Paper.spectral_pair](../../HPTBW/Instability/Quadratic/SpectralPair.lean) 已证明式 (2) 的两条实解析谱支和共同的四阶复模误差界。解析隐函数的唯一性、半周期平移和特征方程到行列式的逆向推导给出偶性。负共轭对称性在同一 Bloch 参数下产生第二条谱支。[推导与核验](checkpoints/04-pair.md) 取代检查点 03 中有关第二支和余项的未决状态。
