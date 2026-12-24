@@ -4,6 +4,19 @@
 
 [English](../README.md) · [中文首页](../README.zh-CN.md) · [Build and audit records](evidence/README.md)
 
+## Theorem axiom audit · 定理级公理审计
+
+After `lake build`, run `lake env python3 verification/check_axioms.py`. The checker keeps the
+[87 baseline declarations](Audit.lean) and separately checks [this branch’s theorems](TheoremAudit.lean)
+against the [Comparator list](comparator.json). Open the run summary for the actual transitive axioms.
+
+构建后运行上述命令。基础清单与核心定理分开检查，重合项只计一次。允许的公理为
+`propext`、`Classical.choice` 和 `Quot.sound`。漏项、重复、额外公理或清单不一致会使核验失败。
+公理审计不判断定理的假设是否忠实对应原论文。
+
+- `HPTBW.AllOp.general_isola`
+- `HPTBW.AllOp.sixth_isola`
+
 Run the [build commands](https://github.com/DZHResearch/HPTBW-formalization/blob/f6b9bb34eba3d6beb09db79ffe1a0164d2f5376c/README.md#reproduction) first. All paths below are relative to the repository root. The audit requires Python 3 with its standard library.
 
 ```sh

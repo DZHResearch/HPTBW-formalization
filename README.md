@@ -47,6 +47,6 @@ lake exe cache get
 lake build
 ```
 
-[Axiom audit](verification/check_axioms.py) · [Kernel replay](verification/ArcReplay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
+[Theorem axiom audit](verification/TheoremAudit.lean) · [Kernel replay](verification/ArcReplay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
 
 Related  ·  [P3 Quintic instability](https://github.com/DZHResearch/HPTBW-formalization/blob/p3/README.md) · [P5 Collision wavenumber](https://github.com/DZHResearch/HPTBW-formalization/blob/p5/README.md)
