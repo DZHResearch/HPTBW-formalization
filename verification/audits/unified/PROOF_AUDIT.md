@@ -1,6 +1,6 @@
 # P1–P4 联合反向审计
 
-[检查点 09](../../../research/checkpoints/09-unified.md) · [声明与公理](../../evidence/unified-audit.txt) · [重放日志](../../evidence/unified-replay.txt) · [清单与校验值](PROOF_AUDIT.json)
+[检查点 09](../../../docs/research/checkpoints/09-unified.md) · [声明与公理](../../evidence/unified-audit.txt) · [重放日志](../../evidence/unified-replay.txt) · [清单与校验值](PROOF_AUDIT.json)
 
 ## 结论和证据
 
@@ -43,6 +43,6 @@
 
 先对原始笔记的 SHA-256 和指定 Output 做[符号检查](../../evidence/unified-notebook.txt)，随后在隔离目录重生成两份 Lean 文件并[逐字节比较](../../evidence/unified-regenerate.txt)。Mathematica 盒结构解析及物理记号转写由外部脚本与人工可读的源码承担。Lean 从转写后的有理表达式开始检查。另见[临界根区间复算及故意改变系数的对照](../../evidence/unified-isolation.txt)。
 
-[重放程序](../../UnifiedReplay.lean) 拒绝项目新增公理、任何 unsafe 或 partial 跳过项，并检查重放后的声明存在性。初次重放标出的三个递归辅助常量已通过显式良基递归消除。脚本没有为其增加例外。[清单检查](../../unified_verify.py) 比对入口、公理、源码和日志。哈希用于确认本次文件身份，复核证明本身应按[复现步骤](../../../research/checkpoints/09-unified.md)重新运行。
+[重放程序](../../UnifiedReplay.lean) 拒绝项目新增公理、任何 unsafe 或 partial 跳过项，并检查重放后的声明存在性。初次重放标出的三个递归辅助常量已通过显式良基递归消除。脚本没有为其增加例外。[清单检查](../../unified_verify.py) 比对入口、公理、源码和日志。哈希用于确认本次文件身份，复核证明本身应按[复现步骤](../../../docs/research/checkpoints/09-unified.md)重新运行。
 
 在单独的临时目录对检查器做了四次负对照，分别破坏编译清单、引入 sorryAx、把跳过数改为 1、替换重放目标。四项均被拒绝，归档证据未作改动。

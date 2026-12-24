@@ -2,7 +2,7 @@ import Lean
 import Lean.Replay
 open Lean
 
-def project (m : Name) := m == `Physical || m == `Conjecture || Name.isPrefixOf `HPTBW m
+def project (m : Name) := Name.isPrefixOf `HPTBW m
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)

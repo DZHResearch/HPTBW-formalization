@@ -1,6 +1,6 @@
 import HPTBW.AllOpSchur
 import HPTBW.AllOpResidual
-import Physical
+import HPTBW.Physical
 
 /-! Full local Bloch spectral equivalence for every integer separation.
 The real detuning and complex spectral shift vary independently. -/

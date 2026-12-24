@@ -1,6 +1,6 @@
 # Verification · 机器核验
 
-[Unified P1–P4 audit / 统一核验](audits/unified/PROOF_AUDIT.md) · [复现方式](../research/checkpoints/09-unified.md) · [一般阶反向核对](general_reverse.md)
+[Unified P1–P4 audit / 统一核验](audits/unified/PROOF_AUDIT.md) · [复现方式](../docs/research/checkpoints/09-unified.md) · [一般阶反向核对](general_reverse.md)
 
 [English](../README.md) · [中文首页](../README.zh-CN.md) · [Build and audit records](evidence/README.md)
 
@@ -25,7 +25,7 @@ The project replay uses the Lean kernel. Replaying Mathlib from scratch and asse
 Save this example as a local Lean file and run `lake env lean` followed by the filename.
 
 ```lean
-import Physical
+import HPTBW
 
 #print HPTBW.Physical.Stokes
 #print HPTBW.Physical.MatrixEigen
@@ -40,4 +40,4 @@ Optional [symbolic checks](evidence/README.md#optional-algebra-check) use SymPy.
 
 [Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap5) builds the Lean targets on GitHub's Ubuntu runner, checks the baseline axiom report, and replays the P5 proof in the Lean kernel.
 
-The job builds a challenge module from [the pinned P5 source](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean). The sandboxed `lake comparator` checks the statements listed in [comparator.json](../comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.
+The job builds a challenge module from [the pinned P5 source](https://github.com/DZHResearch/HPTBW-formalization/blob/e58e418cdec483e4c283a7c42de47485666e890d/HPTBW/P5.lean). CI updates only the first import to `HPTBW.Conjecture` for the current module layout. The sandboxed `lake comparator` checks the statements listed in [comparator.json](comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.
