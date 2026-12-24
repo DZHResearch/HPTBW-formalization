@@ -20,8 +20,7 @@ os.environ['LEAN_PATH'] = str(lib.absolute()) + os.pathsep + os.environ.get('LEA
 lean = ['lean', '-j2', '-s65536']
 cached = '--cached-base' in sys.argv
 base = Path('.lake/build/lib/lean')
-files = {p.stem:p for p in Path('HPTBW').glob('*.lean')}
-files.update({n:Path(n+'.lean') for n in ['Conjecture','Physical']})
+files = {p.stem:p for p in Path('HPTBW').rglob('*.lean')}
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -39,7 +38,7 @@ deps = {}
 def visit(n):
     if n in deps:
         return
-    deps[n] = set(re.findall(r'^import (?:HPTBW\.)?(\w+)\s*$',
+    deps[n] = set(re.findall(r'^import HPTBW\.(?:\w+\.)*(\w+)\s*$',
                   files[n].read_text(encoding='utf8'), re.M)) & files.keys()
     for d in deps[n]:
         visit(d)

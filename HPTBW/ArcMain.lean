@@ -1,5 +1,13 @@
-import HPTBW.ArcBridge
-import HPTBW.SixMain
+import HPTBW.HigherOrder.Isola.ArcBridge
+import HPTBW.Instability.SixthOrder.SixMain
+
+/-!
+# P4 · Generic growth and a sixth-order exception
+
+In `general_isola`, fix p ≥ 4 before forming the finite exceptional set of depths.
+In `sixth_isola`, p = 4 and the quartic coefficient vanishes at one fixed depth.
+Sixth-order growth there is consistent with a fourth-order upper bound.
+-/
 
 /-! Local Bloch islands for arbitrary gaps and at the fixed quartic zero.
 The two uniform spectral graphs include their neutral continuations. -/

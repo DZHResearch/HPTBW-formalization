@@ -1,6 +1,6 @@
 # P4 · Growth at higher mode gaps and a sixth-order exception
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![P4 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p4)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4)
 
@@ -22,9 +22,9 @@ Sixth-order growth is compatible with the O(εᵖ) upper bound. It rules out a n
 
 | Argument | Lean source |
 | --- | --- |
-| Growth law and exceptional set | [`HighOrder.lean`](HPTBW/HighOrder.lean) |
-| Local isola | [`ArcBridge.lean`](HPTBW/ArcBridge.lean) |
-| Sixth-order growth | [`SixMain.lean`](HPTBW/SixMain.lean) |
+| Growth law and exceptional set | [`HighOrder.lean`](HPTBW/HigherOrder/Growth/HighOrder.lean) |
+| Local isola | [`ArcBridge.lean`](HPTBW/HigherOrder/Isola/ArcBridge.lean) |
+| Sixth-order growth | [`SixMain.lean`](HPTBW/Instability/SixthOrder/SixMain.lean) |
 | Both main theorems | [`ArcMain.lean`](HPTBW/ArcMain.lean) |
 
 ## Lean 4 formal proof

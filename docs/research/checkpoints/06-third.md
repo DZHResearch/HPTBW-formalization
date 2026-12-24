@@ -1,6 +1,6 @@
 # 06 · p = 3 临界耦合
 
-[推导与论文对照](../../P3.md) · [Lean 入口](../../../HPTBW/P3.lean) · [核验脚本](../../../verification/P3Audit.lean)
+[推导与论文对照](../../P3.md) · [Lean 入口](../../../HPTBW/Certificates/Cubic/P3.lean) · [核验脚本](../../../verification/P3Audit.lean)
 
 ## 研究问题
 

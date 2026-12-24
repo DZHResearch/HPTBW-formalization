@@ -1,16 +1,16 @@
-import HPTBW.P3Signed
-import HPTBW.SixMain
-import HPTBW.LeadingExtract
-import HPTBW.AllOp
-import HPTBW.Discriminant
-import HPTBW.CenterCrossing
-import HPTBW.CenterReflection
-import HPTBW.MorseGrowth
+import HPTBW.Certificates.Cubic.P3Signed
+import HPTBW.Instability.SixthOrder.SixMain
+import HPTBW.HigherOrder.Coupling.LeadingExtract
+import HPTBW.HigherOrder.Operator.AllOp
+import HPTBW.HigherOrder.Discriminant.Discriminant
+import HPTBW.HigherOrder.Center.CenterCrossing
+import HPTBW.HigherOrder.Center.CenterReflection
+import HPTBW.HigherOrder.Morse.MorseGrowth
 import HPTBW.P2
-import HPTBW.P3Original
-import HPTBW.SixBeta
-import HPTBW.HighOrder
-import HPTBW.QuarticLaw
+import HPTBW.Certificates.Cubic.P3Original
+import HPTBW.Instability.SixthOrder.SixBeta
+import HPTBW.HigherOrder.Growth.HighOrder
+import HPTBW.HigherOrder.Growth.QuarticLaw
 
 set_option pp.proofs false
 #check @HPTBW.P3.Secant.slope_lower

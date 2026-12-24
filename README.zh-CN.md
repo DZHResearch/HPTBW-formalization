@@ -1,6 +1,6 @@
 # P4 · 一般模态差的增长阶数与六阶例外
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![P4 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p4)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4)
 
@@ -22,9 +22,9 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 增长律与例外集 | [`HighOrder.lean`](HPTBW/HighOrder.lean) |
-| 局部谱岛 | [`ArcBridge.lean`](HPTBW/ArcBridge.lean) |
-| 六阶增长 | [`SixMain.lean`](HPTBW/SixMain.lean) |
+| 增长律与例外集 | [`HighOrder.lean`](HPTBW/HigherOrder/Growth/HighOrder.lean) |
+| 局部谱岛 | [`ArcBridge.lean`](HPTBW/HigherOrder/Isola/ArcBridge.lean) |
+| 六阶增长 | [`SixMain.lean`](HPTBW/Instability/SixthOrder/SixMain.lean) |
 | 两项主定理 | [`ArcMain.lean`](HPTBW/ArcMain.lean) |
 
 ## Lean 4 形式化证明

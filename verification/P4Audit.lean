@@ -1,4 +1,4 @@
-import HPTBW.P4
+import HPTBW.Certificates.Quartic.P4
 #print HPTBW.P4.left
 #print HPTBW.P4.right
 #print HPTBW.P4.balance

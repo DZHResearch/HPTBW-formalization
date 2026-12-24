@@ -108,7 +108,7 @@ def compare(path):
 
 def eval_lean(env,integer,cut=None):
     # Evaluate the exact straight-line program in P3Formula.lean. Only live nodes.
-    code = Path(__file__).resolve().parents[1].joinpath('HPTBW/P3Formula.lean').read_text(encoding='utf8')
+    code = Path(__file__).resolve().parents[1].joinpath('HPTBW/Certificates/Cubic/P3Formula.lean').read_text(encoding='utf8')
     core = code.split('def b3Core (a x t y s : ℝ) : ℝ :=\n')[1].split('\ndef b3 (a : ℝ)')[0].strip()
     check(core.endswith('\n  v499') and
           'b3Core a (loc a) (Real.tanh a) (Real.tanh (a*loc a)) (loc a + wave a (loc a))' in code,'b3')

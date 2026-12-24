@@ -53,7 +53,7 @@ rebuilt = sum(action == "built" for action, _, _ in rows)
 danger = re.compile(r"\b(sorry|admit|sorryAx|native_decide|unsafe|implemented_by|skipKernelTC)\b|^\s*(?:private\s+)?axiom\b", re.M)
 for action, value, path in rows:
     if action == "base":
-        require(not path.startswith("HPTBW/Arc") and base_sources.get(path) == value, "base source "+path)
+        require(not Path(path).name.startswith("Arc") and base_sources.get(path) == value, "base source "+path)
     f = Path(path)
     require(digest(f) == value, "changed after build " + path)
     require(not danger.search(read(f)), "check source " + path)

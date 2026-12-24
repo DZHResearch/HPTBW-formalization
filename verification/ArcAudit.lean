@@ -1,4 +1,4 @@
-import HPTBW.ArcSolvability
+import HPTBW.HigherOrder.Isola.ArcSolvability
 
 #print HPTBW.General.rows
 #print HPTBW.General.force
