@@ -51,7 +51,7 @@ jobs:
       - name: Fetch the locked Mathlib dependencies
         run: |
           set -euo pipefail
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' HPTBW/*.lean | tr -d '\r' | sort -u)
+          mapfile -t modules < <(find HPTBW -type f -name '*.lean' -exec awk '/^import Mathlib\./ {print $2}' {} + | tr -d '\r' | sort -u)
           test "${#modules[@]}" -gt 0
           lake exe cache get "${modules[@]}"
           git diff --exit-code -- lake-manifest.json lean-toolchain
@@ -75,6 +75,6 @@ jobs:
       - name: Compare the P3 theorem statements with Comparator
         run: |
           set -euo pipefail
-          git show 4e0abcff33862b90604d8d4cd0fc7da09da82a84:HPTBW/P3Correspondence.lean > Challenge.lean
+          git show 4e0abcff33862b90604d8d4cd0fc7da09da82a84:HPTBW/P3Correspondence.lean | sed 's/^import HPTBW\.FiveMain$/import HPTBW.Instability.Quintic.FiveMain/' > Challenge.lean
           printf '\n[[lean_lib]]\nname = "Challenge"\n' >> lakefile.toml
           lake comparator --config=verification/comparator.json

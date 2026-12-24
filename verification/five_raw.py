@@ -1,11 +1,12 @@
 """Name the existing P3Formula let-bindings for local algebra checks."""
+from generated_source import write_generated
 from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]/'HPTBW'
-vsrc=(root/'P3Formula.lean').read_text(encoding='utf8').split('def b5Core')[1]
+vsrc=(root/'Certificates/Cubic/P3Formula.lean').read_text(encoding='utf8').split('def b5Core')[1]
 defs=re.findall(r'let v(\d+) : ℝ := (.*)',vsrc)
 assert len(defs)==815
-out=['''import HPTBW.FiveData
+out=['''import HPTBW.Instability.Quintic.FiveData
 noncomputable section
 namespace HPTBW.Five.Raw
 set_option linter.unusedVariables false
@@ -24,4 +25,4 @@ theorem cubic (a : ℝ) : P3.b3 a = v499 a := by rfl
 theorem quintic (a : ℝ) : P3.b5 a = v814 a := by rfl
 end HPTBW.Five.Raw
 ''')
-(root/'FiveRaw.lean').write_text('\n'.join(out),encoding='utf8',newline='\n')
+write_generated(root/'Instability/Quintic/FiveRaw.lean', '\n'.join(out))

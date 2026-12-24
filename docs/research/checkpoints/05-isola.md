@@ -1,6 +1,6 @@
 # 05 · 独立定理 P2
 
-[主声明](../../../HPTBW/P2.lean) · [定义](../../../HPTBW/P2Statement.lean) · [证明导读](../../P2.md)
+[主声明](../../../HPTBW/P2.lean) · [定义](../../../HPTBW/Instability/Isola/P2Statement.lean) · [证明导读](../../P2.md)
 
 以 70e9b51 为基线，保留 P1 的所有 Lean 源码。此次新增的 19 个 P2 模块包含入口 HPTBW.P2，P1 无需导入这些模块。原入口 Physical.lean 仍可独立构建。
 

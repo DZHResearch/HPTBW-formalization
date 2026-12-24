@@ -1,6 +1,6 @@
 # P3 · Quintic instability at the critical depth
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![P3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3)
 
@@ -22,8 +22,8 @@ Substituting the rounded value 1.1862 leaves a nonzero cubic term. Lean proves t
 
 | Argument | Lean source |
 | --- | --- |
-| Critical parameter certificate | [`P3Certificate.lean`](HPTBW/P3Certificate.lean) |
-| Fifth-order instability | [`FiveMain.lean`](HPTBW/FiveMain.lean) |
+| Critical parameter certificate | [`P3Certificate.lean`](HPTBW/Certificates/Cubic/P3Certificate.lean) |
+| Fifth-order instability | [`FiveMain.lean`](HPTBW/Instability/Quintic/FiveMain.lean) |
 | Original coefficient and counterexample | [`P3Correspondence.lean`](HPTBW/P3Correspondence.lean) |
 
 ## Lean 4 formal proof

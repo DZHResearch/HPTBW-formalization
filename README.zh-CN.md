@@ -1,6 +1,6 @@
 # P3 · 临界水深下的五阶失稳
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![P3 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p3)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3)
 
@@ -22,8 +22,8 @@
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 临界参数证书 | [`P3Certificate.lean`](HPTBW/P3Certificate.lean) |
-| 五阶失稳 | [`FiveMain.lean`](HPTBW/FiveMain.lean) |
+| 临界参数证书 | [`P3Certificate.lean`](HPTBW/Certificates/Cubic/P3Certificate.lean) |
+| 五阶失稳 | [`FiveMain.lean`](HPTBW/Instability/Quintic/FiveMain.lean) |
 | 原论文系数与反例 | [`P3Correspondence.lean`](HPTBW/P3Correspondence.lean) |
 
 ## Lean 4 形式化证明

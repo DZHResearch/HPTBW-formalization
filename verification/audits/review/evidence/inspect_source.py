@@ -8,7 +8,7 @@ manifest=(root/'verification/SHA256SUMS').read_text(encoding='utf8')
 for row in manifest.splitlines():
     h,f=row.split('  ',1)
     assert hashlib.sha256((root/f).read_bytes()).hexdigest()==h,f
-files=sorted(list((root/'HPTBW').glob('*.lean')))
+files=sorted(list((root/'HPTBW').rglob('*.lean')))
 assert len(files)==145
 src={'.'.join(f.relative_to(root).with_suffix('').parts):f.read_text('utf8') for f in files}
 rx=r'(?m)^(?:(?:noncomputable|private|protected|partial|opaque)\s+)*(?:def|abbrev|theorem|lemma|structure|instance|inductive)\s+([^\s(:{]+)'
@@ -57,7 +57,7 @@ save('cycles.txt','\n'.join(' -> '.join(c) for c in cycles)+'\n')
 idx=['# 从主声明可达的项目依赖','', '每个文件名指向冻结源码。数字为到主声明的最短边数。表内包括 elaborator 生成的辅助常量。完整直接边见 [TSV](dependencies.tsv)，项目中的全部声明索引见 [coverage.json](coverage.json)。外部库在此处作为信任边界。','']
 for m in sorted(src,key=lambda m:(min([dist[n] for n in graph if mods[n]==m] or [999]),m)):
     path=m.replace('.','/')+'.lean'
-    idx+=['## ['+m+'](../../github/HPTBW-Physical/'+path+')','']
+    idx+=['## ['+m+'](../../../../'+path+')','']
     subset=sorted((dist[n],n) for n in graph if mods[n]==m)
     idx+=['- '+str(d)+' `'+n+'`' for d,n in subset] or ['不在此证明项的传递闭包中。']
     idx.append('')
