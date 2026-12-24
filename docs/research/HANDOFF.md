@@ -1,12 +1,12 @@
 # HPT–BW 研究交接
 
-[P3 原文核对](../docs/P3Correspondence.md)与 [CDT.counterexample](../HPTBW/P3Correspondence.lean) 将附录 C 的零点与五阶失稳接在同一水深。使用附录 A 的行波系数，注意归档笔记末尾注释中的两处代入误差。
+[P3 原文核对](../P3Correspondence.md)与 [CDT.counterexample](../../HPTBW/P3Correspondence.lean) 将附录 C 的零点与五阶失稳接在同一水深。使用附录 A 的行波系数，注意归档笔记末尾注释中的两处代入误差。
 
-p = 3 固定临界水深下的正实部特征值见 [FiveMain.critical_instability](../HPTBW/FiveMain.lean) 和[检查点 07](checkpoints/07-fixed.md)。[推导](../docs/P3.md)说明二、四阶中心及五阶增长率。显式系数的区间证书保留在 [P3](../HPTBW/P3.lean)。
+p = 3 固定临界水深下的正实部特征值见 [FiveMain.critical_instability](../../HPTBW/FiveMain.lean) 和[检查点 07](checkpoints/07-fixed.md)。[推导](../P3.md)说明二、四阶中心及五阶增长率。显式系数的区间证书保留在 [P3](../../HPTBW/P3.lean)。
 
-P2 独立入口为 [HPTBW/P2.lean](../HPTBW/P2.lean)，见[定理与证明](../docs/P2.md)及[核验记录](checkpoints/05-isola.md)。P1 仍从 Physical.lean 和 HPTBW/Main.lean 单独导入。下文为 P1 的历史交接。
+P2 独立入口为 [HPTBW/P2.lean](../../HPTBW/P2.lean)，见[定理与证明](../P2.md)及[核验记录](checkpoints/05-isola.md)。P1 仍从 Physical.lean 和 HPTBW/Main.lean 单独导入。下文为 P1 的历史交接。
 
-> 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../README.zh-CN.md)。
+> 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../../README.zh-CN.md)。
 
 唯一维护目录为 HPTBW-formalization。首读本页和最新检查点，然后按需查符号。不要修改父目录旧副本。原始目标为 HPTBW/Model.lean 中的 Paper.P1，禁止以条件定理、有限截断或只对选定分支的定理替换。
 

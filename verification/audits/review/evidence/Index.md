@@ -2,12 +2,12 @@
 
 每个文件名指向冻结源码。数字为到主声明的最短边数。表内包括 elaborator 生成的辅助常量。完整直接边见 [TSV](dependencies.tsv)，项目中的全部声明索引见 [coverage.json](coverage.json)。外部库在此处作为信任边界。
 
-## [Physical](../../../../Physical.lean)
+## [Physical](../../../../HPTBW/Physical.lean)
 
 - 0 `HPTBW.Physical.any_wavenumber`
 - 1 `HPTBW.Physical.branch_equivalence`
 
-## [Conjecture](../../../../Conjecture.lean)
+## [Conjecture](../../../../HPTBW/Conjecture.lean)
 
 - 1 `HPTBW.Paper.any_wavenumber`
 

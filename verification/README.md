@@ -23,7 +23,7 @@ The project replay uses the Lean kernel. Replaying Mathlib from scratch and asse
 Save this example as a local Lean file and run `lake env lean` followed by the filename.
 
 ```lean
-import Physical
+import HPTBW
 
 #print HPTBW.Physical.Stokes
 #print HPTBW.Physical.MatrixEigen
@@ -38,4 +38,4 @@ Optional [symbolic checks](evidence/README.md#optional-algebra-check) use SymPy.
 
 [Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap3) builds the Lean targets on GitHub's Ubuntu runner, checks the baseline axiom report, and replays the P3 proof in the Lean kernel.
 
-The job builds a challenge module from [the pinned P3 source](https://github.com/DZHResearch/HPTBW-formalization/blob/4e0abcff33862b90604d8d4cd0fc7da09da82a84/HPTBW/P3Correspondence.lean). The sandboxed `lake comparator` checks the statements listed in [comparator.json](../comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.
+The job builds a challenge module from [the pinned P3 source](https://github.com/DZHResearch/HPTBW-formalization/blob/4e0abcff33862b90604d8d4cd0fc7da09da82a84/HPTBW/P3Correspondence.lean). CI updates only the first import to `HPTBW.Conjecture` for the current module layout. The sandboxed `lake comparator` checks the statements listed in [comparator.json](comparator.json), enforces the axiom allowlist, and replays the solution export in Lean's kernel. The challenge and solution use the checkout's imported definitions.

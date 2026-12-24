@@ -1,6 +1,6 @@
 # 06 · p = 3 临界耦合
 
-[推导与论文对照](../../docs/P3.md) · [Lean 入口](../../HPTBW/P3.lean) · [核验脚本](../../verification/P3Audit.lean)
+[推导与论文对照](../../P3.md) · [Lean 入口](../../../HPTBW/P3.lean) · [核验脚本](../../../verification/P3Audit.lean)
 
 ## 研究问题
 
@@ -17,7 +17,7 @@ Creedon 等 (2021) 第 5 节猜想在三阶耦合消失的参数处，高阶也�
 
 ## 核验结果
 
-Lean 4.36.0 按依赖顺序直接编译了 11 个 P3 模块，使用既有锁定依赖。入口 [P3Audit](../../verification/evidence/p3-audit.txt) 独立导入成功，九项传递公理检查均只有 propext、Classical.choice、Quot.sound。[内核重放](../../verification/evidence/p3-replay.txt) 从 P3 递归读取 15 个项目模块共 5,631 个常量，跳过 0 项，重放后查到五个目标声明。外部库使用预编译对象。未重建整套 P1 和 P2。
+Lean 4.36.0 按依赖顺序直接编译了 11 个 P3 模块，使用既有锁定依赖。入口 [P3Audit](../../../verification/evidence/p3-audit.txt) 独立导入成功，九项传递公理检查均只有 propext、Classical.choice、Quot.sound。[内核重放](../../../verification/evidence/p3-replay.txt) 从 P3 递归读取 15 个项目模块共 5,631 个常量，跳过 0 项，重放后查到五个目标声明。外部库使用预编译对象。未重建整套 P1 和 P2。
 
 单体五阶证书编译过慢，改为每个运算节点独立给出界，最终核对两项结果与 P3Formula 的定义等价性。修正同一变量作两个因子的名字替换后，四个生成模块分别在临时目录重生成，字节比对一致。该复现检查覆盖代码生成，不替代原算子与公式的数学对应。
 
@@ -42,7 +42,7 @@ python verification/p3direct.py
 python verification/p3gen.py
 ```
 
-[高精度递推](../../verification/evidence/p3-jet.txt)与[双场独立截断复算](../../verification/evidence/p3-direct.txt)提供两条数值检查。独立截断解两个对角零点，避免只计入二阶中心漂移留下四阶失谐。根的高精度小数与导数仅为数值估计。
+[高精度递推](../../../verification/evidence/p3-jet.txt)与[双场独立截断复算](../../../verification/evidence/p3-direct.txt)提供两条数值检查。独立截断解两个对角零点，避免只计入二阶中心漂移留下四阶失谐。根的高精度小数与导数仅为数值估计。
 
 ## 审查与下一步
 
