@@ -1,8 +1,16 @@
-import HPTBW.P2Oval
-import HPTBW.P2Ellipse
-import HPTBW.P2Reduction
-import HPTBW.P2Shape
-import HPTBW.P2Assemble
+import HPTBW.Instability.Isola.P2Oval
+import HPTBW.Instability.Isola.P2Ellipse
+import HPTBW.Instability.Isola.P2Reduction
+import HPTBW.Instability.Isola.P2Shape
+import HPTBW.Instability.Isola.P2Assemble
+
+/-!
+# P2 · The local spectral island
+
+The coordinate measuring detuning varies across the unstable interval.
+Read `p2_oval` for closure of the two arcs and `p2_ellipse` for their rescaled limit.
+The latter is an asymptotic statement about a family of curves.
+-/
 
 /-! Local p=2 spectral isola in the original periodic-function formulation.
 The P1 statements, model and proof modules are unchanged. -/

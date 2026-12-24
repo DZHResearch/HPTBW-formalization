@@ -1,6 +1,6 @@
 # P2 · A closed spectral isola near the p = 2 collision
 
-[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md)
+[Index](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.md) · [简体中文](README.zh-CN.md) · [Source guide](HPTBW/README.md)
 
 [![P2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap2)
 
@@ -20,10 +20,10 @@ P1 gives one value of μ with growth. Writing μ = μ₀ + ε²t identifies ever
 
 | Argument | Lean source |
 | --- | --- |
-| Local isola | [`P2Statement.lean`](HPTBW/P2Statement.lean) |
-| Two-dimensional reduction | [`P2Reduction.lean`](HPTBW/P2Reduction.lean) |
-| Closed curve | [`P2Oval.lean`](HPTBW/P2Oval.lean) |
-| Elliptic limit | [`P2Ellipse.lean`](HPTBW/P2Ellipse.lean) |
+| Local isola | [`P2Statement.lean`](HPTBW/Instability/Isola/P2Statement.lean) |
+| Two-dimensional reduction | [`P2Reduction.lean`](HPTBW/Instability/Isola/P2Reduction.lean) |
+| Closed curve | [`P2Oval.lean`](HPTBW/Instability/Isola/P2Oval.lean) |
+| Elliptic limit | [`P2Ellipse.lean`](HPTBW/Instability/Isola/P2Ellipse.lean) |
 
 ## Lean 4 formal proof
 

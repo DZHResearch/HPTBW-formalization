@@ -1,6 +1,6 @@
 # P2 · 二阶碰撞附近的闭合谱岛
 
-[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md)
+[全部命题](https://github.com/DZHResearch/HPTBW-formalization/blob/main/README.zh-CN.md) · [English](README.md) · [源码导读](HPTBW/README.md)
 
 [![P2 Lean verification](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml/badge.svg?branch=p2)](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap2)
 
@@ -20,10 +20,10 @@ P1 给出一个有增长的 μ。这里把 μ 写成 μ₀ + ε²t，在碰撞�
 
 | 数学步骤 | Lean 源码 |
 | --- | --- |
-| 局部谱岛的定义 | [`P2Statement.lean`](HPTBW/P2Statement.lean) |
-| 二维约化 | [`P2Reduction.lean`](HPTBW/P2Reduction.lean) |
-| 闭曲线 | [`P2Oval.lean`](HPTBW/P2Oval.lean) |
-| 椭圆极限 | [`P2Ellipse.lean`](HPTBW/P2Ellipse.lean) |
+| 局部谱岛的定义 | [`P2Statement.lean`](HPTBW/Instability/Isola/P2Statement.lean) |
+| 二维约化 | [`P2Reduction.lean`](HPTBW/Instability/Isola/P2Reduction.lean) |
+| 闭曲线 | [`P2Oval.lean`](HPTBW/Instability/Isola/P2Oval.lean) |
+| 椭圆极限 | [`P2Ellipse.lean`](HPTBW/Instability/Isola/P2Ellipse.lean) |
 
 ## Lean 4 形式化证明
 

@@ -1,6 +1,6 @@
 # 原谱算子与约化方程的对应
 
-工作文件为 `HPTBW/Residual.lean`，依赖 `Steady`、`Transfer` 和 `Harmonic`。目标为逐模态恒等式，适用于正水深和非零输出波数，不假定输入是特征向量。
+工作文件为 `HPTBW/Reduction/Residual.lean`，依赖 `Steady`、`Transfer` 和 `Harmonic`。目标为逐模态恒等式，适用于正水深和非零输出波数，不假定输入是特征向量。
 
 ## 加权空间到物理变量
 
@@ -16,4 +16,4 @@
 
 ## 核验结果
 
-在仓库根目录用已锁定的依赖路径运行 `lean -o .lake/build/lib/lean/HPTBW/Residual.olean HPTBW/Residual.lean`，退出码为 0。另起 Lean 进程导入 `HPTBW.Residual`，核对导出类型并执行 `#print axioms`。`emit_H1`、`emit_inj`、`emit_zero` 和 `residual` 的传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。此处证明的是逐模态恒等式。将其与约化方程的核向量连接属于后续步骤。
+在仓库根目录用已锁定的依赖路径运行 `lean -o .lake/build/lib/lean/HPTBW/Residual.olean HPTBW/Reduction/Residual.lean`，退出码为 0。另起 Lean 进程导入 `HPTBW.Residual`，核对导出类型并执行 `#print axioms`。`emit_H1`、`emit_inj`、`emit_zero` 和 `residual` 的传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。此处证明的是逐模态恒等式。将其与约化方程的核向量连接属于后续步骤。

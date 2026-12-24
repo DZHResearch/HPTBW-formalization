@@ -1,4 +1,4 @@
-import HPTBW.SpectralPair
+import HPTBW.Instability.Quadratic.SpectralPair
 
 #print HPTBW.Paper.freq
 #print HPTBW.Paper.scale
