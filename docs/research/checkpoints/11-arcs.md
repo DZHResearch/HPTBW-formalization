@@ -48,4 +48,4 @@ python verification/arc_verify.py
 lake env python verification/run_arcs.py
 ~~~
 
-后者使用锁定的 Lean 和 Mathlib，默认重编全部项目依赖。已有[第 09 阶段](09-unified.md)的统一构建时可加 `--cached-base` 复用已核对源码的既有模块。两种方式都在 `.lake/arc-results` 下生成新记录，均对完整项目依赖执行内核重放。外部库使用编译缓存。
+后者使用锁定的 Lean 和 Mathlib，重编全部项目依赖，在 `.lake/arc-results` 下生成新记录并执行内核重放。第 09 阶段的缓存清单早于源码目录调整，当前脚本统一从源码构建项目模块。外部库使用编译缓存。
