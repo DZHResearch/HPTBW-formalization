@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Physical",
+  "solution_module": "HPTBW.Physical",
   "theorem_names": [
     "HPTBW.Physical.any_wavenumber",
     "HPTBW.Physical.spectral_pair"

@@ -1,8 +1,8 @@
 # 研究历史
 
-[中文首页](../README.zh-CN.md) · [正式证明](../docs/Proof.md) · [机器核验](../verification/README.md)
+[中文首页](../../README.zh-CN.md) · [正式证明](../Proof.md) · [机器核验](../../verification/README.md)
 
-以下文件保留各阶段的假设、结论和当时的验证范围。当前周期函数版本以 [Physical.lean](../Physical.lean) 和[论文对应表](../docs/Alignment.md)为准。
+以下文件保留各阶段的假设、结论和当时的验证范围。当前周期函数版本以 [Physical.lean](../../HPTBW/Physical.lean) 和[论文对应表](../Alignment.md)为准。
 
 | 阶段 | 当时解决的问题 |
 | --- | --- |
@@ -11,7 +11,7 @@
 | [主命题](checkpoints/02-p1.md) | 证明傅里叶空间中的二阶失稳 |
 | [显式增长率](checkpoints/03-growth.md) | 恢复原论文的时间尺度 |
 | [双谱支](checkpoints/04-pair.md) | 给出两条解析谱支和四阶余项 |
-| [周期函数版本](../FREEZE.md) | 将系数空间结论转回周期函数空间 |
+| [周期函数版本](../../verification/FREEZE.md) | 将系数空间结论转回周期函数空间 |
 
 ## 原始材料
 

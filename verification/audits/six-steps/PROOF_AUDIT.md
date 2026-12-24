@@ -1,6 +1,6 @@
 # HPT–BW 任意波数猜想的六步核验
 
-核验对象为本地 [HPTBW-Physical](../../../README.md) 发布版。按 [Creedon 等第 3 节的谱判据](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5)，该版本的 [Physical.any_wavenumber](../../../Physical.lean#L38) 覆盖[第 4 节式 (49) 后的存在性猜想](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)。原文与定义的对应是阅读判断，Lean 验证从下列定义开始的数学推理。
+核验对象为本地 [HPTBW-Physical](../../../README.md) 发布版。按 [Creedon 等第 3 节的谱判据](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5)，该版本的 [Physical.any_wavenumber](../../../HPTBW/Physical.lean#L38) 覆盖[第 4 节式 (49) 后的存在性猜想](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=10)。原文与定义的对应是阅读判断，Lean 验证从下列定义开始的数学推理。
 
 ## 命题与范围
 
@@ -20,11 +20,11 @@
 | 图中环节 | 核验结果与证据 |
 |---|---|
 | 原论文物理空间方程 | [Equation8 与 Stokes](../../../HPTBW/EquationEight.lean#L23) 写出无量纲式 (8) 的定常微分方程、两通量均值和分支条件。[Tangent](../../../HPTBW/PhysicalPDE.lean#L39) 对 Bloch 方向的通量求导。式 (1)、(7) 到 (8) 的换元未形式化。 |
-| Fourier 等价 | [branch_equivalence](../../../Physical.lean#L15) 给出零附近的分支双向对应。[action_iff 和 matrix_iff](../../../HPTBW/Operator.lean#L63) 先对整个弱导数定义域证明算子作用等价，再处理特征方程。[spectrum_iff](../../../HPTBW/PhysicalPDE.lean#L100) 处理通量线性化。|
+| Fourier 等价 | [branch_equivalence](../../../HPTBW/Physical.lean#L15) 给出零附近的分支双向对应。[action_iff 和 matrix_iff](../../../HPTBW/Operator.lean#L63) 先对整个弱导数定义域证明算子作用等价，再处理特征方程。[spectrum_iff](../../../HPTBW/PhysicalPDE.lean#L100) 处理通量线性化。|
 | 无限维 Fourier 算子 | [Model](../../../HPTBW/Model.lean#L14) 的向量在全体整数上定义，卷积为无穷和，两分量满足完整 $`H^1`$ 加权平方可和条件。[向量重建](../../../HPTBW/PhysicalEigen.lean#L44) 保留非零性。|
 | 严格谱约化 | [补空间可逆性](../../../HPTBW/BaseInverse.lean#L133)、[实际约化矩阵](../../../HPTBW/Main.lean#L19)、[残差与重建](../../../HPTBW/Realize.lean#L46) 和 [回代](../../../HPTBW/Transfer.lean#L40) 保证约化所得解满足原无限维特征方程。这里只需构造增长特征对，无需证明约化覆盖全谱。|
 | 全参数代数正性 | [resonance](../../../HPTBW/Resonance.lean#L111) 确立参数范围，[numerator_pos](../../../HPTBW/Sign.lean#L36) 给出严格代数不等式。[physical_signs](../../../HPTBW/Harmonic.lean#L146) 证明实际耦合项异号，[growth_eq](../../../HPTBW/Growth.lean#L12) 得到正增长系数。未逐式核对作者补充文件中带符号的 $`\mathcal S_2`$。|
-| 二阶高频谱不稳定性 | [Fourier 推论](../../../Conjecture.lean#L12) 与[周期函数主定理](../../../Physical.lean#L38) 给出非零碰撞、远离原点的下界、二阶正极限和真实特征对。[Eigen.evolves](../../../HPTBW/Evolution.lean#L54) 证明线性 Bloch 解的范数按指数增长。|
+| 二阶高频谱不稳定性 | [Fourier 推论](../../../HPTBW/Conjecture.lean#L12) 与[周期函数主定理](../../../HPTBW/Physical.lean#L38) 给出非零碰撞、远离原点的下界、二阶正极限和真实特征对。[Eigen.evolves](../../../HPTBW/Evolution.lean#L54) 证明线性 Bloch 解的范数按指数增长。|
 
 ## 反例排查与边界
 

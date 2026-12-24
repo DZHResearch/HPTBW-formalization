@@ -1,6 +1,6 @@
 # HPT–BW P1 研究交接
 
-> 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../README.zh-CN.md)。
+> 本页记录 Fourier 阶段。当前周期函数定理与核验入口见[中文首页](../../README.zh-CN.md)。
 
 唯一维护目录为 HPTBW-formalization。首读本页和最新检查点，然后按需查符号。不要修改父目录旧副本。原始目标为 HPTBW/Model.lean 中的 Paper.P1，禁止以条件定理、有限截断或只对选定分支的定理替换。
 
