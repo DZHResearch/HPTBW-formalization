@@ -44,6 +44,6 @@ lake exe cache get
 lake build
 ```
 
-[Axiom audit](verification/check_axioms.py) · [Kernel replay](verification/A1Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
+[Theorem axiom audit](verification/TheoremAudit.lean) · [Kernel replay](verification/A1Replay.lean) · [Comparator configuration](verification/comparator.json) · [Workflow](.github/workflows/lean.yml)
 
 Related  ·  [A2 Floquet exponent](https://github.com/DZHResearch/HPTBW-formalization/blob/a2/README.md)
