@@ -110,6 +110,8 @@ lake exe cache get
 lake build
 ```
 
+[定理级公理审计](verification/TheoremAudit.lean) · 每项核心定理的公理依赖见对应分支的工作流运行摘要。
+
 每行徽章显示对应分支的自动核验状态。点击徽章可查看运行记录。在 `main` 中使用 `import HPTBW`，从[周期波主定理](HPTBW/Physical.lean#L38)开始阅读。
 
 ## 引用

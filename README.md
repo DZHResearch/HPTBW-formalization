@@ -110,6 +110,8 @@ lake exe cache get
 lake build
 ```
 
+[Theorem axiom audit](verification/TheoremAudit.lean) · See each branch’s workflow summary for per-theorem dependencies.
+
 Each badge links to the verification runs for its branch. On `main`, use `import HPTBW` and start with the [periodic-wave theorem](HPTBW/Physical.lean#L38).
 
 ## Citation
