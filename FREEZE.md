@@ -1,7 +1,7 @@
 # HPTBW v0.2.0
 
 - [Periodic-function theorem](Physical.lean) and [Fourier theorem](Conjecture.lean)
-- [Mathematical proof](audits/review/Proof.md) and [PDF](audits/review/Proof.pdf)
+- [Mathematical proof](audits/review/Proof.md) and [PDF](https://dzhresearch.github.io/HPTBW-formalization/verification/audits/review/Proof.pdf)
 - [Reverse audit](audits/review/PROOF_AUDIT.md) and [six-step audit](audits/six-steps/PROOF_AUDIT.md)
 - [Kernel replay](audits/six-steps/evidence/replay.txt) covers 74 project modules and 1,427 constants with pinned, precompiled external imports. The replay scope excludes rebuilding or replaying Mathlib.
 - [Build and axiom results](evidence/README.md) record a successful build and 87 audited declarations.

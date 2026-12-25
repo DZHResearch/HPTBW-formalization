@@ -1,6 +1,6 @@
 # HPT–BW 二阶共振研究记录
 
-[离线阅读](../proof/Proof.html) · [证明源稿](../proof/Proof.md) · [约化符号定理](../HPTBW/Sign.lean) · [Lean 输出](../logs/original/Lean.log) · [精确代数检查](../verification/verify.py)
+[在线阅读](https://dzhresearch.github.io/HPTBW-formalization/docs/research/archive/proof/Proof.html) · [证明源稿](../proof/Proof.md) · [约化符号定理](../HPTBW/Sign.lean) · [Lean 输出](../logs/original/Lean.log) · [精确代数检查](../verification/verify.py)
 
 ## 研究范围与证据
 
