@@ -29,7 +29,7 @@ lake env lean -s65536 --run verification/audits/six-steps/evidence/Replay.lean
 | [Dependency trace](audits/six-steps/evidence/Index.md) | The periodic main theorem reaches 962 constants in 64 modules. This narrower count describes one theorem's dependencies. |
 | [Entry module](evidence/replay.txt) | `lake env leanchecker --verbose Physical` replays the entry module against its imports. |
 
-The project replay uses the Lean kernel. Replaying Mathlib from scratch and assessing agreement with the published equations are separate tasks. See the [paper comparison](../docs/Alignment.md), [reverse audit](audits/review/PROOF_AUDIT.md) and [six-step review](audits/six-steps/PROOF_AUDIT.md) for the internal reviews and their limitations.
+The project replay uses the Lean kernel. Replaying Mathlib from scratch and assessing agreement with the published equations are separate tasks. See the [paper comparison](../docs/Alignment.md), [reverse audit](audits/review/PROOF_AUDIT.md) ([HTML](https://dzhresearch.github.io/HPTBW-formalization/verification/audits/review/PROOF_AUDIT.html) · [PDF](https://dzhresearch.github.io/HPTBW-formalization/verification/audits/review/PROOF_AUDIT.pdf)) and [six-step review](audits/six-steps/PROOF_AUDIT.md) for the internal reviews and their limitations.
 
 ## Inspect the theorem
 

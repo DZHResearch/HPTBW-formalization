@@ -1,6 +1,6 @@
 # High-Frequency Instabilities of HPT–BW Stokes Waves
 
-[简体中文](README.zh-CN.md) · [Paper excerpts](docs/PaperAlignment.md) · [Annotated PDF](docs/CDT-2021-annotated.pdf) · [P1 proof guide](docs/README.md) · [Verification](verification/README.md) · [Source guide](HPTBW/README.md)
+[简体中文](README.zh-CN.md) · [Paper excerpts](docs/PaperAlignment.md) · [Read annotated PDF](https://dzhresearch.github.io/HPTBW-formalization/docs/CDT-2021-annotated.pdf) · [Download PDF](https://github.com/DZHResearch/HPTBW-formalization/raw/refs/heads/main/docs/CDT-2021-annotated.pdf) · [P1 proof guide](docs/README.md) · [Verification](verification/README.md) · [Source guide](HPTBW/README.md)
 
 This Lean 4 project studies high-frequency spectral instabilities of small-amplitude periodic HPT–BW Stokes waves. It gives proofs and counterexamples for five questions and examines three analyticity assumptions from the following paper.
 
