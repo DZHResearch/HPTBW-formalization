@@ -1,9 +1,13 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "HPTBW.ArcMain",
+  "solution_module": "HPTBW",
   "theorem_names": [
     "HPTBW.AllOp.general_isola",
-    "HPTBW.AllOp.sixth_isola"
+    "HPTBW.AllOp.sixth_isola",
+    "HPTBW.AllOp.fifth_isola",
+    "HPTBW.AllOp.sixth_measured",
+    "HPTBW.Depth.moving_zero",
+    "HPTBW.AllOp.exceptional_isola"
   ],
   "permitted_axioms": [
     "propext",

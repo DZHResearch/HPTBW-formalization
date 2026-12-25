@@ -18,6 +18,14 @@
 
 六阶例外与 O(εᵖ) 上界相容。它排除了“所有水深的 p 阶系数都非零”这一更强的解释。
 
+## 退化谱岛与临界水深
+
+- [三阶临界点](HPTBW/QuinticLaw.lean) 上，整个局部谱岛的最大增长率和全宽恰为五阶。两条简单谱弧仅在端点相接。相同的公式给出四阶临界点的六阶全宽。
+- [随振幅移动的零点](HPTBW/MovingZero.lean) 局部唯一。$\alpha_{\rm zero}(e)=\alpha_3-b_5(\alpha_3)e^2/b_3'(\alpha_3)+O(e^4)$，且 $b_3'(\alpha_3)\ge0.03$。当 $e\ne0$ 足够小时，双核位于较浅一侧。
+- [一般退化律](HPTBW/ExceptionalIsland.lean) 给出每个固定 $p\ge4$ 的所有例外水深上至少提高两阶。若下一项也消失，则至少再提高两阶。一般非零性仍待证明。
+
+[证明、原文图 6 与 21 个区间的复算](docs/Degeneracy.md) · [核验记录](verification/audits/degeneracy/PROOF_AUDIT.md)
+
 ## 证明路线
 
 | 数学步骤 | Lean 源码 |
@@ -36,6 +44,10 @@ import HPTBW
 
 #check HPTBW.AllOp.general_isola
 #check HPTBW.AllOp.sixth_isola
+#check HPTBW.AllOp.fifth_isola
+#check HPTBW.AllOp.sixth_measured
+#check HPTBW.Depth.moving_zero
+#check HPTBW.AllOp.exceptional_isola
 ```
 
 ## 构建与核验

@@ -44,8 +44,8 @@ Lean 4.36.0 本次重编 10 个新增模块，复用 206 个已与统一构建�
 见 [构建清单](../../../verification/evidence/arc-build.txt)、[定义、定理类型和公理](../../../verification/evidence/arc-audit.txt)、[内核重放](../../../verification/evidence/arc-replay.txt) 和 [机器摘要](../../../verification/evidence/arc-summary.json)。项目根目录下可用以下命令检查归档或从头构建。
 
 ~~~powershell
-python verification/arc_verify.py
 lake env python verification/run_arcs.py
+python verification/arc_verify.py
 ~~~
 
-后者使用锁定的 Lean 和 Mathlib，默认重编全部项目依赖。已有[第 09 阶段](09-unified.md)的统一构建时可加 `--cached-base` 复用已核对源码的既有模块。两种方式都在 `.lake/arc-results` 下生成新记录，均对完整项目依赖执行内核重放。外部库使用编译缓存。
+前者使用锁定的 Lean 和 Mathlib，重编全部项目依赖，在 `.lake/arc-results` 下生成新记录并执行内核重放。第 09 阶段的缓存清单早于源码目录调整，当前脚本统一从源码构建项目模块。外部库使用编译缓存。

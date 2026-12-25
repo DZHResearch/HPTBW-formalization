@@ -1,4 +1,7 @@
 import HPTBW.HigherOrder.Isola.ArcSolvability
+import HPTBW.MovingZero
+import HPTBW.ExceptionalIsland
+import HPTBW.Certificates.Cubic.P3Original
 
 #print HPTBW.General.rows
 #print HPTBW.General.force
@@ -127,6 +130,40 @@ import HPTBW.HigherOrder.Isola.ArcSolvability
 #print axioms HPTBW.AllOp.general_isola
 #check @HPTBW.AllOp.sixth_isola
 #print axioms HPTBW.AllOp.sixth_isola
+#check @HPTBW.AllOp.fifth_isola
+#print axioms HPTBW.AllOp.fifth_isola
+#check @HPTBW.AllOp.isolated_fifth_isola
+#print axioms HPTBW.AllOp.isolated_fifth_isola
+#check @HPTBW.AllOp.fifth_measured
+#print axioms HPTBW.AllOp.fifth_measured
+#check @HPTBW.AllOp.sixth_measured
+#print axioms HPTBW.AllOp.sixth_measured
+#check @HPTBW.AllOp.three_beta
+#print axioms HPTBW.AllOp.three_beta
+#check @HPTBW.AllOp.five_beta
+#print axioms HPTBW.AllOp.five_beta
+#check @HPTBW.AllOp.beta_parity
+#print axioms HPTBW.AllOp.beta_parity
+#check @HPTBW.AllOp.exceptional_isola
+#print axioms HPTBW.AllOp.exceptional_isola
+#check @HPTBW.Degenerate.even_order
+#print axioms HPTBW.Degenerate.even_order
+#check @HPTBW.P3.cubic_slope
+#print axioms HPTBW.P3.cubic_slope
+#check @HPTBW.Depth.rop_an
+#print axioms HPTBW.Depth.rop_an
+#check @HPTBW.Depth.tangent_an
+#print axioms HPTBW.Depth.tangent_an
+#check @HPTBW.Depth.joint_fixed_wave
+#print axioms HPTBW.Depth.joint_fixed_wave
+#check @HPTBW.Depth.kernel_iff
+#print axioms HPTBW.Depth.kernel_iff
+#check @HPTBW.Depth.joint_third
+#print axioms HPTBW.Depth.joint_third
+#check @HPTBW.AllOp.critical_drift
+#print axioms HPTBW.AllOp.critical_drift
+#check @HPTBW.Depth.moving_zero
+#print axioms HPTBW.Depth.moving_zero
 #check @HPTBW.General.eliminate
 #print axioms HPTBW.General.eliminate
 #check @HPTBW.General.internal

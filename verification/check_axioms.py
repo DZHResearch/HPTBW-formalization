@@ -13,6 +13,10 @@ BRANCH = 'p4'
 CORE = (
     "HPTBW.AllOp.general_isola",
     "HPTBW.AllOp.sixth_isola",
+    "HPTBW.AllOp.fifth_isola",
+    "HPTBW.AllOp.sixth_measured",
+    "HPTBW.Depth.moving_zero",
+    "HPTBW.AllOp.exceptional_isola",
 )
 BASELINE = {"HPTBW.Paper." + n for n in
             ("p1", "explicit_growth", "spectral_pair", "any_wavenumber")}
@@ -70,13 +74,18 @@ def main():
     if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_EVENT_NAME") == "push":
         require(os.environ["GITHUB_REF_NAME"] == BRANCH, "Incorrect audit for this branch")
     names = re.findall(r"^#print axioms (\S+)$", baseline.read_text(encoding="utf-8"), re.M)
-    require(len(set(names)) == len(names) == 87 and BASELINE.issubset(names),
-            "Expected the 87 distinct baseline declarations including all principal P1 results")
+    require(len(set(names)) == len(names) == 104 and BASELINE.issubset(names),
+            "Expected the 104 distinct baseline declarations including all principal P1 results")
     base = run(baseline, names)
+    arcs = VERIFY / "ArcAudit.lean"
+    arc_names = re.findall(r"^#print axioms (\S+)$", arcs.read_text(encoding="utf-8"), re.M)
+    require(len(set(arc_names)) == len(arc_names) == 75 and set(CORE).issubset(arc_names),
+            "Expected the 75 arc declarations including all P4 targets")
+    arc_rows = run(arcs, arc_names)
     rows = run(core, CORE)
     lines = [f"### Theorem axiom audit · {BRANCH}", "",
-             f"Baseline: {len(base)} declarations. Core: {len(rows)} theorems. "
-             f"Distinct declarations: {len(base.keys() | rows.keys())}.", "",
+             f"Baseline: {len(base)} declarations. Arcs: {len(arc_rows)}. Core: {len(rows)} theorems. "
+             f"Distinct declarations: {len(base.keys() | arc_rows.keys() | rows.keys())}.", "",
              "| Theorem | Transitive axioms | Result |", "| --- | --- | --- |"]
     for name, axioms in rows.items():
         deps = ", ".join(f"`{a}`" for a in axioms) or "None"

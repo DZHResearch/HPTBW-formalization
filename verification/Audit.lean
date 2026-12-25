@@ -1,4 +1,6 @@
 import HPTBW.Physical
+import HPTBW.ExceptionalIsland
+import HPTBW.MovingZero
 
 open HPTBW HPTBW.Paper
 
@@ -212,3 +214,21 @@ example : ∀ α : ℝ, 0 < α → (∃ S, Branch α S) ∧
 #print axioms HPTBW.Physical.action_fourier
 #print axioms HPTBW.Physical.action_iff
 #print axioms HPTBW.Physical.matrix_iff
+
+#print axioms HPTBW.AllOp.fifth_isola
+#print axioms HPTBW.AllOp.isolated_fifth_isola
+#print axioms HPTBW.AllOp.fifth_measured
+#print axioms HPTBW.AllOp.sixth_measured
+#print axioms HPTBW.AllOp.three_beta
+#print axioms HPTBW.AllOp.five_beta
+#print axioms HPTBW.AllOp.beta_parity
+#print axioms HPTBW.AllOp.exceptional_isola
+#print axioms HPTBW.Degenerate.even_order
+#print axioms HPTBW.P3.cubic_slope
+#print axioms HPTBW.Depth.rop_an
+#print axioms HPTBW.Depth.tangent_an
+#print axioms HPTBW.Depth.joint_fixed_wave
+#print axioms HPTBW.Depth.kernel_iff
+#print axioms HPTBW.Depth.joint_third
+#print axioms HPTBW.AllOp.critical_drift
+#print axioms HPTBW.Depth.moving_zero

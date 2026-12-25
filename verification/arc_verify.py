@@ -17,7 +17,7 @@ def digest(f):
     return hashlib.sha256(f.read_bytes()).hexdigest()
 
 base = Path("verification")
-logs = Path(sys.argv[1]) if len(sys.argv) > 1 else base / "evidence"
+logs = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".lake/arc-results")
 def read(f):
     return f.read_text(encoding="utf-8-sig")
 

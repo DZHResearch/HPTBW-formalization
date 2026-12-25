@@ -6,7 +6,8 @@ def project (m : Name) := Name.isPrefixOf `HPTBW m
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut mods := #[`HPTBW.HigherOrder.Isola.ArcSolvability]
+  let mut mods := #[`HPTBW.HigherOrder.Isola.ArcSolvability, `HPTBW.MovingZero, `HPTBW.ExceptionalIsland,
+    `HPTBW.Certificates.Cubic.P3Original]
   let mut imports : Array Import := #[]
   let mut cs : Std.HashMap Name ConstantInfo := {}
   let mut i := 0
@@ -86,6 +87,23 @@ def main : IO Unit := do
       `HPTBW.AllOp.six_arcs,
       `HPTBW.AllOp.general_isola,
       `HPTBW.AllOp.sixth_isola,
+      `HPTBW.AllOp.fifth_isola,
+      `HPTBW.AllOp.isolated_fifth_isola,
+      `HPTBW.AllOp.fifth_measured,
+      `HPTBW.AllOp.sixth_measured,
+      `HPTBW.AllOp.three_beta,
+      `HPTBW.AllOp.five_beta,
+      `HPTBW.AllOp.beta_parity,
+      `HPTBW.AllOp.exceptional_isola,
+      `HPTBW.Degenerate.even_order,
+      `HPTBW.P3.cubic_slope,
+      `HPTBW.Depth.rop_an,
+      `HPTBW.Depth.tangent_an,
+      `HPTBW.Depth.joint_fixed_wave,
+      `HPTBW.Depth.kernel_iff,
+      `HPTBW.Depth.joint_third,
+      `HPTBW.AllOp.critical_drift,
+      `HPTBW.Depth.moving_zero,
       `HPTBW.General.eliminate,
       `HPTBW.General.internal,
       `HPTBW.General.last_gap,
