@@ -22,7 +22,7 @@ Sixth-order growth is compatible with the O(εᵖ) upper bound. It rules out a n
 
 - [At the cubic zero](HPTBW/QuinticLaw.lean) the attained local maximum and full Floquet width are both asymptotically quintic. Two simple reflected arcs meet only at the endpoints. The same width formula applies to the sextic example.
 - [The unique nearby double kernel](HPTBW/MovingZero.lean) occurs for small nonzero amplitude at $\alpha_{\rm zero}(e)=\alpha_3-b_5(\alpha_3)e^2/b_3'(\alpha_3)+O(e^4)$, on the shallower side.
-- [At every exceptional depth for fixed $p\ge4$](HPTBW/ExceptionalIsland.lean) the width and peak are $O(|e|^{p+2})$. A nonzero next coefficient gives exact order $p+2$. Universal nonvanishing remains open.
+- [At every exceptional depth](HPTBW/ExceptionalIsland.lean) for fixed $p\ge4$, the width and peak are $O(|e|^{p+2})$. A nonzero next coefficient gives exact order $p+2$. Universal nonvanishing remains open.
 
 [Derivation, Figure 6 and 21 interval checks (Chinese)](docs/Degeneracy.md) · [Verification record](verification/audits/degeneracy/PROOF_AUDIT.md)
 

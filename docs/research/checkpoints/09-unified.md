@@ -9,20 +9,20 @@
 | 要核对的命题 | Lean 入口 | 结论 |
 | --- | --- | --- |
 | P3 临界根 | [P3Signed](../../../HPTBW/Certificates/Cubic/P3Signed.lean) 中的 CDT.unique_A29、unique_notebook、isolated_counterexample | 在 $[1.18615,1.18630]$ 内，第三阶系数的零点唯一，等于原五阶失稳定理所用的精确水深。 |
-| P3 符号约定 | [P3Original](../../../HPTBW/Certificates/Cubic/P3Original.lean) 中的 CDT.original_eq、original_signed、original_sign | 原频率代入的分母非零，$\mathcal S_3=(a c_0)^2 x(x+3)b_3$。在给定区间内，左负右正。式 (A29) 只给出平方。 |
+| P3 符号约定 | [P3Original](../../../HPTBW/Certificates/Cubic/P3Original.lean) 中的 CDT.original_eq、original_signed、original_sign | 原频率代入的分母非零， $\mathcal S_3=(a c_0)^2 x(x+3)b_3$。在给定区间内，左负右正。式 (A29) 只给出平方。 |
 | P4 精确反例 | [SixMain](../../../HPTBW/Instability/SixthOrder/SixMain.lean) 和 [QuarticLaw](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean) | Six.critical_instability 构造真实特征值。AllOp.quartic_counterexample 对整个局部谱窗证明六阶正增长，且同一水深属于四阶例外集。sixthRate_eq 证明两条路线的系数相同。no_positive_quartic 明确排除正四阶首项。 |
 | 任意整数 $p\ge4$ | [HighOrder](../../../HPTBW/HigherOrder/Growth/HighOrder.lean) 中的 AllOp.general_order、physical_collision、simultaneous | 每个固定阶数的例外集有限。去掉一个至多可数的集合后，所有这些碰撞均有正首项。physical_collision 给出原频散关系、第一布里渊区的整数编号和两个物理模态。 |
 
 ## 最大值的含义
 
-在 [localGrowth](../../../HPTBW/HigherOrder/Peak/PhysicalPeak.lean) 中，取实 $|y|<\delta$ 和复 $|z|<r$，令 $\mu=-(x+y)\pmod{1}$ 归入 $[-1/2,1/2)$，$\lambda=-ia c(e)[x+w_a(x)+z]$。集合包含满足 Physical.Eigen 的全部 $\Re\lambda$。先固定水深、模态差和分支，再依次取充分小的正 $\delta$ 和 $r$。窗口一经选定即保持固定。
+在 [localGrowth](../../../HPTBW/HigherOrder/Peak/PhysicalPeak.lean) 中，取实 $|y|<\delta$ 和复 $|z|<r$，令 $\mu=-(x+y)\pmod{1}$ 归入 $[-1/2,1/2)$， $\lambda=-ia c(e)[x+w_a(x)+z]$。集合包含满足 Physical.Eigen 的全部 $\Re\lambda$。先固定水深、模态差和分支，再依次取充分小的正 $\delta$ 和 $r$。窗口一经选定即保持固定。
 
 GrowthLaw 保证 $G=\sup\Re\lambda$ 是实际取得的最大值，且双侧穿孔极限满足
 $$
 \frac{G}{|e|^p}\longrightarrow C_p(a)
 = a c_0(a)\,\frac{|b_p(a)|}{\sqrt{-A_0 A_p}} .
 $$
-这里 $b_p$ 是一般递推的终端残差，$A_0,A_p$ 是两个保留对角元的频率斜率。若 $C_p=0$，可推出 $G=o(|e|^p)$。一般定理没有给出每个例外点的下一非零阶。在已认证的 $p=4$ 水深处另有 $G/|e|^6\to C_*>0$。
+这里 $b_p$ 是一般递推的终端残差， $A_0,A_p$ 是两个保留对角元的频率斜率。若 $C_p=0$，可推出 $G=o(|e|^p)$。一般定理没有给出每个例外点的下一非零阶。在已认证的 $p=4$ 水深处另有 $G/|e|^6\to C_*>0$。
 
 ## 复现
 
