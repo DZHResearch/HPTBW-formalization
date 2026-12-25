@@ -15,7 +15,7 @@
 
 ## 原始材料
 
-- [文献与计算笔记](notes/Research-notes.md) · [早期证明](archive/proof/Proof.md) · [离线 HTML](archive/proof/Proof.html)
+- [文献与计算笔记](notes/Research-notes.md) · [早期证明](archive/proof/Proof.md) · [在线阅读 HTML](https://dzhresearch.github.io/HPTBW-formalization/docs/research/archive/proof/Proof.html)
 - [研究交接](HANDOFF.md) · [进度与依赖](Progress.md) · [失败与边界](Failures.md)
 - [分支唯一性](uniqueness.md) · [完整算子](fullpencil.md) · [残差对应](residual.md) · [共振投影](projections.md) · [漂移导数](drift.md)
 - [历史日志](logs/README.md) · [迁移前日志](logs/original/)

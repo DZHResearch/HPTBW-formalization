@@ -5,7 +5,7 @@
 The links below follow the current directory layout. Use the original snapshot for the historical file paths and checksums.
 
 - [Periodic-function theorem](Physical.lean) and [Fourier theorem](Conjecture.lean)
-- [Main text](docs/Proof.md) · [Review derivation](verification/audits/review/Proof.md) and [PDF](verification/audits/review/Proof.pdf)
+- [Main text](docs/Proof.md) · [Review derivation](verification/audits/review/Proof.md) and [PDF](https://dzhresearch.github.io/HPTBW-formalization/verification/audits/review/Proof.pdf)
 - [Reverse audit](verification/audits/review/PROOF_AUDIT.md) and [six-step audit](verification/audits/six-steps/PROOF_AUDIT.md)
 - [Kernel replay](verification/audits/six-steps/evidence/replay.txt) covers 74 project modules and 1,427 constants with pinned, precompiled external imports. The replay scope excludes rebuilding or replaying Mathlib.
 - [Build and axiom results](verification/evidence/README.md) record a successful build and 87 audited declarations.

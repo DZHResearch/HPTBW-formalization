@@ -18,7 +18,7 @@ Start with [Physical.any_wavenumber](../Physical.lean#L38) for the periodic prob
 ## Which proof should I read?
 
 - [数学证明 · Main text](Proof.md) is the six-section mathematical argument in Chinese. Its equation numbers are local to this text.
-- [独立推导 · Review derivation](../verification/audits/review/Proof.md) ([PDF](../verification/audits/review/Proof.pdf)) develops the argument in nine sections. Section 9 includes extensions beyond the Lean statements.
+- [独立推导 · Review derivation](../verification/audits/review/Proof.md) ([PDF](https://dzhresearch.github.io/HPTBW-formalization/verification/audits/review/Proof.pdf)) develops the argument in nine sections. Section 9 includes extensions beyond the Lean statements.
 - [早期稿 · Historical draft](../research/archive/proof/Proof.md) preserves the earlier problem statement and its then-current verification scope.
 
 For the original paper, see [Creedon et al. (2021)](https://doi.org/10.3390/fluids6040136). For development milestones, see [研究历史](../research/README.md).
