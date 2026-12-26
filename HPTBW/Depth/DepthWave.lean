@@ -8,7 +8,7 @@ open Filter Topology Paper
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 
-private theorem parametric_fixed {E : Type*} [NormedAddCommGroup E]
+theorem parametric_fixed {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {a : ℝ} {G : Plane × E → E}
     (h : AnalyticAt ℝ G ((a,0),0)) :
     ∃ Y : Plane → E, AnalyticAt ℝ Y (a,0) ∧
