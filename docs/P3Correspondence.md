@@ -8,20 +8,20 @@
 
 ## 1. 两种记号对应同一次碰撞
 
-取 $a=\alpha>0$，$c_0^2=\tanh(a)/a$，$g=ac_0$，$w(q)=\sqrt{q\tanh(aq)/\tanh(a)}$。取 $x\in(0,1)$ 满足 $w(x)+w(x+3)=3$，$s=x+w(x)$，$q_i=x+i$。对正 $q$，$w(q)$ 严格递增，故 $x$ 唯一，见 [loc_spec 与 rising](../HPTBW/Certificates/Cubic/P3Location.lean)。在下文核对的水深区间内，$0.81375<x<0.81381$。
+取 $a=\alpha>0$， $c_0^2=\tanh(a)/a$， $g=ac_0$， $w(q)=\sqrt{q\tanh(aq)/\tanh(a)}$。取 $x\in(0,1)$ 满足 $w(x)+w(x+3)=3$， $s=x+w(x)$， $q_i=x+i$。对正 $q$， $w(q)$ 严格递增，故 $x$ 唯一，见 [loc_spec 与 rising](../HPTBW/Certificates/Cubic/P3Location.lean)。在下文核对的水深区间内， $0.81375<x<0.81381$。
 
 | 对应项 | 原文 | 项目 |
 |---|---|---|
-| 行波与振幅 | (11)–(13)，Remark 1 | $I_1=I_2=0$，$\varepsilon=2\widehat\eta(1)$ |
-| 碰撞 | (21)–(24)，$m-n=3$ | $n=-4,m=-1,\mu_0=1-x$，$n+\mu_0=-q_3,m+\mu_0=-q_0$ |
-| 有符号频率 | $\omega_j=\omega_a(j+\mu_0)$ | $\omega_n=-g w(q_3),\ \omega_m=-g w(q_0)$，$\lambda_0=-igs\ne0$ |
+| 行波与振幅 | (11)–(13)，Remark 1 | $I_1=I_2=0$， $\varepsilon=2\widehat\eta(1)$ |
+| 碰撞 | (21)–(24)， $m-n=3$ | $n=-4,m=-1,\mu_0=1-x$， $n+\mu_0=-q_3,m+\mu_0=-q_0$ |
+| 有符号频率 | $\omega_j=\omega_a(j+\mu_0)$ | $\omega_n=-g w(q_3),\ \omega_m=-g w(q_0)$， $\lambda_0=-igs\ne0$ |
 | 谱问题 | (19)–(20)，第 5 页的判据 | [Physical.Eigen](../HPTBW/PhysicalSpace/PhysicalPDE.lean)，周期 $H^1$ 非零向量，同一时间单位 |
 
 [Third](../HPTBW/Certificates/Cubic/P3Modes.lean) 核查两支色散关系和第一布里渊区。水深先固定，Bloch 指数随振幅调整。
 
 ## 2. 从两条可解性条件直接推导
 
-令 $r_i=1-s/q_i$，$K_i=w(q_i)^2/q_i^2$，$D_i=K_i-r_i^2$。则 $r_0=-w(x)/x<0$，$r_3=w(x+3)/(x+3)>0$。中间两个 $D_i$ 均非零。事实上 $q_i+w(q_i)>s$ 且 $q_i-w(q_i)<s$，后者用 $q_i>1$ 上 $w'(q_i)\le w(q_i)/q_i<1$ 和 $q_3-w(q_3)=s$。故 $D_i>0$。
+令 $r_i=1-s/q_i$， $K_i=w(q_i)^2/q_i^2$， $D_i=K_i-r_i^2$。则 $r_0=-w(x)/x<0$， $r_3=w(x+3)/(x+3)>0$。中间两个 $D_i$ 均非零。事实上 $q_i+w(q_i)>s$ 且 $q_i-w(q_i)<s$，后者用 $q_i>1$ 上 $w'(q_i)\le w(q_i)/q_i<1$ 和 $q_3-w(q_3)=s$。故 $D_i>0$。
 
 第 $j$ 阶行波中频率 $j$ 的复 Fourier 系数记作 $H_j,V_j$，分别对应 $\eta,u/c_0$。令 $k_j=\tanh(ja)/(j\tanh a)=C_j^2/c_0^2$。由 (11) 或附录 A 的 (A1)–(A5)，
 
@@ -39,7 +39,7 @@ F_j=\sum_{d=0}^{j-1}(V_{j-d}h_d+H_{j-d}v_d),\quad
 P_j=\sum_{d=0}^{j-1}V_{j-d}v_d,\qquad R_j=r_{i_j}F_j+P_j .
 $$
 
-由 (20)，在输出波数 $-q_i$ 上，将速度行除以 $c_0$，再把 $\lambda-L$ 除以 $igq_i$，两行变成 $r_i h_j-v_j-F_j$ 与 $-K_i h_j+r_i v_j-P_j$。中间两步取 $h_j=-R_j/D_{i_j}$，$v_j=r_{i_j}h_j-F_j$。两方向的 $R_3$ 相等且为 $b_3$，见 [reciprocity、rows](../HPTBW/P3Correspondence.lean) 与 [offdiag](../HPTBW/Instability/Quintic/FiveMatch.lean)。
+由 (20)，在输出波数 $-q_i$ 上，将速度行除以 $c_0$，再把 $\lambda-L$ 除以 $igq_i$，两行变成 $r_i h_j-v_j-F_j$ 与 $-K_i h_j+r_i v_j-P_j$。中间两步取 $h_j=-R_j/D_{i_j}$， $v_j=r_{i_j}h_j-F_j$。两方向的 $R_3$ 相等且为 $b_3$，见 [reciprocity、rows](../HPTBW/P3Correspondence.lean) 与 [offdiag](../HPTBW/Instability/Quintic/FiveMatch.lean)。
 
 终点左向量由 (35) 得 $(1,1/r_i)$，与右向量配对为 2。将 $-igq_i(F_3+P_3/r_i)$ 中的 $i$ 提出，按 (A28a,b) 读取系数，得到
 
@@ -48,7 +48,7 @@ S_{3,n}=-\frac{g(x+3)^2}{w(x+3)}b_3,\qquad
 S_{3,m}=\frac{gx^2}{w(x)}b_3 .
 $$
 
-无须除以 $b_3$、$\lambda_3$ 或未知混合系数。两式代入 (A29)，即 $S_{3,n}S_{3,m}=-\mathcal S_3^2/(\omega_m\omega_n)$，得到
+无须除以 $b_3$、 $\lambda_3$ 或未知混合系数。两式代入 (A29)，即 $S_{3,n}S_{3,m}=-\mathcal S_3^2/(\omega_m\omega_n)$，得到
 
 $$
 \mathcal S_3^2=\big[g^2x(x+3)b_3\big]^2,\qquad
@@ -94,7 +94,7 @@ $$
 C=\frac{g b_5}{\sqrt{-A_0A_3}}>0,\qquad A_i=2r_i/q_i .
 $$
 
-这里 $0.0534433<b_5<0.0534442$，$C\approx0.06072265$。二阶与四阶对角漂移已消去，五阶非对角项产生实部分裂。按第 3 节式 (20) 后的判据，一个允许的 Bloch 指数即足够。无需证明整座谱岛的形状或最大增长率。
+这里 $0.0534433<b_5<0.0534442$， $C\approx0.06072265$。二阶与四阶对角漂移已消去，五阶非对角项产生实部分裂。按第 3 节式 (20) 后的判据，一个允许的 Bloch 指数即足够。无需证明整座谱岛的形状或最大增长率。
 
 ## 5. 复现
 

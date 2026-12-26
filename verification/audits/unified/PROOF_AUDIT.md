@@ -26,7 +26,7 @@
 ### P4 的固定水深与整个谱窗
 
 1. [no_positive_quartic](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean) 由最大值归一化极限唯一性排除任何正的四阶首项。[quartic_counterexample](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean) 证明同一固定水深上的六阶最大增长系数为正。[Six.critical_instability](../../../HPTBW/Instability/SixthOrder/SixMain.lean) 另给一条特征值曲线及复余项。两者首项系数由 sixthRate_eq 直接等同。
-2. [same_collision](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean) 用色散根唯一性识别两处位置。[six_entry](../../../HPTBW/HigherOrder/Operator/AllOpSix.lean) 比较整格点的预条件与重编号 $j\mapsto j-1$，把 $0,-4$ 对应到 $-1,-5$。[six_beta](../../../HPTBW/Instability/SixthOrder/SixBeta.lean) 和 [beta_transfer](../../../HPTBW/Instability/SixthOrder/SixTransfer.lean) 把含二、四、六阶漂移的多项式中心与精确对角零点联系起来。对同一个中心耦合，$\beta/e^6\to b_6$ 给出 $\beta/e^4\to0$，一般阶极限遂给出同一水深属于四阶例外集。
+2. [same_collision](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean) 用色散根唯一性识别两处位置。[six_entry](../../../HPTBW/HigherOrder/Operator/AllOpSix.lean) 比较整格点的预条件与重编号 $j\mapsto j-1$，把 $0,-4$ 对应到 $-1,-5$。[six_beta](../../../HPTBW/Instability/SixthOrder/SixBeta.lean) 和 [beta_transfer](../../../HPTBW/Instability/SixthOrder/SixTransfer.lean) 把含二、四、六阶漂移的多项式中心与精确对角零点联系起来。对同一个中心耦合， $\beta/e^6\to b_6$ 给出 $\beta/e^4\to0$，一般阶极限遂给出同一水深属于四阶例外集。
 3. 从 [SixBase](../../../HPTBW/Instability/SixthOrder/SixBase.lean) 到 [SixOpBorder](../../../HPTBW/Instability/SixthOrder/SixOpBorder.lean) 沿用五阶证明的行波解析芽、带权卷积空间和有界算子逆。谱条件施加在完整整数格上。有限运算只提取目标阶能到达的傅里叶系数。[SixMatch](../../../HPTBW/Instability/SixthOrder/SixMatch.lean) 将其与显式表达式相等的证明接回完整列。
 4. 精确水深由 [critical_sixth](../../../HPTBW/Certificates/Quartic/P4.lean) 一次选取，位于 $(0.77617355837558051,0.77617355837558052)$。Lean 界 $0.48620062<b_6<0.48620067$ 是中心耦合界。物理时间中的增长还需乘速度尺度并除以斜率因子。[独立标量区间计算](../../evidence/unified-scalar.txt) 给出 $0.5993828971<C_*<0.5993828976$。这条数值界单列为外部证据。
 

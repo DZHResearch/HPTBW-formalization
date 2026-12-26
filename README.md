@@ -27,7 +27,7 @@ For each admissible interior parameter the two branches extend to both signs of 
 
 ## Lean 4 formal proof
 
-[`a3`](https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/HPTBW/A3.lean#L105) · [Mathematical notes (中文)](https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/docs/A3.md)
+[`a3`](https://github.com/DZHResearch/HPTBW-formalization/blob/e73bf63f07249a202faa8e201c8c12ca0887346c/HPTBW/A3.lean#L105) · [Mathematical notes (中文)](docs/A3.md)
 
 ```lean
 import HPTBW
