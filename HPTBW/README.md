@@ -9,17 +9,18 @@ Use `import HPTBW` on this branch. Start with the theorem statements below. / �
 - [`HPTBW.AllOp.fifth_isola`](QuinticLaw.lean#L96)
 - [`HPTBW.AllOp.sixth_measured`](QuinticLaw.lean#L75)
 - [`HPTBW.Depth.moving_zero`](MovingZero.lean#L23)
+- [`HPTBW.Depth.moving_neutral`](MovingNeutral.lean#L13)
 - [`HPTBW.AllOp.exceptional_isola`](ExceptionalIsland.lean#L19)
 
 ## Reading order / 建议阅读顺序
 
 [HighOrder](HigherOrder/Growth/HighOrder.lean) → [ArcBridge](HigherOrder/Isola/ArcBridge.lean) → [SixMain](Instability/SixthOrder/SixMain.lean) → [ArcMain](ArcMain.lean)
 
-[ArcMeasured](HigherOrder/Isola/ArcMeasured.lean) → [QuinticLaw](QuinticLaw.lean) → [MovingZero](MovingZero.lean) · [ExceptionalIsland](ExceptionalIsland.lean)
+[ArcMeasured](HigherOrder/Isola/ArcMeasured.lean) → [QuinticLaw](QuinticLaw.lean) → [MovingZero](MovingZero.lean) → [MovingNeutral](MovingNeutral.lean) · [ExceptionalIsland](ExceptionalIsland.lean)
 
-[Comparator](../verification/prepare_challenge.py) compares six theorems against the original ArcMain and the pre-migration depth modules. Earlier dependencies are shared. / 六项定理以原版 ArcMain 和迁移前的退化理论模块为对照，双方共用更早的依赖模块。
+[Comparator](../verification/prepare_challenge.py) checks seven theorems against pinned source revisions for ArcMain, the degeneracy results and the moving-depth neutrality theorem. Earlier dependencies are shared. / 七项定理的对照来自三个固定源码版本，分别对应原版 ArcMain、退化理论和移动水深中性。双方共用更早的依赖模块。
 
-The entry module and its recursive project imports cover 273 of 293 modules. / 以下列出本入口递归导入涉及的目录，含入口共 273 个模块。本分支保留的全部 293 个模块均参与构建。这里按文件导入统计。
+The entry module and its recursive project imports cover 282 of 302 modules. / 以下列出本入口递归导入涉及的目录，含入口共 282 个模块。本分支保留的全部 302 个模块均参与构建。这里按文件导入统计。
 
 | Directory / 目录 | Subject / 数学主题 | Modules / 模块数 |
 | --- | --- | ---: |
@@ -44,5 +45,5 @@ The entry module and its recursive project imports cover 273 of 293 modules. / �
 | [HigherOrder/Morse](HigherOrder/Morse/) | Local normal coordinates · 局部标准形坐标 | 8 |
 | [HigherOrder/Growth](HigherOrder/Growth/) | Generic law and exception · 一般增长律与例外 | 5 |
 | [HigherOrder/Isola](HigherOrder/Isola/) | Local arcs for general gaps · 一般模态差的局部谱弧 | 9 |
-| [Depth](Depth/) | Joint analytic dependence and moving zero · 联合解析性与临界水深漂移 | 14 |
-| [ArcMain](ArcMain.lean), [ExceptionalIsland](ExceptionalIsland.lean), [MovingZero](MovingZero.lean), [P3Correspondence](P3Correspondence.lean), [Physical](Physical.lean), [QuinticLaw](QuinticLaw.lean) | Public results · 结果入口 | 6 |
+| [Depth](Depth/) | Joint analytic dependence and moving zero · 联合解析性与临界水深漂移及谱中性 | 22 |
+| [ArcMain](ArcMain.lean), [ExceptionalIsland](ExceptionalIsland.lean), [MovingZero](MovingZero.lean), [MovingNeutral](MovingNeutral.lean), [P3Correspondence](P3Correspondence.lean), [Physical](Physical.lean), [QuinticLaw](QuinticLaw.lean) | Public results · 结果入口 | 7 |

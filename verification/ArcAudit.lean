@@ -1,5 +1,5 @@
 import HPTBW.HigherOrder.Isola.ArcSolvability
-import HPTBW.MovingZero
+import HPTBW.MovingNeutral
 import HPTBW.ExceptionalIsland
 import HPTBW.Certificates.Cubic.P3Original
 
@@ -164,6 +164,8 @@ import HPTBW.Certificates.Cubic.P3Original
 #print axioms HPTBW.AllOp.critical_drift
 #check @HPTBW.Depth.moving_zero
 #print axioms HPTBW.Depth.moving_zero
+#check @HPTBW.Depth.moving_neutral
+#print axioms HPTBW.Depth.moving_neutral
 #check @HPTBW.General.eliminate
 #print axioms HPTBW.General.eliminate
 #check @HPTBW.General.internal

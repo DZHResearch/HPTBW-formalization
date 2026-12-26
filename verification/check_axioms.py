@@ -16,6 +16,7 @@ CORE = (
     "HPTBW.AllOp.fifth_isola",
     "HPTBW.AllOp.sixth_measured",
     "HPTBW.Depth.moving_zero",
+    "HPTBW.Depth.moving_neutral",
     "HPTBW.AllOp.exceptional_isola",
 )
 BASELINE = {"HPTBW.Paper." + n for n in
@@ -79,8 +80,8 @@ def main():
     base = run(baseline, names)
     arcs = VERIFY / "ArcAudit.lean"
     arc_names = re.findall(r"^#print axioms (\S+)$", arcs.read_text(encoding="utf-8"), re.M)
-    require(len(set(arc_names)) == len(arc_names) == 75 and set(CORE).issubset(arc_names),
-            "Expected the 75 arc declarations including all P4 targets")
+    require(len(set(arc_names)) == len(arc_names) == 76 and set(CORE).issubset(arc_names),
+            "Expected the 76 arc declarations including all P4 targets")
     arc_rows = run(arcs, arc_names)
     rows = run(core, CORE)
     lines = [f"### Theorem axiom audit · {BRANCH}", "",

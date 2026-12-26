@@ -2,7 +2,13 @@
 
 [数学陈述与推导](../../../docs/Degeneracy.md) · [机器可读记录](PROOF_AUDIT.json) · [复编清单](../../evidence/degeneracy/arc-build.txt) · [声明类型](../../evidence/degeneracy/arc-audit.txt) · [内核重放](../../evidence/degeneracy/arc-replay.txt) · [传递公理](../../evidence/degeneracy/axioms.txt)
 
-## 结果与边界
+## 移动水深补证
+
+[签名证明版本 7f14338](https://github.com/DZHResearch/HPTBW-formalization/commit/7f14338bef0467f60d56c61d6c65bbfa5f73133f) 在同一联合行波上给出 [moving_neutral](../../../HPTBW/MovingNeutral.lean)。[两条局部解析频率支](../../../HPTBW/Depth/NeutralWindow.lean) 穷尽一切小复频率根，仅在中心重合。固定开谱窗中的物理增长率集合为单点集零。该结果不对代数重数作计数。
+
+Lean 4.36.0 独立导入总入口后的[类型与公理输出](../../evidence/degeneracy/moving-neutral.txt)只含三项标准公理。本地使用已缓存的外部库，重放 283 个项目模块、20,175 个常量，零跳过。当前清单覆盖 104 项基础声明、76 项专项声明和 7 项核心定理，去重后为 163 项。Comparator 的新对照固定到上述证明版本，原有六项沿用原对照，DepthWave 只将已有不动点引理改为可导入。云端结果由 [p4 工作流](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4) 记录。
+
+## 前一轮结果与边界
 
 | 核验目标 | 结论 | 入口 |
 | --- | --- | --- |
@@ -11,7 +17,7 @@
 | 临界水深 | 联合解析波形及中心、实谱参数的二维核充要条件、局部唯一偶零点、二次漂移与四阶余项 | [moving_zero](../../../HPTBW/MovingZero.lean) |
 | 所有固定 p ≥ 4 的例外水深 | 无条件提高至少两阶。若非恒零，首个非零阶为 p+2+2k。证明精确 p+2 阶仍须排除下一系数为零 | [exceptional_isola](../../../HPTBW/ExceptionalIsland.lean) |
 
-本轮从已有的加权傅里叶模型出发。谱窗结论适用于模型中指定的零积分常数分支。三阶零点的原文对应仍使用 [CDT 符号核对](../../../docs/P3Signed.md) 中的笔记解析步骤。移动零点处核维数恰为二，沿该曲线排除整窗非实归一化频率的延拓论证见数学说明，尚未编入 Lean。外部系数计算和有限模态求解不属于 Lean 证明的前提。
+本轮从已有的加权傅里叶模型出发。谱窗结论适用于模型中指定的零积分常数分支。三阶零点的原文对应仍使用 [CDT 符号核对](../../../docs/P3Signed.md) 中的笔记解析步骤。该轮完成了移动零点处核维数恰为二的证明。沿曲线排除整窗非实频率的补证见上节。外部系数计算和有限模态求解不属于 Lean 证明的前提。
 
 ## 复编与核验
 

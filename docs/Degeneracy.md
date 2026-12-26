@@ -1,6 +1,6 @@
 # 退化谱岛、临界水深漂移与一般阶数
 
-[五阶谱岛](../HPTBW/QuinticLaw.lean) · [漂移定理](../HPTBW/MovingZero.lean) · [一般退化律](../HPTBW/ExceptionalIsland.lean) · [核验记录](../verification/audits/degeneracy/PROOF_AUDIT.md)
+[五阶谱岛](../HPTBW/QuinticLaw.lean) · [漂移定理](../HPTBW/MovingZero.lean) · [整窗中性](../HPTBW/MovingNeutral.lean) · [一般退化律](../HPTBW/ExceptionalIsland.lean) · [核验记录](../verification/audits/degeneracy/PROOF_AUDIT.md)
 
 [Creedon、Deconinck 与 Trichtchenko（2021），式 (53) 及图 6](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=12) 给出了三阶系数的零点，并报告固定振幅扫描水深时谱岛收缩。[原文 DOI](https://doi.org/10.3390/fluids6040136)。下面区分两个实验。固定精确的三阶零点时，谱岛有五阶宽度。让水深随振幅变化时，确有一条邻近的解析曲线使中心耦合为零。
 
@@ -74,15 +74,26 @@ $$
 
 事实上 $U$ 在 $e\ne0$ 且 $a\ne r(e)$ 时由分解唯一确定，故为偶函数，连续延拓到其余点。联合解析性给出上述一致余项。该推论由分解直接推导。
 
-### 双核与谱岛收缩的关系
+### 移动临界水深上的局部谱中性
 
-下面是对联合分支的纸笔论证。Lean 的移动水深定理止于精确分解和双核等价，固定水深的谱窗结论另有 Lean 证明。
+[Depth.moving_neutral](../HPTBW/MovingNeutral.lean) 取上述同一组波形、中心和偶解析曲线。令 $a=r(e)$。存在与振幅无关的 $\delta,\rho>0$，对所有充分小的实振幅（包括零），都成立
 
-先取联合波形解析的一个开矩形。固定其中任一水深，波形的实偶性、归一化和行波方程在振幅零点附近成立。这些等式的两边都是振幅的实解析函数，逐个傅里叶坐标用恒等定理即可延拓至整个小矩形。波速在基点为正，缩小矩形后仍为正。加边逆在小复频率圆盘内仍然存在。任一核向量由两个保留坐标唯一决定，反过来满足约化矩阵方程的两个坐标通过加边逆给出核向量。因此约化行列式为零恰好刻画这组局部谱点。对物理周期函数与加权傅里叶解的对应，沿用[算子约化](../HPTBW/HigherOrder/Operator/AllOp.lean)中的直接构造及对偶可解性论证。所需的零阶频率非零、波速非零与加边可逆条件在共同邻域成立。
+$$
+\left\{\operatorname{Re}\lambda:\ |y|<\delta,\ |z|<\rho,\quad
+\lambda=-i a c(e)(s+z)\ \text{is a periodic Bloch eigenvalue at}\ \mu=-(x+y)\bmod 1
+\right\}=\{0\}.
+$$
 
-以实中心为原点，令 $z=W-W_c$。对角块记为 $A,D_1$，非对角块记为 $B$，行列式为 $H=A D_1-B^2$。频率变量在原算子束中线性出现，加边逆在原点附近全纯，实轴上的实对称恒等式延拓到复频率。未扰动原点有 $H(z,0)=A_0A_p z^2+O(z^3)$。取小圆使其上无零点，缩小其余参数邻域，由 Rouché 定理圆内始终恰有两个零点，按重数计。
+这里 $x=x(a)$、$s=x+w(x)$ 取当前水深的零振幅碰撞坐标，$y$ 为实数，$z$ 可取复数。等号保证谱窗内有谱点。固定 $\alpha_3$ 时仍有第 1 节的五阶失稳。结论限于联合构造的行波分支和这一对碰撞附近的周期 Bloch 点谱。
 
-在曲线上三个块同时为零。令 $z=t\xi$，则 $H(t\xi,t)/t^2$ 在 $t=0$ 解析延拓，在基点取值 $A_0A_p(\xi-v)(\xi-u)$。两单根经实隐函数定理延续为实根，穷尽圆内两根， $t=0$ 时二者重合。故此局部对没有正增长。离开曲线且 $e\ne0$ 时，在 $t=0$ 有 $A=zA_1$、 $D_1=zD_2$，实轴上 $A_1D_2<0$。因 $B(0,0)\ne0$， $H$ 在该实直径严格为负，两个零点为非实共轭对，出现正增长。这一论证只随联合构造的波形取值。任意逐个水深选取的局部分支各自的有效邻域未必一致。
+**Lean 证明路线**
+
+1. [联合行波](../HPTBW/Depth/NeutralWave.lean) 在一个开矩形内解析。固定水深的实偶对称性由振幅方向的解析恒等定理延拓到整个矩形。共同的固定点等式给出行波方程和精确振幅归一化，波速在缩小后的邻域为正。
+2. 以移动中心为原点，写 $t=X-X_c$、$\zeta=W-W_c$。频率在原算子束中线性出现。对[加边逆使用预解式恒等式](../HPTBW/Depth/NeutralPencil.lean)，再对 [Bloch 偏移作解析除法](../HPTBW/Depth/NeutralExpansion.lean)，每个 Schur 元都精确写成 $\zeta L(e,t,\zeta)+t M(e,t)$。三个实参数 $e,t,\operatorname{Re}\zeta$ 与 $\operatorname{Im}\zeta$ 在共同邻域内变化。实频率时系数为实数。常数项消失用的是整条曲线上的双核。
+3. [行列式](../HPTBW/Depth/NeutralCrossing.lean) 保留两个非对角元的乘积。写成 $P\zeta^2+Qt\zeta+St^2$ 后，$P,Q,S$ 仍依赖于频率。在基点 $P=A_0 A_3\ne0$，$Q^2-4PS=(A_0 A_3)^2(v-u)^2>0$。取局部解析平方根，[精确因式分解](../HPTBW/Depth/NeutralQuadratic.lean)把全部零点归结为两个方程 $\zeta=t f_\pm(e,t,\zeta)$，全程保留 $t=0$。
+4. 在实频率上分别解这两个[解析不动点方程](../HPTBW/Depth/NeutralRoots.lean)，再在复频率的二维实空间使用局部唯一性，排除其余小复根。两条实解析支恰在 $t=0$ 重合。由[原算子残差与对偶可解性](../HPTBW/Depth/NeutralPhysical.lean)把行列式零点与物理特征值双向对应。[共同谱窗](../HPTBW/Depth/NeutralWindow.lean)把结论平移回上式坐标，并用中心处实际达到的谱点证明集合非空。
+
+以上穷尽的是局部谱点集合。代数重数计数及离开曲线后整个邻域内的失稳判别不在这一定理中。原先关于离曲线的纸笔论证仍可另行使用。在 $t=0$ 处，两对角元各含一个频移因子，余下实因子的乘积为负。若中心耦合非零，则行列式在小实直径上严格为负。结合小复圆上的 Rouché 计数及共轭对称性，可以推断存在非实共轭根。
 
 ## 3　怎样理解原论文图 6
 

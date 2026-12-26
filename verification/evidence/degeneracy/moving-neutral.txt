@@ -1,0 +1,100 @@
+Lean 4.36.0, independent import of HPTBW
+
+import HPTBW
+#check @HPTBW.Depth.moving_neutral
+#print HPTBW.Depth.NeutralPair
+#print HPTBW.Depth.NeutralWindow
+#print HPTBW.Depth.Neutral.Mode
+#print HPTBW.Depth.branchAt
+#print HPTBW.Depth.sliceJet
+#print HPTBW.AllOp.localGrowth
+#print HPTBW.Physical.Eigen
+#print HPTBW.Physical.Steady
+#print HPTBW.Depth.WaveFamily
+#print axioms HPTBW.Depth.moving_neutral
+
+HPTBW.Depth.moving_neutral : have a := HPTBW.Five.starA;
+∃ Y R r,
+  HPTBW.Depth.WaveFamily a Y ∧
+    (∀ᶠ (v : HPTBW.Depth.Plane) in nhds (a, 0), Y v = ↑v.2 • (HPTBW.profileData v.1).G (Y v)) ∧
+      AnalyticAt ℝ R (a, 0) ∧
+        R (a, 0) = 0 ∧
+          AnalyticAt ℝ r 0 ∧
+            r 0 = a ∧
+              (∀ᶠ (e : ℝ) in nhds 0, r (-e) = r e) ∧
+                (∀ᶠ (e : ℝ) in nhdsWithin 0 {0}ᶜ, r e < a) ∧
+                  ((fun e => r e - (a - HPTBW.P3.b5 a / deriv HPTBW.P3.b3 a * e ^ 2)) =O[nhds 0] fun e => e ^ 4) ∧
+                    (∀ᶠ (w : HPTBW.Depth.Params) in nhds ((a, 0), 0),
+                        HPTBW.Depth.DoubleKernel (HPTBW.Depth.pencil Y w) ↔
+                          w.2 = R w.1 ∧ (w.1.2 = 0 ∨ w.1.1 = r w.1.2)) ∧
+                      (∀ᶠ (e : ℝ) in nhds 0,
+                          HPTBW.Depth.DoubleKernel (HPTBW.Depth.pencil Y (HPTBW.Depth.atCenter R (e, r e)))) ∧
+                        HPTBW.Depth.NeutralPair Y R r ∧ HPTBW.Depth.NeutralWindow Y r
+def HPTBW.Depth.NeutralPair : (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) →
+  (HPTBW.Depth.Plane → HPTBW.Depth.Plane) → (ℝ → ℝ) → Prop :=
+fun Y R r =>
+  ∃ l h,
+    AnalyticAt ℝ l 0 ∧
+      AnalyticAt ℝ h 0 ∧
+        l 0 = 0 ∧
+          h 0 = 0 ∧
+            (∀ᶠ (e : ℝ) in nhds 0, l (e, 0) = 0) ∧
+              (∀ᶠ (p : HPTBW.Depth.Plane) in nhds 0, l p = h p ↔ p.2 = 0) ∧
+                ∀ᶠ (u : HPTBW.Depth.Neutral.V) in nhds 0,
+                  have e := u.1.1;
+                  have m := R (r e, e);
+                  HPTBW.Depth.Neutral.Mode Y (r e) e (m.2 + u.1.2) (↑m.1 + u.2) ↔ u.2 = ↑(l u.1) ∨ u.2 = ↑(h u.1)
+def HPTBW.Depth.NeutralWindow : (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) → (ℝ → ℝ) → Prop :=
+fun Y r =>
+  ∃ δ ρ,
+    0 < δ ∧
+      0 < ρ ∧
+        ∀ᶠ (e : ℝ) in nhds 0,
+          have a := r e;
+          have S := HPTBW.Depth.branchAt Y a;
+          0 < a ∧ 0 < S.c e ∧ HPTBW.Physical.Steady a e S ∧ HPTBW.AllOp.localGrowth a (HPTBW.P3.loc a) S δ ρ e = {0}
+def HPTBW.Depth.Neutral.Mode : (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) → ℝ → ℝ → ℝ → ℂ → Prop :=
+fun Y a e y z =>
+  have S := HPTBW.Depth.branchAt Y a;
+  have x := HPTBW.P3.loc a;
+  HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) (HPTBW.AllOp.zoneMu (-(x + y))) (HPTBW.AllOp.frequency a x (S.c e) z)
+def HPTBW.Depth.branchAt : (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) → ℝ → HPTBW.Physical.Family :=
+fun Y a => HPTBW.Physical.decode (HPTBW.Paper.stokes a (HPTBW.Depth.sliceJet Y a))
+def HPTBW.Depth.sliceJet : (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) → ℝ → HPTBW.Five.YType :=
+fun Y a z => Y (a, z.re)
+def HPTBW.AllOp.localGrowth : ℝ → ℝ → HPTBW.Physical.Family → ℝ → ℝ → ℝ → Set ℝ :=
+fun a x S δ r e =>
+  {u |
+    ∃ y,
+      |y| < δ ∧
+        ∃ z,
+          ‖z‖ < r ∧
+            HPTBW.Paper.Zone (HPTBW.AllOp.zoneMu (-(x + y))) ∧
+              HPTBW.Physical.Eigen a (S.c e) (S.η e) (S.u e) (HPTBW.AllOp.zoneMu (-(x + y)))
+                  (HPTBW.AllOp.frequency a x (S.c e) z) ∧
+                (HPTBW.AllOp.frequency a x (S.c e) z).re = u}
+def HPTBW.Physical.Eigen : ℝ → ℝ → HPTBW.Physical.Fn → HPTBW.Physical.Fn → ℝ → ℂ → Prop :=
+fun α c η u μ z =>
+  ∃ h r P Q,
+    HPTBW.Physical.Domain h ∧
+      HPTBW.Physical.Domain r ∧
+        (h ≠ 0 ∨ r ≠ 0) ∧
+          HPTBW.Physical.Tangent α c η u μ h r P Q ∧
+            HPTBW.Physical.Bloch α μ P (z • HPTBW.Physical.emb h) ∧
+              HPTBW.Physical.Bloch α μ Q (z • HPTBW.Physical.emb r)
+def HPTBW.Physical.Steady : ℝ → ℝ → HPTBW.Physical.Family → Prop :=
+fun α e S =>
+  HPTBW.Physical.Smooth (S.η e) ∧
+    HPTBW.Physical.RealEven (S.η e) ∧
+      HPTBW.Physical.Smooth (S.u e) ∧
+        HPTBW.Physical.RealEven (S.u e) ∧
+          2 * HPTBW.Physical.cf (S.η e) 1 = ↑e ∧
+            HPTBW.Physical.flux₁ (S.c e) (S.η e) (S.u e) = 0 ∧
+              HPTBW.Physical.flux₂ (S.c e) (S.u e) = HPTBW.Physical.K α (S.η e)
+def HPTBW.Depth.WaveFamily : ℝ → (HPTBW.Depth.Plane → HPTBW.Data.Jet ↥HPTBW.W) → Prop :=
+fun a Y =>
+  AnalyticAt ℝ Y (a, 0) ∧
+    ∀ᶠ (b : ℝ) in nhds a,
+      ∀ (Z : ℂ → HPTBW.Data.Jet ↥HPTBW.W), HPTBW.Paper.Germ b Z → ∀ᶠ (e : ℝ) in nhds 0, Y (b, e) = Z ↑e
+'HPTBW.Depth.moving_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

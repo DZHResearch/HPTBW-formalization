@@ -6,7 +6,7 @@ def project (m : Name) := Name.isPrefixOf `HPTBW m
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut mods := #[`HPTBW.HigherOrder.Isola.ArcSolvability, `HPTBW.MovingZero, `HPTBW.ExceptionalIsland,
+  let mut mods := #[`HPTBW.HigherOrder.Isola.ArcSolvability, `HPTBW.MovingNeutral, `HPTBW.ExceptionalIsland,
     `HPTBW.Certificates.Cubic.P3Original]
   let mut imports : Array Import := #[]
   let mut cs : Std.HashMap Name ConstantInfo := {}
@@ -104,6 +104,7 @@ def main : IO Unit := do
       `HPTBW.Depth.joint_third,
       `HPTBW.AllOp.critical_drift,
       `HPTBW.Depth.moving_zero,
+      `HPTBW.Depth.moving_neutral,
       `HPTBW.General.eliminate,
       `HPTBW.General.internal,
       `HPTBW.General.last_gap,

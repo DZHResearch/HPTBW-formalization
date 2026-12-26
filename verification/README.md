@@ -7,7 +7,7 @@
 ## Theorem axiom audit · 定理级公理审计
 
 After `lake build`, run `lake env python3 verification/check_axioms.py`. The checker keeps the
-[87 baseline declarations](Audit.lean) and separately checks [this branch’s theorems](TheoremAudit.lean)
+[104 baseline declarations](Audit.lean), [76 arc and depth declarations](ArcAudit.lean) and separately checks [this branch’s theorems](TheoremAudit.lean)
 against the [Comparator list](comparator.json). Open the run summary for the actual transitive axioms.
 
 构建后运行上述命令。基础清单与核心定理分开检查，重合项只计一次。允许的公理为
@@ -16,6 +16,11 @@ against the [Comparator list](comparator.json). Open the run summary for the act
 
 - `HPTBW.AllOp.general_isola`
 - `HPTBW.AllOp.sixth_isola`
+- `HPTBW.AllOp.fifth_isola`
+- `HPTBW.AllOp.sixth_measured`
+- `HPTBW.Depth.moving_zero`
+- `HPTBW.Depth.moving_neutral`
+- `HPTBW.AllOp.exceptional_isola`
 
 Run the [build commands](https://github.com/DZHResearch/HPTBW-formalization/blob/f6b9bb34eba3d6beb09db79ffe1a0164d2f5376c/README.md#reproduction) first. All paths below are relative to the repository root. The audit requires Python 3 with its standard library.
 

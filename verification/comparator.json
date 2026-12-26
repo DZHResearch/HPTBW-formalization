@@ -7,6 +7,7 @@
     "HPTBW.AllOp.fifth_isola",
     "HPTBW.AllOp.sixth_measured",
     "HPTBW.Depth.moving_zero",
+    "HPTBW.Depth.moving_neutral",
     "HPTBW.AllOp.exceptional_isola"
   ],
   "permitted_axioms": [
