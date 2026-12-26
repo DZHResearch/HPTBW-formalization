@@ -27,7 +27,7 @@ P1 给出一个有增长的 μ。这里把 μ 写成 μ₀ + ε²t，在碰撞�
 
 ## Lean 4 形式化证明
 
-[`p2_ellipse`](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63) · [数学说明](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/docs/P2.md)
+[`p2_ellipse`](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63) · [数学说明](docs/P2.md)
 
 ```lean
 import HPTBW

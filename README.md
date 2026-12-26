@@ -27,7 +27,7 @@ P1 gives one value of μ with growth. Writing μ = μ₀ + ε²t identifies ever
 
 ## Lean 4 formal proof
 
-[`p2_ellipse`](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63) · [Mathematical notes (中文)](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/docs/P2.md)
+[`p2_ellipse`](https://github.com/DZHResearch/HPTBW-formalization/blob/6f987fe91bf463c9b458a787bea03087a34e3752/HPTBW/P2.lean#L63) · [Mathematical notes (中文)](docs/P2.md)
 
 ```lean
 import HPTBW
