@@ -27,7 +27,7 @@
 
 ## Lean 4 形式化证明
 
-[`a2`](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26) · [数学说明](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/docs/A2.md)
+[`a2`](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26) · [数学说明](docs/A2.md)
 
 ```lean
 import HPTBW

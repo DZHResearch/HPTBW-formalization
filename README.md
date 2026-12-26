@@ -27,7 +27,7 @@ On the scale μ = μ₀ + ε²t, the two endpoints and the maximizer are analyti
 
 ## Lean 4 formal proof
 
-[`a2`](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26) · [Mathematical notes (中文)](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/docs/A2.md)
+[`a2`](https://github.com/DZHResearch/HPTBW-formalization/blob/dcee0818945c1d31e7d7fdf57b206b209c180ea9/HPTBW/A2.lean#L26) · [Mathematical notes (中文)](docs/A2.md)
 
 ```lean
 import HPTBW
