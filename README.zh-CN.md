@@ -28,9 +28,9 @@
 
 ## Lean 4 形式化证明
 
-[`counterexample`](https://github.com/DZHResearch/HPTBW-formalization/blob/0656f903e8fa8d4c4fc4e40b146f3a748cf0ea9e/HPTBW/P3Correspondence.lean#L106) · [数学说明](https://github.com/DZHResearch/HPTBW-formalization/blob/0656f903e8fa8d4c4fc4e40b146f3a748cf0ea9e/docs/P3Correspondence.md)
+[`counterexample`](https://github.com/DZHResearch/HPTBW-formalization/blob/0656f903e8fa8d4c4fc4e40b146f3a748cf0ea9e/HPTBW/P3Correspondence.lean#L106) · [数学说明](docs/P3Correspondence.md)
 
-[原论文系数的符号核对](https://github.com/DZHResearch/HPTBW-formalization/blob/f07ae02443b2ad4ddb2c52bc6408532374db6a7f/docs/P3Signed.md)
+[原论文系数的符号核对](https://github.com/DZHResearch/HPTBW-formalization/blob/c8eeaad4eda455bc6540ca5bba79d012af505293/docs/P3Signed.md)
 
 ```lean
 import HPTBW
