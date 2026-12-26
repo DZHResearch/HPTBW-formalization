@@ -1,5 +1,7 @@
 # High-Frequency Instabilities of HPT–BW Stokes Waves
 
+[![Zenodo DOI: 10.5281/zenodo.25653234](https://zenodo.org/badge/DOI/10.5281/zenodo.25653234.svg)](https://doi.org/10.5281/zenodo.25653234)
+
 [简体中文](README.zh-CN.md) · [Paper excerpts](docs/PaperAlignment.md) · [Read annotated PDF](https://dzhresearch.github.io/HPTBW-formalization/docs/CDT-2021-annotated.pdf) · [Download PDF](https://github.com/DZHResearch/HPTBW-formalization/raw/refs/heads/main/docs/CDT-2021-annotated.pdf) · [P1 proof guide](docs/README.md) · [Verification](verification/README.md) · [Source guide](HPTBW/README.md)
 
 This Lean 4 project studies high-frequency spectral instabilities of small-amplitude periodic HPT–BW Stokes waves. It gives proofs and counterexamples for five questions and examines three analyticity assumptions from the following paper.
@@ -112,8 +114,14 @@ lake build
 
 [Theorem axiom audit](verification/TheoremAudit.lean) · See each branch’s workflow summary for per-theorem dependencies.
 
-Each badge links to the verification runs for its branch. On `main`, use `import HPTBW` and start with the [periodic-wave theorem](HPTBW/Physical.lean#L46).
+Each Lean verification badge links to the runs for its branch. On `main`, use `import HPTBW` and start with the [periodic-wave theorem](HPTBW/Physical.lean#L46).
 
 ## Citation
 
-Use the [citation metadata](CITATION.cff) and specify the branch and commit you used.
+To cite the complete Lean proofs for P1–P5 and A1–A3, use the archived version below.
+
+> Dai, Z. (2026). *High-Frequency Instabilities of HPT–BW Stokes Waves: Lean 4 Proofs for P1–P5 and A1–A3* (Version 2026.12.26) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25653234](https://doi.org/10.5281/zenodo.25653234)
+
+For a specific proof, include its label, branch and commit from the archive’s `manifest.json`.
+
+[Citation metadata](CITATION.cff) · [DOI for all versions](https://doi.org/10.5281/zenodo.25653233)

@@ -1,7 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the repository and specify the commit or release you used."
-title: "High-Frequency Instabilities of HPT–BW Stokes Waves"
+message: "Please cite this Zenodo version. For a specific proof, include its label, branch and commit from manifest.json in the archive."
+title: "High-Frequency Instabilities of HPT–BW Stokes Waves: Lean 4 Proofs for P1–P5 and A1–A3"
 type: software
 authors:
-  - name: "daizhouhao"
+  - family-names: "Dai"
+    given-names: "Zhouhao"
+version: "2026.12.26"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25653234"
+url: "https://zenodo.org/records/25653234"
 repository-code: "https://github.com/DZHResearch/HPTBW-formalization"

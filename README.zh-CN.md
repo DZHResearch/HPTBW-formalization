@@ -1,5 +1,7 @@
 # HPT–BW Stokes 波的高频不稳定性
 
+[![Zenodo DOI: 10.5281/zenodo.25653234](https://zenodo.org/badge/DOI/10.5281/zenodo.25653234.svg)](https://doi.org/10.5281/zenodo.25653234)
+
 [English](README.md) · [原文对照](docs/PaperAlignment.zh-CN.md) · [在线读中文标注版](https://dzhresearch.github.io/HPTBW-formalization/docs/CDT-2021-annotated.zh-CN.pdf) · [下载 PDF](https://github.com/DZHResearch/HPTBW-formalization/raw/refs/heads/main/docs/CDT-2021-annotated.zh-CN.pdf) · [P1 证明导读](docs/README.md) · [机器核验](verification/README.md) · [源码导读](HPTBW/README.md)
 
 本项目用 Lean 4 研究 HPT–BW 小振幅周期 Stokes 波的高频谱不稳定性，给出以下论文中五个数学问题的证明或反例，并考察三项解析性假设。
@@ -116,4 +118,10 @@ lake build
 
 ## 引用
 
-请按[引用信息](CITATION.cff)引用本仓库，并注明分支和提交版本。
+引用 P1–P5 和 A1–A3 的完整 Lean 证明时，请使用以下归档版本。
+
+> Dai, Z. (2026). *High-Frequency Instabilities of HPT–BW Stokes Waves: Lean 4 Proofs for P1–P5 and A1–A3* (Version 2026.12.26) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25653234](https://doi.org/10.5281/zenodo.25653234)
+
+引用单项证明时，请根据归档包内的 `manifest.json` 注明证明编号、分支和提交哈希。
+
+[引用元数据](CITATION.cff) · [全部版本 DOI](https://doi.org/10.5281/zenodo.25653233)
