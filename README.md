@@ -28,7 +28,7 @@ Let q be the absolute value of the integer mode gap p. As q → ∞ the collisio
 
 ## Lean 4 formal proof
 
-[`p5`](https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/HPTBW/P5.lean#L50) · [Mathematical notes (中文)](https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/docs/P5.md)
+[`p5`](https://github.com/DZHResearch/HPTBW-formalization/blob/670a6dcb2c9906605c3c2bcd13bd38d490690f0e/HPTBW/P5.lean#L50) · [Mathematical notes (中文)](docs/P5.md)
 
 ```lean
 import HPTBW
