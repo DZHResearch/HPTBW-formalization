@@ -7,7 +7,7 @@
 | Lean 定理 | 内容 |
 | --- | --- |
 | [HPTBW.General.operator_test](../../../HPTBW/HigherOrder/Isola/ArcSolvability.lean#L81) | 从与原本征问题双向等价的约化中选取同一列。逐阶求解通往另一共振模态的最高谐波，证明低于 $p$ 阶的目标残差全为零，第 $p$ 阶投影等于实际耦合系数。 |
-| [HPTBW.AllOp.general_isola](../../../HPTBW/ArcMain.lean#L52) | 每个固定 $p\ge4$ 有有限例外集 $E_p$。所有正水深均有局部谱支描述和整窗最大增长率 $G_p=C_p(a)|e|^p+o(|e|^p)$。 $C_p(a)>0$ 当且仅当 $a\notin E_p$，此时闭合谱弧和正宽度同时成立。 |
+| [HPTBW.AllOp.general_isola](../../../HPTBW/ArcMain.lean#L52) | 每个固定 $p\ge4$ 有有限例外集 $E_p$。所有正水深均有局部谱支描述和整窗最大增长率 $G_p=C_p(a)\|e\|^p+o(\|e\|^p)$。 $C_p(a)>0$ 当且仅当 $a\notin E_p$，此时闭合谱弧和正宽度同时成立。 |
 | [HPTBW.AllOp.sixth_isola](../../../HPTBW/ArcMain.lean#L66) | 同一个精确水深 $0.77617355837558051<a_*<0.77617355837558052$ 满足 $a_*\in E_4$， $b_4=0$ 且 $0.48620062<b_6<0.48620067$。存在正实部本征值，闭合谱弧的参数宽度和整窗最大增长率均为六阶，排除正四阶增长律。 |
 
 这里 $b_6$ 是归一化耦合系数。物理增长率的首项系数是 [sixthRate](../../../HPTBW/HigherOrder/Growth/QuarticLaw.lean)，其严格正性和与特征值路径系数的一致性均已证明。水深存在性不要求该区间内零点唯一。原文 $O(e^p)$ 的上界成立。若要求每个水深的第一个**非零**实部项恰在 $p$ 阶，第三条给出反例。
