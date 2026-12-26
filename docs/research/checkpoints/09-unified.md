@@ -18,10 +18,10 @@
 在 [localGrowth](../../../HPTBW/HigherOrder/Peak/PhysicalPeak.lean) 中，取实 $|y|<\delta$ 和复 $|z|<r$，令 $\mu=-(x+y)\pmod{1}$ 归入 $[-1/2,1/2)$， $\lambda=-ia c(e)[x+w_a(x)+z]$。集合包含满足 Physical.Eigen 的全部 $\Re\lambda$。先固定水深、模态差和分支，再依次取充分小的正 $\delta$ 和 $r$。窗口一经选定即保持固定。
 
 GrowthLaw 保证 $G=\sup\Re\lambda$ 是实际取得的最大值，且双侧穿孔极限满足
-$$
+```math
 \frac{G}{|e|^p}\longrightarrow C_p(a)
 = a c_0(a)\,\frac{|b_p(a)|}{\sqrt{-A_0 A_p}} .
-$$
+```
 这里 $b_p$ 是一般递推的终端残差， $A_0,A_p$ 是两个保留对角元的频率斜率。若 $C_p=0$，可推出 $G=o(|e|^p)$。一般定理没有给出每个例外点的下一非零阶。在已认证的 $p=4$ 水深处另有 $G/|e|^6\to C_*>0$。
 
 ## 复现
