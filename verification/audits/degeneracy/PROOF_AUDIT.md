@@ -6,7 +6,9 @@
 
 [签名证明版本 7f14338](https://github.com/DZHResearch/HPTBW-formalization/commit/7f14338bef0467f60d56c61d6c65bbfa5f73133f) 在同一联合行波上给出 [moving_neutral](../../../HPTBW/MovingNeutral.lean)。[两条局部解析频率支](../../../HPTBW/Depth/NeutralWindow.lean) 穷尽一切小复频率根，仅在中心重合。固定开谱窗中的物理增长率集合为单点集零。该结果不对代数重数作计数。
 
-Lean 4.36.0 独立导入总入口后的[类型与公理输出](../../evidence/degeneracy/moving-neutral.txt)只含三项标准公理。本地使用已缓存的外部库，重放 283 个项目模块、20,175 个常量，零跳过。当前清单覆盖 104 项基础声明、76 项专项声明和 7 项核心定理，去重后为 163 项。Comparator 的新对照固定到上述证明版本，原有六项沿用原对照，DepthWave 只将已有不动点引理改为可导入。云端结果由 [p4 工作流](https://github.com/DZHResearch/HPTBW-formalization/actions/workflows/lean.yml?query=branch%3Ap4) 记录。
+Lean 4.36.0 独立导入总入口后的[类型与公理输出](../../evidence/degeneracy/moving-neutral.txt)只含三项标准公理。本地使用已缓存的外部库，重放 283 个项目模块、20,175 个常量，零跳过。当前清单覆盖 104 项基础声明、76 项专项声明和 7 项核心定理，去重后为 163 项。Comparator 的新对照固定到上述证明版本，原有六项沿用原对照，DepthWave 只将已有不动点引理改为可导入。
+
+[GitHub Actions 第 75 次运行](https://github.com/DZHResearch/HPTBW-formalization/actions/runs/51901248892/job/160464991408) 在 [951b9fb](https://github.com/DZHResearch/HPTBW-formalization/commit/951b9fba560dd161ecb4927164dc4c89e204ab02) 上全部通过。云端公理审计、内核重放与本地计数一致。Comparator 在对照和解答两侧均导出了含 `HPTBW.Depth.moving_neutral` 的七项定理，Lean 默认内核接受解答。固定对照用于核对命题与已归档版本的一致性，数学解释见[局部谱中性证明](../../../docs/Degeneracy.md#移动临界水深上的局部谱中性)。
 
 ## 前一轮结果与边界
 

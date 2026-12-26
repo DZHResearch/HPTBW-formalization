@@ -76,21 +76,21 @@ $$
 
 ### 移动临界水深上的局部谱中性
 
-[Depth.moving_neutral](../HPTBW/MovingNeutral.lean) 取上述同一组波形、中心和偶解析曲线。令 $a=r(e)$。存在与振幅无关的 $\delta,\rho>0$，对所有充分小的实振幅（包括零），都成立
+[Depth.moving_neutral](../HPTBW/MovingNeutral.lean) 取上述同一组波形、中心和偶解析曲线。令 $a=r(e)$，以当前水深的零振幅碰撞坐标 $x=x(a)$ 和 $s=x+w(x)$ 为基准。取实 Bloch 偏移 $y$ 和复频移 $z$，令 $\mu=-(x+y)\bmod 1$， $\lambda=-i a c(e)(s+z)$。记 $\Sigma_e(\mu)$ 为该行波在 $\mu$ 处的周期 Bloch 点谱。
 
-$$
-\left\{\operatorname{Re}\lambda:\ |y|<\delta,\ |z|<\rho,\quad
-\lambda=-i a c(e)(s+z)\ \text{is a periodic Bloch eigenvalue at}\ \mu=-(x+y)\bmod 1
-\right\}=\{0\}.
-$$
+存在与振幅无关的 $\delta,\rho>0$，使所有充分小的实振幅（包括零）都满足
 
-这里 $x=x(a)$、$s=x+w(x)$ 取当前水深的零振幅碰撞坐标，$y$ 为实数，$z$ 可取复数。等号保证谱窗内有谱点。固定 $\alpha_3$ 时仍有第 1 节的五阶失稳。结论限于联合构造的行波分支和这一对碰撞附近的周期 Bloch 点谱。
+```math
+\left\{\mathrm{Re}\,\lambda \mid |y|<\delta,\ |z|<\rho,\ \lambda\in\Sigma_e(\mu)\right\}=\{0\}.
+```
+
+中心特征值保证谱窗非空。固定 $\alpha_3$ 时仍有第 1 节的五阶失稳。结论限于联合构造的行波分支和这一对碰撞附近的周期 Bloch 点谱。
 
 **Lean 证明路线**
 
 1. [联合行波](../HPTBW/Depth/NeutralWave.lean) 在一个开矩形内解析。固定水深的实偶对称性由振幅方向的解析恒等定理延拓到整个矩形。共同的固定点等式给出行波方程和精确振幅归一化，波速在缩小后的邻域为正。
-2. 以移动中心为原点，写 $t=X-X_c$、$\zeta=W-W_c$。频率在原算子束中线性出现。对[加边逆使用预解式恒等式](../HPTBW/Depth/NeutralPencil.lean)，再对 [Bloch 偏移作解析除法](../HPTBW/Depth/NeutralExpansion.lean)，每个 Schur 元都精确写成 $\zeta L(e,t,\zeta)+t M(e,t)$。三个实参数 $e,t,\operatorname{Re}\zeta$ 与 $\operatorname{Im}\zeta$ 在共同邻域内变化。实频率时系数为实数。常数项消失用的是整条曲线上的双核。
-3. [行列式](../HPTBW/Depth/NeutralCrossing.lean) 保留两个非对角元的乘积。写成 $P\zeta^2+Qt\zeta+St^2$ 后，$P,Q,S$ 仍依赖于频率。在基点 $P=A_0 A_3\ne0$，$Q^2-4PS=(A_0 A_3)^2(v-u)^2>0$。取局部解析平方根，[精确因式分解](../HPTBW/Depth/NeutralQuadratic.lean)把全部零点归结为两个方程 $\zeta=t f_\pm(e,t,\zeta)$，全程保留 $t=0$。
+2. 以移动中心为原点，写 $t=X-X_c$、 $\zeta=W-W_c$。频率在原算子束中线性出现。对[加边逆使用预解式恒等式](../HPTBW/Depth/NeutralPencil.lean)，再对 [Bloch 偏移作解析除法](../HPTBW/Depth/NeutralExpansion.lean)，每个 Schur 元都精确写成 $\zeta L(e,t,\zeta)+t M(e,t)$。振幅 $e$、偏移 $t$ 和复频移 $\zeta$ 的实部与虚部可在共同邻域内独立变化。实频率时系数为实数。常数项消失用的是整条曲线上的双核。
+3. [行列式](../HPTBW/Depth/NeutralCrossing.lean) 保留两个非对角元的乘积。写成 $P\zeta^2+Qt\zeta+St^2$ 后， $P,Q,S$ 仍依赖于频率。在基点 $P=A_0 A_3\ne0$， $Q^2-4PS=(A_0 A_3)^2(v-u)^2>0$。取局部解析平方根，[精确因式分解](../HPTBW/Depth/NeutralQuadratic.lean)把全部零点归结为两个方程 $\zeta=t f_\pm(e,t,\zeta)$，全程保留 $t=0$。
 4. 在实频率上分别解这两个[解析不动点方程](../HPTBW/Depth/NeutralRoots.lean)，再在复频率的二维实空间使用局部唯一性，排除其余小复根。两条实解析支恰在 $t=0$ 重合。由[原算子残差与对偶可解性](../HPTBW/Depth/NeutralPhysical.lean)把行列式零点与物理特征值双向对应。[共同谱窗](../HPTBW/Depth/NeutralWindow.lean)把结论平移回上式坐标，并用中心处实际达到的谱点证明集合非空。
 
 以上穷尽的是局部谱点集合。代数重数计数及离开曲线后整个邻域内的失稳判别不在这一定理中。原先关于离曲线的纸笔论证仍可另行使用。在 $t=0$ 处，两对角元各含一个频移因子，余下实因子的乘积为负。若中心耦合非零，则行列式在小实直径上严格为负。结合小复圆上的 Rouché 计数及共轭对称性，可以推断存在非实共轭根。
@@ -148,7 +148,7 @@ M_{ij}= C^{-2}K(q_i)\delta_{ij}-(R_3)_{i-j}
        +(u_i+u_j)(R_2)_{i-j}-u_i u_j(R_1)_{i-j}.
 $$
 
-确切地说，第一方程给速度扰动 $r=(1+\eta)^{-1}((1+\eta)^{-1}-\mathrm{diag}\,u_i)h$。代入第二方程即得上式。仅在参与计算的 $q_i\ne0$ 时使用该式，区间检查已排除这些除数为零。以下 $M_{ij}^{[n]}$ 表示沿中心取 $e^n$ 的系数，不含额外阶乘。
+确切地说，第一方程给速度扰动 $r=(1+\eta)^{-1}((1+\eta)^{-1}-\mathrm{diag}(u_i))h$。代入第二方程即得上式。仅在参与计算的 $q_i\ne0$ 时使用该式，区间检查已排除这些除数为零。以下 $M_{ij}^{[n]}$ 表示沿中心取 $e^n$ 的系数，不含额外阶乘。
 
 - 第 $n$ 阶波形只含 $|j|\le n$ 且 $j\equiv n\bmod 2$ 的谐波，由行波方程递推归纳。乘积中各项的“阶数减去绝对位移”非负，并且总差值不小于各差值之和。从 0 到 $p$ 的 $p+2$ 阶项只需每个因子的 $`n-|j|\in\{0,2\}`$ 两层。
 - 写 $C^2=1+T e^2+O(e^4)$。若 $N$ 是行波右侧方括号除二再减去 $\eta$，则 $T=-2N_1^{[3]}$，其余非基波用 $(K(j)-1)\eta_j^{[n]}=N_j^{[n]}+T(\eta_j^{[n-2]}+N_j^{[n-2]})$ 求上述两层。负阶系数为零。程序中的更内层存储值仅作递推占位，不用于这两层的结论。
