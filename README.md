@@ -27,7 +27,7 @@ Consider μ = μ₀ + ε²t(ε) with t real analytic at zero. Normalized eigenpa
 
 ## Lean 4 formal proof
 
-[`a1`](https://github.com/DZHResearch/HPTBW-formalization/blob/7baf22b59ba0b5ed845b7cee3c7b38695fc309ae/HPTBW/A1.lean#L110) · [Mathematical notes (中文)](https://github.com/DZHResearch/HPTBW-formalization/blob/7baf22b59ba0b5ed845b7cee3c7b38695fc309ae/docs/A1.md)
+[`a1`](https://github.com/DZHResearch/HPTBW-formalization/blob/7baf22b59ba0b5ed845b7cee3c7b38695fc309ae/HPTBW/A1.lean#L110) · [Mathematical notes (中文)](docs/A1.md)
 
 ```lean
 import HPTBW
