@@ -26,7 +26,7 @@
 
 在共同解析中心附近，以 $t$ 表示展开波数的偏移， $z$ 表示归一化频率的偏移。若中心漂移为 $D(e),A(e)$，则
 ```math
-\mu=\operatorname{zoneMu}(-(x+D(e)+t)),\qquad
+\mu=\mathrm{zoneMu}(-(x+D(e)+t)),\qquad
 \lambda=-ia c(e)[x+w_a(x)+A(e)+z].
 ```
 [ArcAxis](../../../HPTBW/HigherOrder/Isola/ArcAxis.lean) 和 [ArcBand](../../../HPTBW/HigherOrder/Isola/ArcBand.lean) 将判别式的符号条件化为 $|F(e,t)|<|b(e)|$，其中 $\partial_t F(0,0)>0$。两个等号解给出端点 $\ell(e),h(e)$。[Isola](../../../HPTBW/HigherOrder/Isola/ArcBridge.lean#L20) 证明 $\ell/|e|^n\to-W$、 $h/|e|^n\to W$。当首项非零时 $W>0$，因此宽度为 $2W|e|^n+o(|e|^n)$。对其他例外水深，仅由一般阶结论可知 $W=C_p=0$，允许更高阶开口或退化。
