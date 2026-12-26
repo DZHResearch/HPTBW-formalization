@@ -1,0 +1,71 @@
+name: Archive release on Zenodo
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of an already published formal release to retry
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    if: >-
+      github.repository == 'DZHResearch/HPTBW-formalization' &&
+      ((github.event_name == 'release' && !github.event.release.prerelease) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Package the eight proof snapshots
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          python3 .github/scripts/zenodo_release.py package release-archive
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: zenodo-release-${{ github.run_attempt }}
+          path: release-archive/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Save the archive name for publication
+        id: artifact
+        env:
+          ARCHIVE_NAME: zenodo-release-${{ github.run_attempt }}
+        run: echo "name=$ARCHIVE_NAME" >> "$GITHUB_OUTPUT"
+    outputs:
+      artifact: ${{ steps.artifact.outputs.name }}
+      revision: ${{ steps.package.outputs.revision }}
+
+  publish:
+    needs: archive
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hptbw-zenodo-25653233
+      queue: max
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.archive.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ needs.archive.outputs.artifact }}
+          path: release-archive
+      - name: Publish a new version under the existing DOI
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: python3 .github/scripts/zenodo_release.py publish release-archive
