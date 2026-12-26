@@ -1,6 +1,6 @@
 # 03 · 原时间单位下的显式二阶增长率
 
-源码提交 `74c3da4`。[HPTBW.Paper.explicit_growth](../../HPTBW/Growth.lean) 依赖已证明的 germ_blocks。设 $x$ 为 $w(x)+w(x+2)=2$ 的唯一正根，$u=w(x)$，$g=\alpha c_0$。对每个固定 $\alpha>0$，可选取共同的 $x,\nu,\lambda_2,\Lambda$，满足
+源码提交 `74c3da4`。[HPTBW.Paper.explicit_growth](../../HPTBW/Growth.lean) 依赖已证明的 germ_blocks。设 $x$ 为 $w(x)+w(x+2)=2$ 的唯一正根， $u=w(x)$， $g=\alpha c_0$。对每个固定 $\alpha>0$，可选取共同的 $x,\nu,\lambda_2,\Lambda$，满足
 
 $$
 \mu=-x+\nu\varepsilon^2,\qquad

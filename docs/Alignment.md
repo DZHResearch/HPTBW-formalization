@@ -10,7 +10,7 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 
 > We conjecture that HPT–BW Stokes waves of any wavenumer experience a p = 2 high-frequency instability at O(ε²).
 
-保留原文拼写。这里的任意波数指背景行波的正波数 $\kappa$。论文第 3 节采用存在性判据，只要某个 Floquet 参数产生正实部特征值，即有谱不稳定性。高频要求源自远离原点的非零碰撞，$p$ 是碰撞的整数模态指标之差。二阶取严格正的实部首项，比单独的渐近上界更明确。
+保留原文拼写。这里的任意波数指背景行波的正波数 $\kappa$。论文第 3 节采用存在性判据，只要某个 Floquet 参数产生正实部特征值，即有谱不稳定性。高频要求源自远离原点的非零碰撞， $p$ 是碰撞的整数模态指标之差。二阶取严格正的实部首项，比单独的渐近上界更明确。
 
 [`Physical.any_wavenumber`](../Physical.lean#L38) 先量化 $\kappa,h_0>0$，设 $\alpha=\kappa h_0$，给出分支存在性，再选定 $\mu_0,\nu,C,\lambda_0,\Lambda$。对每条 `Physical.Stokes` 和一切充分小的正负非零实振幅，存在非零 $H^1$ 向量，满足式 (19)，同时
 
@@ -30,14 +30,14 @@ $$
 
 | 原文位置 | Lean 对象 | 核查结果 |
 | --- | --- | --- |
-| [第 4 页 (7)–(8)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) | `α`、`c₀`、`scale` | 从无量纲行波和线性化方程开始。$\alpha=\kappa h_0$ 覆盖全部正实数。`scale` 为 $\alpha c_0$，恢复的是 (8) 的时间尺度。有量纲方程的变量变换按原文使用。 |
+| [第 4 页 (7)–(8)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) | `α`、`c₀`、`scale` | 从无量纲行波和线性化方程开始。 $\alpha=\kappa h_0$ 覆盖全部正实数。`scale` 为 $\alpha c_0$，恢复的是 (8) 的时间尺度。有量纲方程的变量变换按原文使用。 |
 | (9)–(10) | `symbol` | 非零模态取 $\tanh(\alpha j)/(\alpha j)$，零模态按极限取 1。 |
-| (11) 与 Remark 1 | `Steady`、`conv` | $c\eta=u+\eta u$，$cu=K_\alpha\eta+u^2/2$。两常数为零，保留均值模态。 |
+| (11) 与 Remark 1 | `Steady`、`conv` | $c\eta=u+\eta u$， $cu=K_\alpha\eta+u^2/2$。两常数为零，保留均值模态。 |
 | (12) | `2 * S.η e 1 = e` | 复 Fourier 基底为 $e^{ij\theta}$。余弦基频系数为 $\varepsilon$，正负一阶 Fourier 系数各为 $\varepsilon/2$。 |
 | (13) 与 [附录 B 第 21 页](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=21) | `SmoothEven`、`small`、`Branch` | 光滑实偶、周期 $2\pi$、剖面在一致范数下趋零，Lean 由方程推出两列在 $\ell^1$ 趋零、速度连续趋向正平方根。式 (13c) 只写平方，附录 B 在 Lemma A3 前选右行波。未把谱展开当成输入。 |
 | [第 5 页 (14)–(20)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5) | `H1`、`linearized`、`Eigen` | 周期矩阵与系数两种形式已由 Lean 证明等价。两分量均保留，卷积先乘后求导。要求非零向量和每个模态的精确等式。通量方向导数和弱乘积法则见第 3 节。 |
 | (18)–(20) 与第 3 节判据 | `Zone` | 原文用闭区间，Lean 用左闭右开区间。实际 $\mu_0=-x$ 严格在内部且漂移趋零，端点选择不影响见证。 |
-| [第 6–7 页 (21)–(25)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=6) | `ω`、`Ω`、[`collision`](../HPTBW/Collision.lean#L35) | $\omega$ 含波数符号，零处为零。$n=-2,m=0$，正、负色散分支在 $\mu_0$ 给出同一个非零 $-i\Omega$。[$0<x<1/2$](../HPTBW/Resonance.lean#L111) 和[其余模态的间隙](../HPTBW/Gap.lean#L57) 另有证明。 |
+| [第 6–7 页 (21)–(25)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=6) | `ω`、`Ω`、[`collision`](../HPTBW/Collision.lean#L35) | $\omega$ 含波数符号，零处为零。 $n=-2,m=0$，正、负色散分支在 $\mu_0$ 给出同一个非零 $-i\Omega$。[共振根的范围](../HPTBW/Resonance.lean#L111) $0<x<1/2$ 和[其余模态的间隙](../HPTBW/Gap.lean#L57) 另有证明。 |
 
 ## 3. 周期函数与 Fourier 模型的双向证明
 
@@ -59,13 +59,13 @@ $$
 
 [Equation8](../HPTBW/EquationEight.lean) 直接写出式 (8) 的定常微分方程，两个通量的均值为零，固定积分常数。`K_deriv` 证明乘子与经典求导可交换。`equation8_iff` 在光滑剖面上双向推到式 (11)。[steady_iff](../HPTBW/PhysicalSteady.lean) 进一步核对复 Fourier 振幅和所有整数模态方程。
 
-物理分支的输入是 $\eta,u$ 均一致趋零，$c\to c_0>0$。在足够小的邻域有 $c-\|u\|_\infty\ge c_0/2$。由 $(cu-u^2/2)'=(c-u)u'$ 和乘子估计先控制 $\|u'\|_2$，再用 $(c-u)\eta'=(1+\eta)u'$ 控制 $\|\eta'\|_2$。[small_cf](../HPTBW/SmallCircle.lean) 由此推出两列 Fourier 系数的绝对和都趋零。反向由级数绝对和控制一致范数。
+物理分支的输入是 $\eta,u$ 均一致趋零， $c\to c_0>0$。在足够小的邻域有 $c-\|u\|_\infty\ge c_0/2$。由 $(cu-u^2/2)'=(c-u)u'$ 和乘子估计先控制 $\|u'\|_2$，再用 $(c-u)\eta'=(1+\eta)u'$ 控制 $\|\eta'\|_2$。[small_cf](../HPTBW/SmallCircle.lean) 由此推出两列 Fourier 系数的绝对和都趋零。反向由级数绝对和控制一致范数。
 
 [branch_equivalence](../Physical.lean#L15) 证明每条物理分支等价于存在一条在零附近逐模态匹配的系数分支。[roundtrip 和 roundtrip_coeff](../HPTBW/BranchEquiv.lean) 证明两个方向局部往返一致。局部表述保留了原题对小振幅的限制。
 
 ### 3.3 谱算子与增长
 
-[Shifted](../HPTBW/Shifted.lean) 在每个空间点证明乘上 Bloch 因子后频率为 $j+\mu$，并核对非局部项对整条级数的作用。零频率取连续延拓值。取 $q=j+\mu$，$h,r$ 为扰动的周期部分。式 (20) 的系数为
+[Shifted](../HPTBW/Shifted.lean) 在每个空间点证明乘上 Bloch 因子后频率为 $j+\mu$，并核对非局部项对整条级数的作用。零频率取连续延拓值。取 $q=j+\mu$， $h,r$ 为扰动的周期部分。式 (20) 的系数为
 
 $$
 (Lv)_{j,1}=i\alpha q\,[ch_j-r_j-(u_S*h)_j-(\eta_S*r)_j],

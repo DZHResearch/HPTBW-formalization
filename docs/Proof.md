@@ -20,7 +20,7 @@ $$
 
 这里 $x,u$ 是标量参数，空间坐标另记 $\theta$，背景速度写成 $u_S$。令 $F$ 为第 4 节式 (8) 给出的显式有理函数。
 
-**定理。** 碰撞点可取 $(n,m,\mu_0)=(-2,0,-x)$，$\lambda_0=-igs$。按原文式 (44) 的规范，
+**定理。** 碰撞点可取 $(n,m,\mu_0)=(-2,0,-x)$， $\lambda_0=-igs$。按原文式 (44) 的规范，
 
 $$
  \mathcal S_{2,n}=g\,yF/a,\qquad \mathcal S_{2,m}=g\,xF/b,\qquad
@@ -39,7 +39,7 @@ $$
 
 ### 共振位置及重数
 
-$w$ 严格递增，$w(1)=1$，$w(2)=2/\sqrt{1+t^2}<2$，故唯一根在 $(0,1)$。由 $\tanh$ 严格递增，
+$w$ 严格递增， $w(1)=1$， $w(2)=2/\sqrt{1+t^2}<2$，故唯一根在 $(0,1)$。由 $\tanh$ 严格递增，
 
 $$
  u^2<x,\qquad (2-u)^2>y,\qquad
@@ -55,7 +55,7 @@ $$
  q=-(j+\mu),\qquad K(q)=\frac{\tanh(\alpha q)}{tq}
 $$
 
-（零点连续延拓）。$H_0=H(0,\mu_0)$ 的第 $j$ 个块为
+（零点连续延拓）。 $H_0=H(0,\mu_0)$ 的第 $j$ 个块为
 
 $$
  H_0(q)=q\begin{pmatrix}1&-1\\-K(q)&1\end{pmatrix},\qquad q\in x+\mathbb Z .
@@ -69,7 +69,7 @@ $$
  r_\rho=(1,\rho)^T,\quad \ell_\rho=(1,1/\rho)/2.
 $$
 
-令 $P$ 在这两个模态分别为 $r_\rho\ell_\rho$，其余为零，$Q=I-P$。这是谱投影，未要求正交。
+令 $P$ 在这两个模态分别为 $r_\rho\ell_\rho$，其余为零， $Q=I-P$。这是谱投影，未要求正交。
 
 ## 2　局部行波与谐波系数
 
@@ -80,7 +80,7 @@ $$
  G(\eta,d_c)=d_c^2\frac{\eta(2+\eta)}{2(1+\eta)^2}-K(D)\eta=0 .
 $$
 
-此映射在 $(0,1)$ 附近解析。设 $\eta=\varepsilon\cos\theta+f$，$f$ 的基频为零。去除基频的方程对 $f$ 的导数为 $1-K(D)$ 在补空间的限制。$K(0)>1=K(1)>K(2)$ 以及单调性给出有界逆。因此可解析解出 $f(\varepsilon,d_c)$，且 $f(0,d_c)=f_\varepsilon(0,d_c)=0$。剩余余弦系数除以 $\varepsilon$ 后在零点解析延拓为 $d_c^2-1$，导数为 $2$，再用隐函数定理即得唯一局部分支。平移 $\pi$ 改变基频符号，唯一性给出 $d_c$ 为偶函数，背景在 $\varepsilon\mapsto-\varepsilon$ 下恰平移 $\pi$。两种空间的解由局部唯一性相符。
+此映射在 $(0,1)$ 附近解析。设 $\eta=\varepsilon\cos\theta+f$， $f$ 的基频为零。去除基频的方程对 $f$ 的导数为 $1-K(D)$ 在补空间的限制。 $K(0)>1=K(1)>K(2)$ 以及单调性给出有界逆。因此可解析解出 $f(\varepsilon,d_c)$，且 $f(0,d_c)=f_\varepsilon(0,d_c)=0$。剩余余弦系数除以 $\varepsilon$ 后在零点解析延拓为 $d_c^2-1$，导数为 $2$，再用隐函数定理即得唯一局部分支。平移 $\pi$ 改变基频符号，唯一性给出 $d_c$ 为偶函数，背景在 $\varepsilon\mapsto-\varepsilon$ 下恰平移 $\pi$。两种空间的解由局部唯一性相符。
 
 于是 $d_c=1+O(\varepsilon^2)$。令 $E,V$ 分别是 $\eta,U_S$ 的 $\varepsilon^2 e^{2i\theta}$ 系数。一次项均为 $\varepsilon\cos\theta$，故
 
@@ -93,9 +93,9 @@ $$
 
 ## 3　无限维约化与真实谱
 
-令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。$H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
+令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。 $H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
 
-在 $QX\to QY$ 上 $Q(s-H_0)Q$ 可逆。事实上大 $|q|$ 时块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵各项为 $O_\alpha(|q|)$，逆块为 $O_\alpha(1/|q|)$，足以从 $Y$ 回到 $X$。有限多个小模态已在第 1 节排除其余共振。记逆为 $G_0$。由 Neumann 级数，$\xi$ 近 $s$ 且参数近基点时 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在并解析。
+在 $QX\to QY$ 上 $Q(s-H_0)Q$ 可逆。事实上大 $|q|$ 时块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵各项为 $O_\alpha(|q|)$，逆块为 $O_\alpha(1/|q|)$，足以从 $Y$ 回到 $X$。有限多个小模态已在第 1 节排除其余共振。记逆为 $G_0$。由 Neumann 级数， $\xi$ 近 $s$ 且参数近基点时 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在并解析。
 
 将 $H\psi=\xi\psi$ 分块消元得到精确等价式
 
@@ -105,7 +105,7 @@ $$
  \psi=v+GQHPv. \tag{5}
 $$
 
-故所得特征函数 $R\psi$ 属于题设空间，且非零。$M$ 的矩阵用上述对偶基书写。实参数下 $H$ 的 Fourier 矩阵为实，因而基点各 Taylor 系数为实。平移 $\pi$ 与 $P,Q$ 交换，在 $PX$ 上为恒等（两模态都是偶数），由 (5) 知 $M$ 对 $\varepsilon$ 为偶函数。
+故所得特征函数 $R\psi$ 属于题设空间，且非零。 $M$ 的矩阵用上述对偶基书写。实参数下 $H$ 的 Fourier 矩阵为实，因而基点各 Taylor 系数为实。平移 $\pi$ 与 $P,Q$ 交换，在 $PX$ 上为恒等（两模态都是偶数），由 (5) 知 $M$ 对 $\varepsilon$ 为偶函数。
 
 写 $H(\varepsilon,\mu_0)=H_0+\varepsilon H_1+\varepsilon^2H_2+\cdots$。令 $\mu=\mu_0+\nu\varepsilon^2,\ \xi=s+\varepsilon^2\zeta$。由于 $PH_0Q=QH_0P=0$ 且 $PH_1P=0$，有
 
@@ -121,7 +121,7 @@ $$
  d_n=-1+w'(y),\qquad d_m=-1-w'(x),\qquad d_n-d_m>0 .
 $$
 
-取 $\mu_2=\nu=(B_{mm}-B_{nn})/(d_n-d_m)$，$\delta=B_{nn}+\nu d_n=B_{mm}+\nu d_m$。若 $B_{nm}B_{mn}<0$，则 (6) 的行列式在 $\varepsilon=0$ 有两个单根 $\zeta_\pm=\delta\pm i\sqrt{-B_{nm}B_{mn}}$。解析隐函数定理给出两支 $\zeta_\pm(\varepsilon)=\zeta_\pm+O_\alpha(\varepsilon^2)$，偶性来自局部唯一性。下面直接计算所需乘积。
+取 $\mu_2=\nu=(B_{mm}-B_{nn})/(d_n-d_m)$， $\delta=B_{nn}+\nu d_n=B_{mm}+\nu d_m$。若 $B_{nm}B_{mn}<0$，则 (6) 的行列式在 $\varepsilon=0$ 有两个单根 $\zeta_\pm=\delta\pm i\sqrt{-B_{nm}B_{mn}}$。解析隐函数定理给出两支 $\zeta_\pm(\varepsilon)=\zeta_\pm+O_\alpha(\varepsilon^2)$，偶性来自局部唯一性。下面直接计算所需乘积。
 
 ## 4　两个非对角元的共同因子
 
@@ -168,10 +168,10 @@ $$
  B_{nm}=\frac{yF}{2a},\qquad B_{mn}=\frac{xF}{2b}. \tag{7}
 $$
 
-在原变量中，$Rr_a,Rr_b$ 是原文式 (29) 的两列，$2\ell_aR^{-1},2\ell_bR^{-1}$ 是式 (35) 的两个伴随向量对应的行。因为 $g=\alpha c_0$，两列的第二分量分别由 $\omega_\alpha(-y)/(-\alpha y)=c_0a$ 和 $-\omega_\alpha(-x)/(-\alpha x)=c_0b$ 确定。
+在原变量中， $Rr_a,Rr_b$ 是原文式 (29) 的两列， $2\ell_aR^{-1},2\ell_bR^{-1}$ 是式 (35) 的两个伴随向量对应的行。因为 $g=\alpha c_0$，两列的第二分量分别由 $\omega_\alpha(-y)/(-\alpha y)=c_0a$ 和 $-\omega_\alpha(-x)/(-\alpha x)=c_0b$ 确定。
 
 实际上 $\ell_a W r_b=F/(2a)$，互换 $a,b$ 即得另一个。回到 $\lambda=-ig\xi$，将核方向系数取为 $(1,\gamma_0)$，二阶方程第一行是
-$2(\lambda_2+ig(B_{nn}+\nu d_n))+2ig B_{nm}\gamma_0=0$，第二行同理。与原文式 (44a,b) 对照，$\mathcal S_{2,j}=2gB_{jk}$（$k\ne j$），得到 (1) 的等式部分。另有 $\mathcal P_{2,j}=-gB_{jj}$，相应群速度为 $gd_j$。因此第 3 节选出的 $\mu_2$ 正是原文式 (49) 的 $\mu_{2,\ast}$。改变第二个方向的尺度会使两个非对角元按互逆因子变化，乘积保持不变。
+$2(\lambda_2+ig(B_{nn}+\nu d_n))+2ig B_{nm}\gamma_0=0$，第二行同理。与原文式 (44a,b) 对照， $\mathcal S_{2,j}=2gB_{jk}$（ $k\ne j$），得到 (1) 的等式部分。另有 $\mathcal P_{2,j}=-gB_{jj}$，相应群速度为 $gd_j$。因此第 3 节选出的 $\mu_2$ 正是原文式 (49) 的 $\mu_{2,\ast}$。改变第二个方向的尺度会使两个非对角元按互逆因子变化，乘积保持不变。
 
 ### 消去双曲函数
 
@@ -268,6 +268,6 @@ $$
 
 ---
 
-**量级核对。** 以原文图 4 左图的 $\alpha=1,\ \varepsilon=5\times10^{-4}$ 为例，正根约为 $0.2609087011$，$F\approx0.1958908203$，$C(1)\approx0.0710313096$，故实部的二阶主项约为 $1.776\times10^{-8}$。这只用于核对时间尺度和 Fourier 归一化。
+**量级核对。** 以原文图 4 左图的 $\alpha=1,\ \varepsilon=5\times10^{-4}$ 为例，正根约为 $0.2609087011$， $F\approx0.1958908203$， $C(1)\approx0.0710313096$，故实部的二阶主项约为 $1.776\times10^{-8}$。这只用于核对时间尺度和 Fourier 归一化。
 
 **核验范围。** 本文的公式编号独立于原论文。Lean 在指数加权 Fourier 空间构造特征向量，再用已验证的函数空间等价定理回到周期微分方程。主结论与双谱支的周期版本见 [Physical.lean](../Physical.lean)。这里的数值示例仅用于说明量级。各步所用的空间和假设见[原文逐项对照](Alignment.md)。

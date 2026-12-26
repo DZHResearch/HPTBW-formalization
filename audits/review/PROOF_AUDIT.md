@@ -16,7 +16,7 @@
 
 | 位置 | 对判定的约束 |
 | --- | --- |
-| [第 4 页 (8)–(13)、Remark 1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) | 先介绍含积分常数的族，再在本文计算中选 $I_1=I_2=0$。背景光滑、实偶、$2\pi$ 周期。$\alpha=\kappa h_0>0$，$\varepsilon$ 由界面第一系数固定。 |
+| [第 4 页 (8)–(13)、Remark 1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) | 先介绍含积分常数的族，再在本文计算中选 $I_1=I_2=0$。背景光滑、实偶、 $2\pi$ 周期。 $\alpha=\kappa h_0>0$， $\varepsilon$ 由界面第一系数固定。 |
 | [第 5 页 (18)–(20) 及紧随其后的判据](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=5) | 周期部分在 $H^1$。对某个实 Floquet 指数有正实部特征值就足够。无要求对所有指数成立。 |
 | [第 6 页 (21)–(24) 与第 4 节首段](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=6) | 来自非零碰撞，分支标签依次为 $+1,-1$，整数模式差 $m-n=2$。高频不要求空间波数趋向无穷。 |
 | [第 9–10 页 (44)–(50)](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=9) | 检查实部的首个非零项确在二阶。图 3 的有符号系数、预测的椭圆以及极值位置与增长存在性可分别讨论。 |
@@ -30,7 +30,7 @@
 
 1. 存在至少一个 $S$ 满足 $\mathrm{Stokes}_\alpha(S)$。这个存在量词独立于后面的全称命题。
 2. 存在实数 $\mu_0,\nu,C$、复数 $\lambda_0$ 和函数 $\Lambda:\mathbb R\to\mathbb C$。它们可依赖前面的参数，在挑选任意行波族之前已经固定。
-3. 有 $\mu_0\in[-1/2,1/2)$、$\lambda_0\ne0$，存在 $m-n=2$ 使 $\lambda_0=-i\Omega_+(n+\mu_0)=-i\Omega_-(m+\mu_0)$。另给出相差二的两个实际单模态解。$C>0$，在双侧去心邻域 $\Lambda\to\lambda_0$、$\mathrm{Re}\,\Lambda/\varepsilon^2\to C$。
+3. 有 $\mu_0\in[-1/2,1/2)$、 $\lambda_0\ne0$，存在 $m-n=2$ 使 $\lambda_0=-i\Omega_+(n+\mu_0)=-i\Omega_-(m+\mu_0)$。另给出相差二的两个实际单模态解。 $C>0$，在双侧去心邻域 $\Lambda\to\lambda_0$、 $\mathrm{Re}\,\Lambda/\varepsilon^2\to C$。
 4. 对**每个**合格 $S$，其零振幅值为 $(0,0,c_0)$，且存在 $r_S>0$，使每个 $0<|\varepsilon|<r_S$ 都满足下式。取 $\mu=\mu_0+\nu\varepsilon^2$，则
 
 $$
@@ -47,9 +47,9 @@ $$
 
 ## 3　反查输入是否偷偷缩小波族
 
-[EquationEight](../../HPTBW/EquationEight.lean) 的 `Stokes` 使用 [Family](../../HPTBW/PhysicalSteady.lean)，即两条振幅到周期连续复函数的映射及一条实波速函数。圆周为 $\mathbb R/(2\pi\mathbb Z)$。经典导数在拉回实轴之后逐点定义，`Smooth` 要求全部连续导数，`RealEven` 同时约束反射和复共轭。虽然底层用复数，背景仍为实值。$S.c(0)=c_0$ 且波速在零点连续，两个剖面在一致范数中趋零。定常条件和振幅条件仅在零点的某个邻域中要求。局部分支可在域外任意延拓成全函数。
+[EquationEight](../../HPTBW/EquationEight.lean) 的 `Stokes` 使用 [Family](../../HPTBW/PhysicalSteady.lean)，即两条振幅到周期连续复函数的映射及一条实波速函数。圆周为 $\mathbb R/(2\pi\mathbb Z)$。经典导数在拉回实轴之后逐点定义，`Smooth` 要求全部连续导数，`RealEven` 同时约束反射和复共轭。虽然底层用复数，背景仍为实值。 $S.c(0)=c_0$ 且波速在零点连续，两个剖面在一致范数中趋零。定常条件和振幅条件仅在零点的某个邻域中要求。局部分支可在域外任意延拓成全函数。
 
-- **积分常数。** `Equation8` 直接要求两条定常微分等式，并设两个通量的零阶系数为零。导数为零只说明常数，额外的平均值条件把它们定为零。`K_deriv` 和 `equation8_iff` 双向还原 $c\eta=u+\eta u$、$cu=K_\alpha\eta+u^2/2$。这不会强制 $\widehat\eta_0$ 或 $\widehat u_0$ 为零。
+- **积分常数。** `Equation8` 直接要求两条定常微分等式，并设两个通量的零阶系数为零。导数为零只说明常数，额外的平均值条件把它们定为零。`K_deriv` 和 `equation8_iff` 双向还原 $c\eta=u+\eta u$、 $cu=K_\alpha\eta+u^2/2$。这不会强制 $\widehat\eta_0$ 或 $\widehat u_0$ 为零。
 - **振幅。** `cf` 用归一化 Haar 积分，故 $2\widehat\eta_1=\pi^{-1}\int_{-\pi}^{\pi}\eta e^{-i\theta}d\theta$。实偶性给出 $\widehat\eta_{\pm1}=\varepsilon/2$。`Carrier.lean`中的 `phi` 在 $\pm1$ 存 1，解包须除以 $2^{|j|}$，不能把内部坐标当作物理系数。负振幅也被保留。
 - **小性。** 一致小通常不推出 Fourier 绝对和小。这里由两通量求导及 $|jk(j)|\le1/\alpha$，先得 $\|u'\|_2\le 2\|\eta\|_2/(\alpha c_0)$，再得 $\|\eta'\|_2\le4\|u'\|_2/c_0$。[small_cf](../../HPTBW/SmallCircle.lean) 用加权 Cauchy–Schwarz 完成转换。反向由绝对和支配一致范数。没有预设统一的导数界。
 - **实部截取和无穷和。** `encode` 取系数实部。`coeff_eq` 先用实偶性确认虚部为零，`Match` 又逐模态核对两个复系数及波速。光滑对应任意多项式权下的绝对可和，扰动有 $H^1$ 控制。只在这些收敛条件成立的邻域使用 `tsum`，排除了发散级数被默认赋值零的漏洞。
@@ -59,7 +59,7 @@ $$
 
 ## 4　从输出恢复论文算子
 
-设 $\eta,u$ 是背景，$h,r$ 是扰动包络，$D_\mu=\partial_\theta+i\mu$。从 `MatrixEigen` 的定义直接展开，[action](../../HPTBW/Operator.lean) 要求非零向量在 $L^2\times L^2$ 中满足
+设 $\eta,u$ 是背景， $h,r$ 是扰动包络， $D_\mu=\partial_\theta+i\mu$。从 `MatrixEigen` 的定义直接展开，[action](../../HPTBW/Operator.lean) 要求非零向量在 $L^2\times L^2$ 中满足
 
 $$
  \begin{aligned}
@@ -73,7 +73,7 @@ $$
 | 试图制造的算子差异 | 核对结果 |
 | --- | --- |
 | 将卷积的输入指标误作求导指标 | [product_rule](../../HPTBW/ProductRule.lean) 给出完整弱乘积法则。第 $j$ 行是 $i\alpha(j+\mu)$ 乘整段通量，背景导数没有丢失。 |
-| 丢失 $\alpha$、移频方向或零频率 | [Shifted](../../HPTBW/Shifted.lean) 取 $q=j+\mu$，$k(0)=1$，$\alpha qk(q)=\tanh(\alpha q)$。故第二行非局部项正好是 $-i\tanh(\alpha q)\widehat h_j$。 |
+| 丢失 $\alpha$、移频方向或零频率 | [Shifted](../../HPTBW/Shifted.lean) 取 $q=j+\mu$， $k(0)=1$， $\alpha qk(q)=\tanh(\alpha q)$。故第二行非局部项正好是 $-i\tanh(\alpha q)\widehat h_j$。 |
 | 在特征向量上反向定义算子 | `action_iff` 在任意允许的输入和任意 $L^2$ 输出上成立，`output_injective` 保证逐系数相同能还原输出相同。`matrix_iff` 才代入特征值方程。 |
 | 变分只是假定公式 | [Tangent](../../HPTBW/PhysicalPDE.lean) 对扰动方向做逐点复参数求导，线性项按移频乘子作用。`spectrum_iff` 从通量问题连接到系数问题。它不宣称一般非线性演化在全实线上满足 Fréchet 可微性。 |
 | 只有复数谱点，没有增长解 | [Growing](../../HPTBW/Evolution.lean) 要求非零包络，时间导数在 $L^2$，且两分量一致范数之和恰乘 $e^{t\mathrm{Re}\,\Lambda}$。乘回 Bloch 相位不改模长。实线光滑性和实值扰动见数学证明第 8 节的纸笔推论。 |
@@ -82,7 +82,7 @@ $$
 
 ## 5　反查碰撞、消元和符号
 
-**标签与非零性。** [Model](../../HPTBW/Model.lean) 定义 $\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}$。取 $w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}$，$q\ge0$。唯一正根 $w(x)+w(x+2)=2$ 满足 $0<x<1/2$。$\mu_0=-x$、$n=-2,m=0$ 给出 $\lambda_0=-i\alpha c_0(x+w(x))\ne0$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../HPTBW/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
+**标签与非零性。** [Model](../../HPTBW/Model.lean) 定义 $\Omega_\sigma(k)=-\alpha c_0 k+\sigma\mathrm{sgn}(k)\sqrt{\alpha k\tanh(\alpha k)}$。取 $w(q)=\sqrt{q\tanh(\alpha q)/\tanh\alpha}$， $q\ge0$。唯一正根 $w(x)+w(x+2)=2$ 满足 $0<x<1/2$。 $\mu_0=-x$、 $n=-2,m=0$ 给出 $\lambda_0=-i\alpha c_0(x+w(x))\ne0$。`Collision` 和 `Mode` 在顶层分别存在量化，没有显式共享整数变量。前者已固定标签与差值，[collision_modes](../../HPTBW/PhysicalCollision.lean) 直接复用前者的两个整数来证明后者。`Mode` 的第一分量系数非零。其余模式由间隙估计排除。半开区间比论文少一个端点，漂移见证始终可取在内部。
 
 **没有以目标作假设。** 反向调用链如下。每一行左端的输入均由右端提供。
 
