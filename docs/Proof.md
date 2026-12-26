@@ -22,10 +22,10 @@ $$
 
 **定理。** 碰撞点可取 $(n,m,\mu_0)=(-2,0,-x)$， $\lambda_0=-igs$。按原文式 (44) 的规范，
 
-$$
+```math
  \mathcal S_{2,n}=g\,yF/a,\qquad \mathcal S_{2,m}=g\,xF/b,\qquad
  \mathcal S_{2,n}\mathcal S_{2,m}=-\frac{g^2x^2y^2F^2}{u(2-u)}<0. \tag{1}
-$$
+```
 
 存在实数 $\mu_2,\delta$，使 $\mu=\mu_0+\mu_2\varepsilon^2$ 时有两条真实特征值分支
 
@@ -46,7 +46,7 @@ $$
  u^2<x<L:=2-4u+u^2,\quad 0<u<1/2. \tag{3}
 $$
 
-特别地 $x<1/2$，因为 $w(q)/q$ 在正半轴严格递减，从而 $x<w(x)=u$。该单调性来自 $\tanh r-r\,\mathrm{sech}^2r>0$，其左端在零点为零且导数为正。原文式 (25a) 中两波数为 $-y,-x$，两频率均为 $gs$。带符号的 $w$ 延拓严格递增，故碰撞条件没有第二组平移后的波数。
+特别地 $x<1/2$，因为 $w(q)/q$ 在正半轴严格递减，从而 $x<w(x)=u$。该单调性来自 $`\tanh r-r\,\mathrm{sech}^2r>0`$，其左端在零点为零且导数为正。原文式 (25a) 中两波数为 $-y,-x$，两频率均为 $gs$。带符号的 $w$ 延拓严格递增，故碰撞条件没有第二组平移后的波数。
 
 将扰动写成 $(h,v/c_0)$，记 $R=\mathrm{diag}(1,c_0)$，
 
@@ -57,9 +57,9 @@ $$
 
 （零点连续延拓）。 $H_0=H(0,\mu_0)$ 的第 $j$ 个块为
 
-$$
+```math
  H_0(q)=q\begin{pmatrix}1&-1\\-K(q)&1\end{pmatrix},\qquad q\in x+\mathbb Z .
-$$
+```
 
 正 $q$ 的频率是 $q\pm w(q)$。加号支在 $x$ 取 $s$，减号支在 $y$ 取 $s$。减号支在 $(0,1]$ 非正，在 $[1,\infty)$ 严格递增，因为 $w'(q)<w(q)/q\le1$。负 $q$ 只需检查 $q=-(1-x)$，其最大频率 $w(1-x)-(1-x)<x<s$，其余均非正。故恰有两个共振方向。每个块的两个频率相异，碰撞半单。
 
@@ -75,10 +75,10 @@ $$
 
 取实偶 $H^3_{\mathrm{per}}$，也可取 Fourier 系数带权 $\sum_j e^{\sigma|j|}|\hat f_j|<\infty$ 的实偶 Banach 代数（固定 $\sigma>0$），后者直接给出空间解析性。写 $d_c=c/c_0,\ U_S=u_S/c_0$。由行波方程
 
-$$
+```math
  U_S=d_c\,\eta/(1+\eta),\qquad
  G(\eta,d_c)=d_c^2\frac{\eta(2+\eta)}{2(1+\eta)^2}-K(D)\eta=0 .
-$$
+```
 
 此映射在 $(0,1)$ 附近解析。设 $\eta=\varepsilon\cos\theta+f$， $f$ 的基频为零。去除基频的方程对 $f$ 的导数为 $1-K(D)$ 在补空间的限制。 $K(0)>1=K(1)>K(2)$ 以及单调性给出有界逆。因此可解析解出 $f(\varepsilon,d_c)$，且 $f(0,d_c)=f_\varepsilon(0,d_c)=0$。剩余余弦系数除以 $\varepsilon$ 后在零点解析延拓为 $d_c^2-1$，导数为 $2$，再用隐函数定理即得唯一局部分支。平移 $\pi$ 改变基频符号，唯一性给出 $d_c$ 为偶函数，背景在 $\varepsilon\mapsto-\varepsilon$ 下恰平移 $\pi$。两种空间的解由局部唯一性相符。
 
@@ -93,7 +93,7 @@ $$
 
 ## 3　无限维约化与真实谱
 
-令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。 $H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
+令 $X=H^1_{\mathrm{per}}(\mathbb T;\mathbb C^2),\ Y=L^2_{\mathrm{per}}(\mathbb T;\mathbb C^2)$。 $H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $`|\mathrm{Im}\,\mu|<\pi/(4\alpha)`$ 上一致有界，Cauchy 估计给出算子范数解析性。
 
 在 $QX\to QY$ 上 $Q(s-H_0)Q$ 可逆。事实上大 $|q|$ 时块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵各项为 $O_\alpha(|q|)$，逆块为 $O_\alpha(1/|q|)$，足以从 $Y$ 回到 $X$。有限多个小模态已在第 1 节排除其余共振。记逆为 $G_0$。由 Neumann 级数， $\xi$ 近 $s$ 且参数近基点时 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在并解析。
 
@@ -127,19 +127,19 @@ $$
 
 在 Fourier 行 $j$、列 $k$ 上，令 $q=-(j+\mu)$。由原文式 (20) 的乘积求导直接得到
 
-$$
+```math
  H_{jk}=q\begin{pmatrix}
  d_c\,\delta_{jk}-\widehat U_S(j-k)&-\delta_{jk}-\widehat\eta(j-k)\\
  -K(q)\delta_{jk}&d_c\,\delta_{jk}-\widehat U_S(j-k)
  \end{pmatrix}.
-$$
+```
 
 导数给出的是**输出**行的波数。因此一次换模的块为 $-qT_1/2$，二次直接换模的块为 $-qT_2$，其中
 
-$$
+```math
  T_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
  T_2=\begin{pmatrix}V&E\\0&V\end{pmatrix}.
-$$
+```
 
 从 $x$ 到 $y$ 或反向，连续两次换一个模态只能经过 $z$。记
 
@@ -149,17 +149,17 @@ $$
 
 最后一个不等式由 $w(z)>1>1-u$ 得出。于是
 
-$$
+```math
  (sI-H_0(z))^{-1}=\frac{1}{zD_z}
  \begin{pmatrix}d&1\\K_z&d\end{pmatrix}.
-$$
+```
 
 故 (6) 中两种传递的总块均为 $qW$，其中
 
-$$
+```math
  W=-T_2+\frac1{4D_z}
  \begin{pmatrix}d+K_z&1+2d+K_z\\K_z&d+K_z\end{pmatrix}.
-$$
+```
 
 两对角元相同，这使两个投影共享标量
 
@@ -191,11 +191,11 @@ $$
 
 故
 
-$$
+```math
  T=\frac{s^2}{(1-u)H_*},\quad K_z=\frac{(1-u)H_*}{zJ},\quad
  D_z=\frac{2(1-u)s^2}{z^2J},\quad
  E=\frac{3[u^2(2-u)^2+xy]}{8s^2}.
-$$
+```
 
 代入 (7)，先将直接项和间接项写为
 
@@ -255,14 +255,14 @@ $4u^7-10u^6+10u^5+56u^4-76u^3+24u^2$。配方后，将负判别式除以 $u^2h$�
 
 由于 $a>0>b$，(7) 给出 $B_{nm}B_{mn}<0$。将它代回第 3 节的两个单根，恢复时间单位后便得 (2)。特别地，对每个固定 $\alpha>0$，再缩小局部振幅半径，使 $\mu$ 落在开区间 $(-1/2,1/2)$、余项实部的绝对值不超过 $C(\alpha)\varepsilon^2/2$，则
 
-$$
+```math
  0<|\varepsilon|<\varepsilon_0(\alpha,S)
  \quad\Longrightarrow\quad
  \mathrm{Re}\,\lambda_+(\varepsilon)\ge
  \tfrac12 C(\alpha)\varepsilon^2>0,\qquad
  \lim_{\varepsilon\to0}\frac{\mathrm{Re}\,\lambda_+(\varepsilon)}{\varepsilon^2}
  =C(\alpha).
-$$
+```
 
 (5) 同时重建非零特征函数。因此对于每条题设小分支和全部充分小的非零实振幅，均存在增长的 Bloch 模态。原文式 (47) 中的平方根若取正号，则 $|\mathcal S_2|=g^2xyF$。结论适用于题设的 HPT–BW 模型和每个有限正水深参数。完整 Euler 自由表面问题的二阶换模矩阵需要另行计算。
 

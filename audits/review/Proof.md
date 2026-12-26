@@ -8,10 +8,10 @@
 
 任取 $\kappa,h_0>0$，设 $\alpha=\kappa h_0$。空间变量为 $\theta\in\mathbb T=\mathbb R/(2\pi\mathbb Z)$。令 $D=-i\partial_\theta$，并记
 
-$$
+```math
  \widehat f_j=\frac1{2\pi}\int_{-\pi}^{\pi} f(\theta)e^{-ij\theta}\,d\theta,\qquad
  k(q)=\frac{\tanh(\alpha q)}{\alpha q},\quad k(0)=1,\quad K_\alpha=k(D).
-$$
+```
 
 把独立时间变量记作 $\tau$。论文的无量纲方程写为
 
@@ -28,7 +28,7 @@ $$
 
 反向微分也成立，乘子与空间导数可交换。考虑光滑实偶的周期解，满足 $2\widehat\eta_1=\varepsilon$， $\eta,u$ 在一致范数下趋零， $c\to c_0=\sqrt{\tanh\alpha/\alpha}>0$。取零振幅值 $(0,0,c_0)$。余弦基频精确为 $\varepsilon$，当 $\varepsilon\ne0$ 时波非常数，任何周期 $l$ 都须满足 $e^{il}=1$，故基本周期为 $2\pi$。
 
-**定理。** 这样的局部分支存在。存在只依赖 $\alpha$ 的 $\mu_0\in(-1/2,0)$、实数 $\nu,\delta$、 $\lambda_0\in i\mathbb R\setminus\{0\}$ 和 $C>0$。对每一条上述分支，所有充分小的正负非零 $\varepsilon$，在 $\mu=\mu_0+\nu\varepsilon^2$ 的 Bloch 问题中有两个非零特征向量，对应
+**定理。** 这样的局部分支存在。存在只依赖 $\alpha$ 的 $\mu_0\in(-1/2,0)$、实数 $\nu,\delta$、 $`\lambda_0\in i\mathbb R\setminus\{0\}`$ 和 $C>0$。对每一条上述分支，所有充分小的正负非零 $\varepsilon$，在 $\mu=\mu_0+\nu\varepsilon^2$ 的 Bloch 问题中有两个非零特征向量，对应
 
 $$
  \lambda_\pm=\lambda_0+\varepsilon^2(-ig\delta\pm C)+O_\alpha(\varepsilon^4),
@@ -36,7 +36,7 @@ $$
  \tag{2}
 $$
 
-此处 $g$ 仅为正的时间缩放因子，区别于原论文的有量纲重力加速度。碰撞的模态为 $n=-2,m=0$，标签分别为 $+1,-1$。特别地 $\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2>0$ 且 $|\lambda_+|>|\lambda_0|/2$。下文的复展开比待审主声明单独写出的实部极限更强。所有局部估计先固定 $\alpha$，将任意给定分支识别为同一个局部解时允许再缩小邻域。
+此处 $g$ 仅为正的时间缩放因子，区别于原论文的有量纲重力加速度。碰撞的模态为 $n=-2,m=0$，标签分别为 $+1,-1$。特别地 $`\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2>0`$ 且 $|\lambda_+|>|\lambda_0|/2$。下文的复展开比待审主声明单独写出的实部极限更强。所有局部估计先固定 $\alpha$，将任意给定分支识别为同一个局部解时允许再缩小邻域。
 
 ## 2　小波的存在、唯一性和振幅
 
@@ -73,7 +73,7 @@ $$
  G(\eta,d_c)=d_c^2\frac{\eta(2+\eta)}{2(1+\eta)^2}-K(D)\eta=0.
 $$
 
-写 $\eta=\varepsilon\cos\theta+f$，其中 $f$ 无基频。以 $\Pi$ 表示取基频的投影。方程 $(1-\Pi)G=0$ 在 $(f,\varepsilon,d_c)=(0,0,1)$ 对 $f$ 的导数是 $1-K(D)$ 在补空间的限制。函数 $\tanh r/r$ 在 $r>0$ 严格递减，因为 $\tanh r-r\,\mathrm{sech}^2r$ 在零点为零且导数严格正。故
+写 $\eta=\varepsilon\cos\theta+f$，其中 $f$ 无基频。以 $\Pi$ 表示取基频的投影。方程 $(1-\Pi)G=0$ 在 $(f,\varepsilon,d_c)=(0,0,1)$ 对 $f$ 的导数是 $1-K(D)$ 在补空间的限制。函数 $\tanh r/r$ 在 $r>0$ 严格递减，因为 $`\tanh r-r\,\mathrm{sech}^2r`$ 在零点为零且导数严格正。故
 
 $$
  K(0)>1=K(1)>K(2)\ge K(j)>0\quad(|j|\ge2).
@@ -124,7 +124,7 @@ $$
  \tag{6}
 $$
 
-从 (5) 到 (6) 有两次易错的符号变化，分别来自 $q=-(j+\mu)$ 和除以 $-ig$。恢复原时间时 $\mathrm{Re}\,\lambda=g\mathrm{Im}\,\xi$。
+从 (5) 到 (6) 有两次易错的符号变化，分别来自 $q=-(j+\mu)$ 和除以 $-ig$。恢复原时间时 $`\mathrm{Re}\,\lambda=g\mathrm{Im}\,\xi`$。
 
 ## 4　找准碰撞，排除第三个共振方向
 
@@ -144,10 +144,10 @@ $$
 
 令 $\mu_0=-x$， $\lambda_0=-igs$。在振幅零、 $\mu=\mu_0$ 时，第 $j$ 块为
 
-$$
+```math
  H_0(q)=q\begin{pmatrix}1&-1\\-K(q)&1\end{pmatrix},
  \qquad q=x-j .
-$$
+```
 
 两个特征值为 $q\pm w(|q|)$。 $q=x$ 的加号和 $q=y$ 的减号均给出 $s$。对正 $q$，加号支严格递增，减号支在 $(0,1]$ 非正，在 $[1,\infty)$ 严格递增，因为 $w'(q)<w(q)/q\le1$。对负 $q$，若 $|q|\ge1$，两个值皆非正。其余只剩 $q=x-1$，最大值 $w(1-x)-(1-x)<x<s$。每个块两根相异，因此碰撞恰为半单二重。
 
@@ -163,7 +163,7 @@ $$
 
 ## 5　精确消元与二阶矩阵
 
-取 $X=(H^1_{\rm per})^2$， $Y=(L^2_{\rm per})^2$。式 (6) 作为 $X\to Y$ 的有界算子族在基点附近解析。事实上指数权控制背景及一阶导数的一致范数，乘积求导连续。移频非局部符号 $\tanh(\alpha(j+\mu))$ 在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 一致有界，在更小圆盘上由 Cauchy 估计得到算子范数收敛的幂级数。
+取 $X=(H^1_{\rm per})^2$， $Y=(L^2_{\rm per})^2$。式 (6) 作为 $X\to Y$ 的有界算子族在基点附近解析。事实上指数权控制背景及一阶导数的一致范数，乘积求导连续。移频非局部符号 $\tanh(\alpha(j+\mu))$ 在 $`|\mathrm{Im}\,\mu|<\pi/(4\alpha)`$ 一致有界，在更小圆盘上由 Cauchy 估计得到算子范数收敛的幂级数。
 
 在 $QX\to QY$ 上， $Q(s-H_0)Q$ 有有界逆 $G_0$。对大 $|q|$，其块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵为 $O_\alpha(|q|)$。逆块为 $O_\alpha(1/|q|)$，正好补回一阶导数。有限多个剩余块由第 4 节排除零特征值，共振块只保留另一个方向。由 Neumann 级数， $\xi$ 近 $s$， $\mu$ 近 $\mu_0$ 且振幅小时，逆 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在且解析。
 
@@ -207,25 +207,25 @@ $$
 
 由 (4)、(6)，一次换模和相差二的直接二次换模分别为 $-qT_1/2$ 与 $-qT_2$，其中
 
-$$
+```math
  T_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
  T_2=\begin{pmatrix}V&E\\0&V\end{pmatrix}.
-$$
+```
 
 两次各换一阶只能经过 $j=-1$，其 $q=z$。令 $d=(1-u)/z$， $K_z=K(z)$， $D_z=K_z-d^2$。由 $w(z)>1>1-u$ 可知 $D_z>0$。因为 $s-z=-zd$，直接求逆给出
 
-$$
+```math
  (sI-H_0(z))^{-1}=\frac1{zD_z}
  \begin{pmatrix}d&1\\K_z&d\end{pmatrix}.
-$$
+```
 
 从任一共振模态到另一个的二阶总块为
 
-$$
+```math
  -qT_2+\tfrac{qz}{4}T_1(sI-H_0(z))^{-1}T_1=qW,\qquad
  W=-T_2+\frac1{4D_z}
  \begin{pmatrix}d+K_z&1+2d+K_z\\K_z&d+K_z\end{pmatrix}.
-$$
+```
 
 两对角元相同。令 $F=(a+b)W_{11}+abW_{12}+W_{21}$。由 $\ell_aWr_b=F/(2a)$ 和 $\ell_bWr_a=F/(2b)$，
 
@@ -254,11 +254,11 @@ $$
 
 代入 $K_z,D_z,E$ 得
 
-$$
+```math
  T=\frac{s^2}{(1-u)H_*},\quad K_z=\frac{(1-u)H_*}{zJ},
  \quad D_z=\frac{2(1-u)s^2}{z^2J},\quad
  E=\frac{3[u^2(2-u)^2+xy]}{8s^2}.
-$$
+```
 
 于是
 
@@ -300,21 +300,21 @@ $$
 
 乘回 $-ig$ 即得到 (2)，其中
 
-$$
+```math
  C=g\sqrt{-B_{nm}B_{mn}}=\frac{gxyF}{2\sqrt{u(2-u)}}>0,\qquad
  \lim_{\varepsilon\to0,\ \varepsilon\ne0}
  \frac{\mathrm{Re}\,\lambda_+}{\varepsilon^2}=C .
-$$
+```
 
-由于 $\mu_0$ 严格位于区间内部， $\lambda_0\ne0$，可同时取足够小的振幅保证 $|\mu|<1/2$、 $|\lambda_+|>|\lambda_0|/2$ 和 $\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2$。对任一固定 $\alpha$ 两个符号的非零小振幅均成立。
+由于 $\mu_0$ 严格位于区间内部， $\lambda_0\ne0$，可同时取足够小的振幅保证 $|\mu|<1/2$、 $|\lambda_+|>|\lambda_0|/2$ 和 $`\mathrm{Re}\,\lambda_+\ge C\varepsilon^2/2`$。对任一固定 $\alpha$ 两个符号的非零小振幅均成立。
 
 **有界且光滑的实线扰动。** 设 $(h,r)$ 是正增长特征函数。由 (5)，两行一阶导数的系数矩阵为
 
-$$
+```math
  \alpha\begin{pmatrix}c-u_S&-(1+\eta_S)\\0&c-u_S\end{pmatrix}.
-$$
+```
 
-它有光滑有界的逆。其余项包括一个在每个 $H^k$ 上有界的双曲正切乘子。故若 $(h,r)\in H^k$，方程给出 $(h',r')\in H^k$。从 $k=1$ 归纳，周期向量光滑。这里 $u_S$ 是原速度剖面。 $e^{\lambda_+\tau}e^{i\mu\theta}(h,r)$ 在每个固定时刻空间有界，逐项移频可由光滑性保证。代入 (5) 就是线性化解，其周期包络的两个一致范数之和乘上 $e^{\tau\mathrm{Re}\,\lambda_+}$。实系数方程允许取实部或虚部。更具体地，取非零分量的一点，平移整数个周期产生相位 $2\pi\mu$ 的倍数。因 $\mu$ 近 $\mu_0\in(-1/2,0)$，平移零次与一次所得两条投影方向不平行，任意时间相位下至少一条实投影的模有固定正下界乘以该分量的模。故也能得到实值有界空间扰动的指数增长。按论文第 3 节判据，结论成立。
+它有光滑有界的逆。其余项包括一个在每个 $H^k$ 上有界的双曲正切乘子。故若 $(h,r)\in H^k$，方程给出 $(h',r')\in H^k$。从 $k=1$ 归纳，周期向量光滑。这里 $u_S$ 是原速度剖面。 $e^{\lambda_+\tau}e^{i\mu\theta}(h,r)$ 在每个固定时刻空间有界，逐项移频可由光滑性保证。代入 (5) 就是线性化解，其周期包络的两个一致范数之和乘上 $`e^{\tau\mathrm{Re}\,\lambda_+}`$。实系数方程允许取实部或虚部。更具体地，取非零分量的一点，平移整数个周期产生相位 $2\pi\mu$ 的倍数。因 $\mu$ 近 $\mu_0\in(-1/2,0)$，平移零次与一次所得两条投影方向不平行，任意时间相位下至少一条实投影的模有固定正下界乘以该分量的模。故也能得到实值有界空间扰动的指数增长。按论文第 3 节判据，结论成立。
 
 ## 9　方向和结论的边界
 

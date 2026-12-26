@@ -36,7 +36,7 @@ $w$ 严格递增， $w(1)=1$， $w(2)=2/\sqrt{1+t^2}<2$，故唯一根在 $(0,1)
  u^2<x,\qquad (2-u)^2>y,\qquad
  u^2<x<L:=2-4u+u^2,\quad 0<u<1/2. \tag{3}
 ```
-特别地 $x<1/2$，因为 $w(q)/q$ 在正半轴严格递减，从而 $x<w(x)=u$。该单调性来自 $\tanh r-r\,\mathrm{sech}^2r>0$，其左端在零点为零且导数为正。题面 (11) 中两波数为 $-y,-x$，两频率均为 $gs$。带符号的 $w$ 延拓严格递增，故碰撞条件没有第二组平移后的波数。
+特别地 $x<1/2$，因为 $w(q)/q$ 在正半轴严格递减，从而 $x<w(x)=u$。该单调性来自 $`\tanh r-r\,\mathrm{sech}^2r>0`$，其左端在零点为零且导数为正。题面 (11) 中两波数为 $-y,-x$，两频率均为 $gs$。带符号的 $w$ 延拓严格递增，故碰撞条件没有第二组平移后的波数。
 
 将扰动写成 $(h,v/c_0)$，记 $R=\mathrm{diag}(1,c_0)$，
 ```math
@@ -73,7 +73,7 @@ $w$ 严格递增， $w(1)=1$， $w(2)=2/\sqrt{1+t^2}<2$，故唯一根在 $(0,1)
 
 ## 3　无限维约化与真实谱
 
-令 $X=H^1_{\rm per}(\mathbb T;\mathbb C^2),\ Y=L^2_{\rm per}(\mathbb T;\mathbb C^2)$。 $H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $|\mathrm{Im}\,\mu|<\pi/(4\alpha)$ 上一致有界，Cauchy 估计给出算子范数解析性。
+令 $X=H^1_{\rm per}(\mathbb T;\mathbb C^2),\ Y=L^2_{\rm per}(\mathbb T;\mathbb C^2)$。 $H:X\to Y$ 对 $(\varepsilon,\mu)$ 局部解析。乘积求导项由背景的 $W^{1,\infty}$ 控制，非局部项的符号为常数倍的 $\tanh(\alpha(j+\mu))$，在 $`|\mathrm{Im}\,\mu|<\pi/(4\alpha)`$ 上一致有界，Cauchy 估计给出算子范数解析性。
 
 在 $QX\to QY$ 上 $Q(s-H_0)Q$ 可逆。事实上大 $|q|$ 时块行列式为 $(s-q)^2-q^2K(q)=q^2+O_\alpha(|q|)$，伴随矩阵各项为 $O_\alpha(|q|)$，逆块为 $O_\alpha(1/|q|)$，足以从 $Y$ 回到 $X$。有限多个小模态已在第 1 节排除其余共振。记逆为 $G_0$。由 Neumann 级数， $\xi$ 近 $s$ 且参数近基点时 $G=[Q(\xi-H)Q]^{-1}:QY\to QX$ 仍存在并解析。
 

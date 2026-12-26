@@ -30,14 +30,14 @@
 
 1. 存在至少一个 $S$ 满足 $\mathrm{Stokes}_\alpha(S)$。这个存在量词独立于后面的全称命题。
 2. 存在实数 $\mu_0,\nu,C$、复数 $\lambda_0$ 和函数 $\Lambda:\mathbb R\to\mathbb C$。它们可依赖前面的参数，在挑选任意行波族之前已经固定。
-3. 有 $\mu_0\in[-1/2,1/2)$、 $\lambda_0\ne0$，存在 $m-n=2$ 使 $\lambda_0=-i\Omega_+(n+\mu_0)=-i\Omega_-(m+\mu_0)$。另给出相差二的两个实际单模态解。 $C>0$，在双侧去心邻域 $\Lambda\to\lambda_0$、 $\mathrm{Re}\,\Lambda/\varepsilon^2\to C$。
+3. 有 $\mu_0\in[-1/2,1/2)$、 $\lambda_0\ne0$，存在 $m-n=2$ 使 $\lambda_0=-i\Omega_+(n+\mu_0)=-i\Omega_-(m+\mu_0)$。另给出相差二的两个实际单模态解。 $C>0$，在双侧去心邻域 $\Lambda\to\lambda_0$、 $`\mathrm{Re}\,\Lambda/\varepsilon^2\to C`$。
 4. 对**每个**合格 $S$，其零振幅值为 $(0,0,c_0)$，且存在 $r_S>0$，使每个 $0<|\varepsilon|<r_S$ 都满足下式。取 $\mu=\mu_0+\nu\varepsilon^2$，则
 
-$$
+```math
  \mu\in[-1/2,1/2),\qquad
  |\Lambda(\varepsilon)|>|\lambda_0|/2,\qquad
  0< C\varepsilon^2/2\le\mathrm{Re}\,\Lambda(\varepsilon).
-$$
+```
 
 同一组参数下同时有 `MatrixEigen`、`Eigen`、`Growing`。三者各有自己的存在见证，合取本身不要求向量逐字相同。`Eigen.evolves` 直接使用通量特征对构造时间解，矩阵与通量又经同一系数问题相接。猜想只需要一个非零特征对。
 
@@ -76,7 +76,7 @@ $$
 | 丢失 $\alpha$、移频方向或零频率 | [Shifted](../../HPTBW/Shifted.lean) 取 $q=j+\mu$， $k(0)=1$， $\alpha qk(q)=\tanh(\alpha q)$。故第二行非局部项正好是 $-i\tanh(\alpha q)\widehat h_j$。 |
 | 在特征向量上反向定义算子 | `action_iff` 在任意允许的输入和任意 $L^2$ 输出上成立，`output_injective` 保证逐系数相同能还原输出相同。`matrix_iff` 才代入特征值方程。 |
 | 变分只是假定公式 | [Tangent](../../HPTBW/PhysicalPDE.lean) 对扰动方向做逐点复参数求导，线性项按移频乘子作用。`spectrum_iff` 从通量问题连接到系数问题。它不宣称一般非线性演化在全实线上满足 Fréchet 可微性。 |
-| 只有复数谱点，没有增长解 | [Growing](../../HPTBW/Evolution.lean) 要求非零包络，时间导数在 $L^2$，且两分量一致范数之和恰乘 $e^{t\mathrm{Re}\,\Lambda}$。乘回 Bloch 相位不改模长。实线光滑性和实值扰动见数学证明第 8 节的纸笔推论。 |
+| 只有复数谱点，没有增长解 | [Growing](../../HPTBW/Evolution.lean) 要求非零包络，时间导数在 $L^2$，且两分量一致范数之和恰乘 $`e^{t\mathrm{Re}\,\Lambda}`$。乘回 Bloch 相位不改模长。实线光滑性和实值扰动见数学证明第 8 节的纸笔推论。 |
 
 **边界。** `bloch_symbol`、`continuous_rep` 和两条 `roundtrip` 是另行证明的辅助结论，未出现在主证明项的传递闭包中。主声明本身直接指向论文 (19)–(20) 的周期问题。在实线上解释 (18) 还要用相位提升和符号约定。主声明没有声称复原全实线算子的全部连续谱。
 

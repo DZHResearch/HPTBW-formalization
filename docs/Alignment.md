@@ -14,13 +14,13 @@ Creedon、Deconinck 与 Trichtchenko，[*High-Frequency Instabilities of a Bouss
 
 [`Physical.any_wavenumber`](../Physical.lean#L38) 先量化 $\kappa,h_0>0$，设 $\alpha=\kappa h_0$，给出分支存在性，再选定 $\mu_0,\nu,C,\lambda_0,\Lambda$。对每条 `Physical.Stokes` 和一切充分小的正负非零实振幅，存在非零 $H^1$ 向量，满足式 (19)，同时
 
-$$
+```math
 \mu=\mu_0+\nu\varepsilon^2,\qquad
 \Lambda\to\lambda_0\ne0,\qquad
 |\Lambda|>|\lambda_0|/2,\qquad
 \frac{\mathrm{Re}\,\Lambda}{\varepsilon^2}\longrightarrow C>0,\qquad
 \mathrm{Re}\,\Lambda\ge \tfrac12 C\varepsilon^2>0.
-$$
+```
 
 同一组参数适用于所有分支。振幅阈值可依赖 $\alpha$ 和分支。这里没有在所有波数上取统一阈值，也没有要求每个 $\mu$ 都不稳定。
 
@@ -67,19 +67,19 @@ $$
 
 [Shifted](../HPTBW/Shifted.lean) 在每个空间点证明乘上 Bloch 因子后频率为 $j+\mu$，并核对非局部项对整条级数的作用。零频率取连续延拓值。取 $q=j+\mu$， $h,r$ 为扰动的周期部分。式 (20) 的系数为
 
-$$
+```math
 (Lv)_{j,1}=i\alpha q\,[ch_j-r_j-(u_S*h)_j-(\eta_S*r)_j],
-$$
+```
 
-$$
+```math
 (Lv)_{j,2}=i\alpha q\,[cr_j-(u_S*r)_j]-i\tanh(\alpha q)h_j .
-$$
+```
 
 乘积求导使用输出频率。对任意 $H^1$ 输入，[弱乘积法则](../HPTBW/ProductRule.lean) 和 [action_iff](../HPTBW/Operator.lean) 证明上述两行与连续矩阵作用相等，输出属于 $L^2\times L^2$。`matrix_iff` 将其用于特征方程。
 
 另一条证明从实际通量出发。[Tangent](../HPTBW/PhysicalPDE.lean) 在每个空间点对 Bloch 方向求复参数一阶导数。`tangent_iff` 识别导数，`spectrum_iff` 证明其弱形式特征问题与 Fourier 特征问题双向等价。主定理同时给出这两种表述。
 
-[collision_modes](../HPTBW/PhysicalCollision.lean) 给出零振幅时相差两个指标的非零模态见证。[Eigen.evolves](../HPTBW/Evolution.lean) 将增长特征对还原成同一 Bloch 参数下的线性时间演化，并证明两个周期包络的一致范数之和精确乘以 $\exp(t\mathrm{Re}\,\Lambda)$。
+[collision_modes](../HPTBW/PhysicalCollision.lean) 给出零振幅时相差两个指标的非零模态见证。[Eigen.evolves](../HPTBW/Evolution.lean) 将增长特征对还原成同一 Bloch 参数下的线性时间演化，并证明两个周期包络的一致范数之和精确乘以 $`\exp(t\mathrm{Re}\,\Lambda)`$。
 
 **范围。** 起点为论文无量纲式 (8)，采用式 (9)–(10) 的乘子和式 (18) 的 Bloch 表示。结论使用第 3 节的谱不稳定存在性判据。未声称形式化了有量纲到无量纲的变换、全实线谱分解、一般非线性演化的 Fréchet 可微性或非线性不稳定。
 

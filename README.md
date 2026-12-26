@@ -18,11 +18,11 @@ Fix a wavenumber $\kappa>0$ and depth $h_0>0$, and set $\alpha=\kappa h_0$. Cons
 
 For all sufficiently small nonzero amplitudes $\varepsilon$ of either sign, the [two spectral branches](Physical.lean#L70) share a Bloch parameter $\mu=\mu_0+\nu\varepsilon^2$. Their real parts satisfy
 
-$$
+```math
 \mathrm{Re}\,\lambda_\pm(\varepsilon)
 = \pm C(\alpha)\varepsilon^2 + O_\alpha(\varepsilon^4),
 \qquad C(\alpha)>0.
-$$
+```
 
 One perturbation grows and the other decays. Both eigenvalues approach the same nonzero imaginary limit, which separates this instability from one near the origin. The amplitude threshold can depend on the branch and on $\alpha$.
 

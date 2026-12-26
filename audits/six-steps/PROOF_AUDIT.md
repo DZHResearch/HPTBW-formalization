@@ -6,12 +6,12 @@
 
 任取正波数 $\kappa$ 与正水深 $h_0$，设 $\alpha=\kappa h_0$。行波采用[原文式 (8)–(13) 和 Remark 1](https://depts.washington.edu/bdecon/papers/pdfs/BWbubbles.pdf#page=4) 的零积分常数、光滑实偶周期剖面与基频振幅归一化，取正相速度极限。剖面一致趋零。Lean 先证明分支存在，再给出对每条这样的分支都适用的谱曲线。对固定参数和分支，所有充分小的正负非零振幅都满足
 
-$$
+```math
 \mu=\mu_0+\nu\varepsilon^2,\qquad
 \Lambda\to\lambda_0\ne0,\qquad
 \frac{\mathrm{Re}\,\Lambda}{\varepsilon^2}\to C>0,\qquad
 \mathrm{Re}\,\Lambda\geq \tfrac12 C\varepsilon^2.
-$$
+```
 
 允许小振幅阈值依赖参数和分支。碰撞的两整数模态之差等于 2。每个背景波数只需找到一个合适的 Floquet 参数，证明无需覆盖所有扰动波数。
 
